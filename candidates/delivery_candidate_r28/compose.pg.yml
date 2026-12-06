@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16-alpine
+    pull_policy: never
+    network_mode: none
+    environment:
+      POSTGRES_PASSWORD: ${PT2_SYNTH_PG_PASSWORD:?synthetic_password_required}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+volumes:
+  db_data:

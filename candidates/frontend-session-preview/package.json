@@ -1,0 +1,28 @@
+{
+  "name": "pt2-fe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:mock": "VITE_API_MODE=mock vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "build:author": "VITE_AUTHOR_SHARE_V1=enabled tsc -b && VITE_AUTHOR_SHARE_V1=enabled vite build --outDir dist-author",
+    "build:r12": "VITE_AUTHOR_SHARE_V1=enabled VITE_TREE_HISTORY_R12=enabled VITE_SHARE_TERM_R12=enabled tsc -b && VITE_AUTHOR_SHARE_V1=enabled VITE_TREE_HISTORY_R12=enabled VITE_SHARE_TERM_R12=enabled vite build --outDir dist-r12",
+    "build:mock": "VITE_API_MODE=mock tsc -b && VITE_API_MODE=mock vite build --outDir dist-mock",
+    "preview": "vite preview --host 127.0.0.1",
+    "build:session-preview": "VITE_API_MODE=mock VITE_SESSION_PREVIEW_R28=enabled tsc -b && VITE_API_MODE=mock VITE_SESSION_PREVIEW_R28=enabled vite build --outDir dist-session-preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.9.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

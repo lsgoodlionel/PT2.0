@@ -1,0 +1,24 @@
+{
+  "kind": "r01b_sessions_synthetic_service_handoff",
+  "contract_version": "w1-account-r01b-sessions-v1-design",
+  "contract_source": "开发工作区/BE-ACCOUNT-SESSIONS-CONTRACT-R16/sessions-v1.json",
+  "contract_sha256": "e5df82bc772982be27e3bf7cfb95ba90c1a72696d463d6db3de3deeda233e21d",
+  "fe_preview": "开发工作区/FE-SESSIONS-R28/src/features/account/SessionPreview.tsx",
+  "product_routes_registered": false,
+  "numbered_migration": null,
+  "synthetic_service": "session_candidate_r28/service.py",
+  "endpoints_modeled": [
+    "GET /api/v1/auth/sessions",
+    "POST /api/v1/auth/sessions/{session_id}/revoke",
+    "POST /api/v1/auth/sessions/revoke-others"
+  ],
+  "existing_endpoint_reused": "POST /api/v1/auth/logout for current session",
+  "response_headers": {"Cache-Control": "no-store"},
+  "pending_integration": [
+    "ENG-assigned linear migration with random public_id backfill and nullable old created_at",
+    "real login and revoke-others share actor-scoped transaction lock",
+    "existing cookie/Origin/CSRF middleware and ApiError envelope",
+    "PG row locking and concurrent HTTP proof",
+    "FE replaces explicit synthetic preview only after same-version QA"
+  ]
+}
