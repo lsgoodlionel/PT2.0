@@ -1,0 +1,29 @@
+{
+  "round": "W3-STORAGE-013",
+  "base_commit": "b608da06741b3f1ae980c87f12a785acf50f5279",
+  "prior_integrated_manifest_sha256": "17945d6627b64637fa7c44c65417f1b9e4e6dc5a1e6d276725e05f9a0b86407d",
+  "source_evidence_manifest": "BE-R04A-VOCAB-ATOMIC/evidence/manifest.json",
+  "source_evidence_manifest_sha256": "ab405bd4fe8cee452f1520d89977f5341ead2e2d15ce6838b06cd7fbd4a387f4",
+  "inputs": [
+    {
+      "source": "BE-R04A-VOCAB-ATOMIC/api/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "sha256": "2a622ec2d87eb98f6c8facc821e00701e33ef07d1010d4eec6f7a3a843a93103",
+      "bytes": 24358
+    },
+    {
+      "source": "BE-R04A-VOCAB-ATOMIC/api/postgres/012_kb_release_evidence.sql",
+      "destination": "api/postgres/012_kb_release_evidence.sql",
+      "sha256": "731eeaf1da29176ee1e271f7f35d4fce3b16c9efbc0f54c9b519d932ff5619e3",
+      "bytes": 4472
+    },
+    {
+      "source": "BE-R04A-VOCAB-ATOMIC/api/postgres/013_kb_vocabulary_identity.sql",
+      "destination": "api/postgres/013_kb_vocabulary_identity.sql",
+      "sha256": "19318870e832cfa76cd65f5f6d7789e371b37158577667a4944dfe29b527a42c",
+      "bytes": 492
+    }
+  ],
+  "integrated_entrypoint_sha256": "35371191bfd830bb341c221b3d7349106686384664f6a1210e61811f2c2548e4",
+  "no_publication_head": true
+}

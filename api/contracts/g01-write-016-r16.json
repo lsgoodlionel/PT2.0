@@ -1,0 +1,81 @@
+{
+  "contract_version": "w3-g01-write-016-r16-synthetic-candidate",
+  "status": "isolated_candidate_not_product_release",
+  "base_commit": "cdbcfb64dc1056c6ab8f4250c4d2dcaaf8d44443",
+  "prior_readwrite_commit": "a2322a7c637dba1e45384b51ca2b0cb8a440be97",
+  "migration": "016_g01_review_audit",
+  "new_migration": null,
+  "feature_flags": {
+    "write": "PTBE_G01_WRITE_CANDIDATE=1 and both strict_read flags=1 and APP_ENV != production",
+    "strict_read": "PTBE_SOURCE_READ_CANDIDATE=1 and PTBE_G01_READWRITE_CANDIDATE=1",
+    "defaults": "all_off"
+  },
+  "shared_write_requirements": {
+    "auth": "current_verified_account_server_session_cookie_only",
+    "same_origin": "Origin and Sec-Fetch-Site checked by app guard",
+    "csrf": "pt_csrf cookie equals X-CSRF-Token and current session csrf hash",
+    "idempotency": "required Idempotency-Key header; same actor/action/key and request replays; changed request 409",
+    "request_id": "generated_on_server; client field rejected",
+    "body_extra_fields": "forbidden",
+    "cache": "Cache-Control: no-store",
+    "bearer": "not_accepted"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/ops/kb/source-reviewer-grants",
+      "body_required": ["target_actor_id", "domain_code", "action", "authority_ref", "reason"],
+      "action_enum": ["grant", "revoke"],
+      "response_required": ["event_seq", "publishable"],
+      "role": "current_knowledge_admin_non_self"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ops/kb/packages/{package_id}/sources/{source_code}/reviews",
+      "body_required": ["kind", "outcome", "fact", "expected_digest", "expected_source_sha", "conflict_declaration", "reason"],
+      "kind_enum": ["version", "credential"],
+      "outcome_enum": ["approve", "reject", "needs_material"],
+      "response_required": ["event_id", "target_id", "supersedes_target_id", "outcome", "publishable"],
+      "role": "current_domain_source_rights_reviewer_not_package_author",
+      "negative_after_approval": "fact.supersedes_target_id required for live target; credential also requires fact.use_code"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ops/kb/packages/{package_id}/sources/{source_code}/uses/{use_code}/bound-decisions",
+      "body_required": ["expected_digest", "expected_base_id", "expected_base_digest", "expected_base_version", "expected_source_sha", "version_id", "credential_id", "conflict_declaration", "reason"],
+      "body_nullable": ["expected_tip_id"],
+      "response_required": ["decision_id", "allowed", "publishable"],
+      "scope": "new_empty_exact_key_only; no_legacy_012_upgrade"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ops/kb/source-credentials/{credential_id}/revoke",
+      "body_required": ["reason"],
+      "response_required": ["revoked_at", "publishable"],
+      "role": "current_domain_source_rights_reviewer"
+    }
+  ],
+  "errors": {
+    "401": "AUTH_REQUIRED",
+    "403": "CSRF_REQUIRED or ACCESS_DENIED",
+    "404": "RESOURCE_NOT_FOUND for hidden actor, domain or target",
+    "409": "IDEMPOTENCY_KEY_REUSED or REVIEW_CONFLICT",
+    "422": "VALIDATION_FAILED"
+  },
+  "transaction_and_lock_order": [
+    "current session rechecked inside transaction",
+    "staging package row FOR UPDATE on PostgreSQL or BEGIN IMMEDIATE on SQLite",
+    "sorted per-domain reviewer advisory locks on PostgreSQL; grant mutation takes target role lock before global sequence lock",
+    "credential fact row FOR UPDATE after package lock for revoke",
+    "decision, credential binding, attestation, two audits and idempotency committed atomically",
+    "negative review event, 014 revoked_at projection, audit and idempotency committed atomically"
+  ],
+  "legacy_012_free_text_is_rights_evidence": false,
+  "public_tables_written": false,
+  "publication_enabled": false,
+  "real_rights_approved": false,
+  "test_entrypoints": {
+    "sqlite": "PYTHONPATH=api python3 -m unittest api/tests/test_g01_dualstore_experiment.py -q",
+    "postgres": "scripts/g01_dualstore_pg_smoke.py on disposable PostgreSQL 16 after Database initializes 001-016"
+  }
+}

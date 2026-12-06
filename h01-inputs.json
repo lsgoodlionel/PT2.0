@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "task": "W1-H01-ENG",
+  "base_commit": "fadd84cb208f496a63ac93c71e9dbdd688a37a07",
+  "be_handoff_sha256": "2b3ae86d4dcaf49b9b65f66b5395bcc35cc60d3610b40d48f0825d812ea67b4c",
+  "frozen_be_handoff_sha256": "6bcc2805c13361c5f7daffa68721c732868ed960516af2c3cae926f527b71d2f",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation"
+  ],
+  "auth_paths": [
+    "/api/v1/auth/login",
+    "/api/v1/auth/logout",
+    "/api/v1/auth/activate",
+    "/api/v1/auth/resend-activation"
+  ],
+  "allowlist": [
+    {
+      "source": "BE-H01/postgres/005_email_activation.sql",
+      "destination": "api/postgres/005_email_activation.sql",
+      "source_sha256": "8be2ebe6f247309290e0a032cd548f496318fb3685fde6f60f9f469bbb662a28",
+      "integrated_sha256": "8be2ebe6f247309290e0a032cd548f496318fb3685fde6f60f9f469bbb662a28"
+    },
+    {
+      "source": "BE-H01/ptbe/api_models.py",
+      "destination": "api/ptbe/api_models.py",
+      "source_sha256": "537d7b3c7b5eb4aac88f04a8024f52c846c25ba18c77d93b2ff72d617717e077",
+      "integrated_sha256": "537d7b3c7b5eb4aac88f04a8024f52c846c25ba18c77d93b2ff72d617717e077"
+    },
+    {
+      "source": "BE-H01/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "source_sha256": "8bf4141b83b289bc1755590f6eabe9dffcae9104709991fa881860d0070c60f7",
+      "integrated_sha256": "1d460a360b4af18bc1d921dfbd8ce82d16e22bf658e7e96506aac95b51fec364"
+    },
+    {
+      "source": "BE-H01/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "source_sha256": "ac79ec3a348d3b392c60693588ceaf6f540393d3aae914905b672c7ef70dc5ee",
+      "integrated_sha256": "df8dbb4fea0bd5c01a4ec3c762359d47c19fc06178bc9ecde18b103df51e15bd"
+    },
+    {
+      "source": "BE-H01/ptbe/email_activation.py",
+      "destination": "api/ptbe/email_activation.py",
+      "source_sha256": "8670fb1e245710a215b2c84035ec3359ad3e25ac693764399ab5016240c480bb",
+      "integrated_sha256": "8670fb1e245710a215b2c84035ec3359ad3e25ac693764399ab5016240c480bb"
+    },
+    {
+      "source": "BE-H01/ptbe/manage.py",
+      "destination": "api/ptbe/manage.py",
+      "source_sha256": "b9a2c20af436f0a466f7c230c56b57c50b0fb8346d6c98779b35b8c65c17a092",
+      "integrated_sha256": "b9a2c20af436f0a466f7c230c56b57c50b0fb8346d6c98779b35b8c65c17a092"
+    },
+    {
+      "source": "BE-H01/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "source_sha256": "dc264fd16d5b523be62701cbeee41c4f48b7727004d838909edf3c90f87a7ef0",
+      "integrated_sha256": "dc264fd16d5b523be62701cbeee41c4f48b7727004d838909edf3c90f87a7ef0"
+    },
+    {
+      "source": "BE-H01/contracts/auth-examples-v1.json",
+      "destination": "api/contracts/auth-examples-v1.json",
+      "source_sha256": "1c8831ddc3847bd2322b7ae494d70d567cbbb5237f1209d7239faeb29d320aa4",
+      "integrated_sha256": "1c8831ddc3847bd2322b7ae494d70d567cbbb5237f1209d7239faeb29d320aa4"
+    }
+  ],
+  "integration_rule": "Preserve ENG same_origin and ops preview; H02/006 and FE H01 assets remain separate.",
+  "engineering_files": {
+    "api/entrypoint.py": "90302b0cd1d8cb53f02ece7eb14417c2d5da6f75db98e76afe430d07c99f45e7",
+    "compose.yaml": "a54f8eb3ac9f64e235b521234aba69b930a40edc5ebaf0f76f63bb3147914739",
+    ".github/workflows/v2-ci.yml": "bea6c50dafe8fc0e2f7ff7ed7ce5203d366de3d3000127a2aca1c1f8f0400f62",
+    "README.md": "064bbfa415c1adaf322cf150dd9f47057576715e0795f40c75989b510bc151a9",
+    "scripts/check_h01_inputs.py": "85db14531f4ff1405199c42a7635d1979ea6a77bc0dd5d00a7ea762358f022bf",
+    "scripts/smoke.py": "af29d9942b7e5b627913e5b9815647fd7bf438d420981d881799983dad247e5d",
+    "scripts/h_preview_smoke.py": "b94087af8f24e108962107adb34a77c2a884ffb826ff222142bc5e01322947d6",
+    "scripts/session_read_smoke.py": "a083952cf3afbdcbe3125ab7d992928efa8ac730b8bef6d5f89245ed0bc80bfd",
+    "scripts/auth_smoke.py": "e3cef9d860553edf7104d3e91af24f33a67e733eaab8a61c3f4d920a52d2fbff",
+    "scripts/pg_ops_smoke.py": "54195ec5819342e0c40c07ad44dc3ce0d91e2c8e1ad8de56dd4b888ef1020603",
+    "scripts/h_preview_pg_smoke.py": "60ec883e3545b49eb8b4bd7012fb007402541876ea9c2ed1a73009aef5a254ee",
+    "scripts/h01_activation_smoke.py": "a622bdf99dd8b9ba74a8f8e3547cb73f33bfb5fcc7b37b54b502b85c043247f0",
+    "scripts/h01_legacy_migration_smoke.py": "993df672b4ca1145991f688f9b69b1b0a5fb5ee8cb1b67773a0568f66e8d662d"
+  },
+  "fe_page_state": "isolated_same_origin_entry_not_main_fe_route",
+  "fe_page_allowlist": [
+    {
+      "source": "FE-H01/dist/index.html",
+      "destination": "web/h01/index.html",
+      "sha256": "a721d714b3642ed4d0b946fe3072d12ea79d1ca00b9dcec346b3b469f3d1bb81",
+      "bytes": 368
+    },
+    {
+      "source": "FE-H01/dist/assets/index-CGnzsZze.js",
+      "destination": "web/assets/index-CGnzsZze.js",
+      "sha256": "ade049292d28ce3b10a10573e4c1d3e3dcf520839832cd45335a45bff6fc774e",
+      "bytes": 229024
+    },
+    {
+      "source": "FE-H01/dist/assets/index-gIv_Yilh.css",
+      "destination": "web/assets/index-gIv_Yilh.css",
+      "sha256": "38a130016506a3df4b97409e60cee343e3b6ab87c7c647287a568a2684f31801",
+      "bytes": 5778
+    }
+  ],
+  "prior_integrated_manifest_sha256": "d73d330d57fd7408002f3777c7a3db1824088de983de7ab4668dad145914d7fa",
+  "source_reports": [
+    "W1-H01-BE",
+    "第 2 周期 H01-FE",
+    "H01-FE 安全回跳补交",
+    "H01-FE 同版验收修复｜格式错误的百分号编码"
+  ],
+  "previous_h01_commit": "9e6e45fdff6b24e9605177b266661ef11b48bef2",
+  "previous_h01_manifest_sha256": "d9e218c3aae3766b26038b13ea5225cfa6fdbfde4df96ee0eae8cbb7809488a7"
+}

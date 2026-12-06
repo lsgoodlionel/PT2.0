@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PT2.0 KB package v1 schema catalog",
+  "schema_version": 1,
+  "relation_vocabulary_version": 1,
+  "format": "JSON manifest + NDJSON record files",
+  "manifest": {
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "relation_vocabulary_version": {
+        "const": 1,
+        "title": "Relation Vocabulary Version",
+        "type": "integer"
+      },
+      "package_id": {
+        "title": "Package Id",
+        "type": "string"
+      },
+      "package_version": {
+        "title": "Package Version",
+        "type": "string"
+      },
+      "base_package_version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Base Package Version"
+      },
+      "base_package_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Base Package Id"
+      },
+      "base_digest_sha256": {
+        "anyOf": [
+          {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Base Digest Sha256"
+      },
+      "policy_version": {
+        "title": "Policy Version",
+        "type": "string"
+      },
+      "digest_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Digest Sha256",
+        "type": "string"
+      },
+      "review_evidence_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Review Evidence Refs",
+        "type": "array"
+      },
+      "review_decision_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Review Decision Refs",
+        "type": "array"
+      },
+      "files_sha256": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Files Sha256",
+        "type": "object"
+      }
+    },
+    "required": [
+      "schema_version",
+      "relation_vocabulary_version",
+      "package_id",
+      "package_version",
+      "policy_version",
+      "digest_sha256",
+      "review_evidence_refs",
+      "files_sha256"
+    ],
+    "title": "Manifest",
+    "type": "object"
+  },
+  "records": {
+    "categories": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "taxonomy_code": {
+          "enum": [
+            "discipline",
+            "life"
+          ],
+          "title": "Taxonomy Code",
+          "type": "string"
+        },
+        "parent_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Code"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "op": {
+          "default": "upsert",
+          "enum": [
+            "upsert",
+            "archive"
+          ],
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "taxonomy_code",
+        "title"
+      ],
+      "title": "Category",
+      "type": "object"
+    },
+    "concepts": {
+      "$defs": {
+        "ContentSegment": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "policy_code": {
+              "title": "Policy Code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "policy_code"
+          ],
+          "title": "ContentSegment",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "type_code": {
+          "default": "general",
+          "enum": [
+            "general",
+            "object",
+            "material",
+            "process",
+            "equipment",
+            "role",
+            "service",
+            "method",
+            "term"
+          ],
+          "title": "Type Code",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "domain_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Domain Codes",
+          "type": "array"
+        },
+        "required_level": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Required Level",
+          "type": "integer"
+        },
+        "content_policy_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Policy Code"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/ContentSegment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "breadth": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Breadth"
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth"
+        },
+        "knowledge_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Knowledge Value"
+        },
+        "acquisition_difficulty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acquisition Difficulty"
+        },
+        "comprehension_difficulty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comprehension Difficulty"
+        },
+        "professionalism": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Professionalism"
+        },
+        "audience": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Audience",
+          "type": "array"
+        },
+        "source_codes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Codes",
+          "type": "array"
+        },
+        "op": {
+          "default": "upsert",
+          "enum": [
+            "upsert",
+            "archive"
+          ],
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "summary",
+        "body",
+        "domain_codes",
+        "required_level",
+        "source_codes"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "placements": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_code": {
+          "title": "Concept Code",
+          "type": "string"
+        },
+        "category_code": {
+          "title": "Category Code",
+          "type": "string"
+        },
+        "op": {
+          "default": "upsert",
+          "enum": [
+            "upsert",
+            "archive"
+          ],
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "concept_code",
+        "category_code"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "sources": {
+      "$defs": {
+        "SourceCitation": {
+          "additionalProperties": false,
+          "properties": {
+            "reference_type": {
+              "title": "Reference Type",
+              "type": "string"
+            },
+            "reference_value": {
+              "title": "Reference Value",
+              "type": "string"
+            },
+            "locator_type": {
+              "title": "Locator Type",
+              "type": "string"
+            },
+            "locator_value": {
+              "title": "Locator Value",
+              "type": "string"
+            }
+          },
+          "required": [
+            "reference_type",
+            "reference_value",
+            "locator_type",
+            "locator_value"
+          ],
+          "title": "SourceCitation",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "source_type": {
+          "title": "Source Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "creator": {
+          "title": "Creator",
+          "type": "string"
+        },
+        "identifier": {
+          "title": "Identifier",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "accessed_at": {
+          "title": "Accessed At",
+          "type": "string"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "use_conditions": {
+          "title": "Use Conditions",
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "candidate",
+            "verified"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceCitation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "source_type",
+        "title",
+        "creator",
+        "identifier",
+        "locator",
+        "accessed_at",
+        "license",
+        "use_conditions",
+        "verification_status"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "relations": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "from_code": {
+          "title": "From Code",
+          "type": "string"
+        },
+        "to_code": {
+          "title": "To Code",
+          "type": "string"
+        },
+        "type_code": {
+          "enum": [
+            "HAS_COMPONENT",
+            "USES_MATERIAL",
+            "PRODUCED_BY_PROCESS",
+            "USES_INPUT",
+            "OBTAINED_BY_PROCESS",
+            "USES_EQUIPMENT",
+            "INVOLVES_ROLE",
+            "APPLIES_TO",
+            "REQUIRES_SKILL",
+            "USES_TOOL"
+          ],
+          "title": "Type Code",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "evidence_source_codes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Source Codes",
+          "type": "array"
+        },
+        "op": {
+          "default": "upsert",
+          "enum": [
+            "upsert",
+            "archive"
+          ],
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "from_code",
+        "to_code",
+        "type_code",
+        "scope",
+        "evidence_source_codes"
+      ],
+      "title": "Relation",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "handoff_id": "pt2.w2.r12.history-share.v1",
+  "status": "isolated_candidate",
+  "frozen_author_base": "cfab32020300e746affad2b6036b7c2f7f71fa77",
+  "source_author_handoff_sha256": "5b45d958256fbe45f6edc84f91420b7b0c9434a0c208d308b4cc44e9a20deab4",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees",
+    "008_personal_tree_shares",
+    "009_share_receive_codes",
+    "010_personal_tree_revision_metadata",
+    "011_share_term_and_copy_provenance"
+  ],
+  "files_sha256": {
+    "README.md": "f90bbfcf4a0aad28d765ded30d4657fba70a930b09af20c4761383b38ae67d0d",
+    "postgres/007_personal_trees.sql": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+    "postgres/008_personal_tree_shares.sql": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba",
+    "postgres/009_share_receive_codes.sql": "08e7475d9ec8f5c8d49abdc6cc610b812d87e59e747c97b30c6a9684b33a2af7",
+    "postgres/010_personal_tree_revision_metadata.sql": "f3af7d70a7fac94eb4bb6665d68b02c202683393f7deed87cdfa0b8a1768f1d7",
+    "postgres/011_share_term_and_copy_provenance.sql": "ab1191aa5287e5871792946eb1f236f786d19c4b4f38df88b3d6311df14611a1",
+    "ptbe/app.py": "abc47cf1b19c44484388d20de141ab54b51da2995cc787bb1b63630e6b04be08",
+    "ptbe/db.py": "26ec1be51af301ebed9b06006f1cf2a6b3e9a6c97e79698037ed7776c0e3ef27",
+    "ptbe/personal_tree_api.py": "90b8f07188d9b13ee4e78bcc06c4506bae1126e5c102f4e3f709abbe7301bb38",
+    "ptbe/share_api.py": "60d2e167600dac1036792d9e05f1cae2cd43200526a804201109713f3d7d4d70",
+    "contracts/openapi-v1.json": "98901b6934b164c8f79bd7630e49d551dbd53614be9231d8857e0f25af889990",
+    "contracts/personal-tree-r12-v1.json": "b04fcd6af67d714df933ada95c7b7a123b058b463c9529aff9f69e028af5d356",
+    "tests/test_personal_tree_r12.py": "e7bcc67d19286f3fdc9016876242d99b879df9cfd86f42dbdb4c39bb54a24a51",
+    "tests/test_share_term_provenance.py": "ac13aeced1a0fd09fb06fcf476dc8a825b860449fb783b3b9bac334ba680fbec",
+    "tests/test_r12_postgres.py": "abd359015d34fb98d9327008456758283f9b82d7a06c583e2eaad7fb453b42d1",
+    "verification/seed_r11_upgrade.py": "2c5c1dac2f69952cfc7c2c3747067588177d9b83fbfeced7a251286ab7d61f39",
+    "verification/verify_r12_upgrade.py": "4e090d97b8ed14af89b994b093ce0d65e05c7ca53c94596fd64cd48d30a0d5ca",
+    "verification/verify_r12_handoff.py": "82ba95c4864cc28b25ef816d9b1507f21349dcc3a53d4502f470163edb487f63"
+  },
+  "validation": {
+    "sqlite": "64 tests run, 9 PostgreSQL-only skipped, no failures",
+    "isolated_postgres": "64 tests passed, no skips",
+    "upgrade": "frozen R11 009 to R12 011, 001-009 checksums intact, legacy tree/share/read/copy/restore passed"
+  }
+}

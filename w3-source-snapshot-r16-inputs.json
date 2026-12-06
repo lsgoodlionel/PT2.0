@@ -1,0 +1,60 @@
+{
+  "round": "W3-SOURCE-SNAPSHOT-R16",
+  "base_commit": "456a9426a982418ae252812e233989cc2a61dc91",
+  "formal_eng_commit_at_freeze": "cae9ff43b967ee34f6030f5960bcbe8932ff937d",
+  "prior_integrated_manifest_sha256": "864057c4d4be6dfc5031f7fa685360a37031987ea9579773cccd63cfdf401526",
+  "be_qa_snapshot_input_sha256": "298ec9a587294e06e6cdff53ba01e577564dc16b43487bb39f30d0c73a4719f0",
+  "scope": "synthetic_read_only_archive",
+  "publication_enabled": false,
+  "numbered_migration_added": false,
+  "inputs": [
+    {
+      "source": "BE-SOURCE-EVAL/source_use_evaluator.py",
+      "destination": "source_snapshot/source_use_evaluator.py",
+      "sha256": "8087cd21467b98911c2e6bb2fad2b2576f8db5785ca97b1fc739cbf4f25b1297",
+      "bytes": 8919
+    },
+    {
+      "source": "BE-SOURCE-EVAL/test_source_use_evaluator.py",
+      "destination": "source_snapshot/test_source_use_evaluator.py",
+      "sha256": "8ad9321a4802eaeb9b01361c1bdaede925f77b34f249f67ab3216a6a4dd273be",
+      "bytes": 7608
+    },
+    {
+      "source": "BE-SOURCE-SNAPSHOT/synthetic_schema.sql",
+      "destination": "source_snapshot/synthetic_schema.sql",
+      "sha256": "965d918b1e17da5d7fc8677602367bd888d90b9fe5da2ad34de2aea04c45600a",
+      "bytes": 2605
+    },
+    {
+      "source": "BE-SOURCE-SNAPSHOT/snapshot_adapter.py",
+      "destination": "source_snapshot/snapshot_adapter.py",
+      "sha256": "1eedc354a8ef748dcac2a2b6f3106309f9044f71eef041e5fec5f17b9a0e7251",
+      "bytes": 8716
+    },
+    {
+      "source": "BE-SOURCE-SNAPSHOT/test_snapshot_adapter.py",
+      "destination": "source_snapshot/test_snapshot_adapter.py",
+      "sha256": "b1442bb78cfb7ba8eefebef0b0c9958e8bf962722fd3e62212ba2a8c1d107720",
+      "bytes": 9047
+    },
+    {
+      "source": "BE-SOURCE-SNAPSHOT/postgres_snapshot_adapter.py",
+      "destination": "source_snapshot/postgres_snapshot_adapter.py",
+      "sha256": "4f0743d218d822d99ed880c551f40a62c807aca3c35a481c56887281ac930d5d",
+      "bytes": 1326
+    },
+    {
+      "source": "BE-SOURCE-SNAPSHOT/pg_snapshot_smoke.py",
+      "destination": "source_snapshot/pg_snapshot_smoke.py",
+      "sha256": "44eba95250c759108b1f0d3897e461569ec4b197e825f0c6526732331a60793f",
+      "bytes": 6438
+    },
+    {
+      "source": "BE-SOURCE-SNAPSHOT/qa-snapshot-input-v1.json",
+      "destination": "source_snapshot/qa-snapshot-input-v1.json",
+      "sha256": "298ec9a587294e06e6cdff53ba01e577564dc16b43487bb39f30d0c73a4719f0",
+      "bytes": 1973
+    }
+  ]
+}

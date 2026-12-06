@@ -1,0 +1,45 @@
+{
+  "contract_version": "personal-tree-v1",
+  "scope": "private_create_save_reopen_and_visible_world_concept_reference",
+  "auth": {
+    "read": "verified account pt_session cookie",
+    "write": "verified account pt_session cookie, pt_csrf cookie, X-CSRF-Token header, Idempotency-Key header"
+  },
+  "routes": {
+    "create": "POST /api/v1/personal-trees",
+    "read": "GET /api/v1/personal-trees/{tree_id}",
+    "save": "PUT /api/v1/personal-trees/{tree_id}"
+  },
+  "write_semantics": {
+    "create_request": {"title": "我的树"},
+    "save_request": {
+      "expected_version": 1,
+      "title": "汽车学习",
+      "nodes": [
+        {"id": "root-id-from-create", "parent_id": null, "title": "汽车学习", "note": "", "sort_key": 0, "concept_id": null, "canvas_x": 10, "canvas_y": 20},
+        {"id": "stable-child-id", "parent_id": "root-id-from-create", "title": "材料", "note": "私人笔记", "sort_key": 0, "concept_id": "visible-world-concept-id", "canvas_x": null, "canvas_y": null}
+      ]
+    },
+    "document": "full replacement; one stable root, unique node ids and sibling sort keys, no cycles, at most 500 nodes",
+    "version": "integer, increases once per successful new save; expected_version checked under transaction lock",
+    "idempotency": "same actor, route, key and request returns same committed version; changed request returns 409",
+    "reference": "new concept_id must be currently readable on save; each reopen and replay rechecks current visibility",
+    "hidden_reference_roundtrip": "when a read node has reference_unavailable=true and concept_id=null, send that flag with the same node id to preserve its previous hidden link during another edit; the server rejects forged or newly visible placeholders; explicit false plus null removes the link"
+  },
+  "read_projection": {
+    "schema_version": 1,
+    "tree_id": "stable server UUID",
+    "root_node_id": "stable server UUID",
+    "version": 2,
+    "title": "汽车学习",
+    "nodes": "full private node document; readable concept gains concept{id,revision_id,title}; revoked concept_id and concept become null with reference_unavailable=true; concept is read-only and omitted from save request"
+  },
+  "errors": {
+    "401": "AUTH_REQUIRED",
+    "403": ["CSRF_REQUIRED", "ACCESS_DENIED"],
+    "404": "RESOURCE_NOT_FOUND for absent, cross-account, or unreadable concept",
+    "409": ["TREE_VERSION_CONFLICT", "IDEMPOTENCY_KEY_REUSED"],
+    "422": ["VALIDATION_FAILED", "TREE_STRUCTURE_INVALID"]
+  },
+  "not_in_scope": ["share", "copy", "download", "restore", "markdown", "bulk_import"]
+}

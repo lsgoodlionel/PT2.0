@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "task": "W1-WORLD-BROWSE-R7",
+  "base_commit": "42df8ce36b2f9886d31206407bb2046e1c9f5140",
+  "prior_integrated_manifest_sha256": "2dbf0ee3a184db0c9a02086efb2d501de0b46ea055d3c19cd17974f8e98d2adb",
+  "fe_handoff": "交付/W2/FE-WORLD-BROWSE.md",
+  "fe_asset_allowlist": [
+    {
+      "source": "FE-WORLD-BROWSE/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "fbb39b29bf64b7b248153003fb4599b875f485947c15ece3b1dc3151495af1cd",
+      "bytes": 406
+    },
+    {
+      "source": "FE-WORLD-BROWSE/dist/assets/index-DpPEJkbB.js",
+      "destination": "web/assets/index-DpPEJkbB.js",
+      "sha256": "6dec9dd2d8361811ca22744adf45ad370d702adb1ff98c0cc74d73e021fdae55",
+      "bytes": 325025
+    },
+    {
+      "source": "FE-WORLD-BROWSE/dist/assets/index-C0eyg6pn.css",
+      "destination": "web/assets/index-C0eyg6pn.css",
+      "sha256": "94e600881be01b052013fbc9b7cda04937610738f9813302e8957c81879686d9",
+      "bytes": 17027
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-ZbBjsXuW.js",
+    "web/assets/index-OI_av2lH.css"
+  ],
+  "preserved_migrations": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees"
+  ],
+  "engineering_files": {
+    "README.md": "40b0942a7c4333778c2064e407b739a8523f08781eff45e1c22bd5984de0b0ca",
+    ".github/workflows/v2-ci.yml": "ab0401e3321754bce70370235c820fd4cf41dccdc9e7b87a92b136abcc0cfc52",
+    "scripts/check_world_r7_inputs.py": "c9e5841655fc874c7ec8422b179173d3f06c58fb3940c559d0a6cd657ad3d88e",
+    "scripts/world_browse_pg_smoke.py": "a27ebf89a5c54f58834c74c041f49dd1dd69ff93fbbcbb4f61f97e7b735149d1",
+    "scripts/c2_pg_same_origin_smoke.py": "bae792aba3c667ba8d867382c962d0425b16341948f723257d37d210fdee3b48",
+    "scripts/w2_personal_same_origin_smoke.py": "e1ae50700a237a3c59ae11a7b73a7cefa61bdf6249ca9fca184f7c485527229e"
+  }
+}

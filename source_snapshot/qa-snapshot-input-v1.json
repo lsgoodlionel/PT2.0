@@ -1,0 +1,38 @@
+{
+  "contract_version": "be-source-snapshot-r15-v1",
+  "scope": "isolated_synthetic_read_only",
+  "base": {
+    "formal_eng_commit": "cae9ff43b967ee34f6030f5960bcbe8932ff937d",
+    "formal_migration_last": "011",
+    "candidate_source_origin_commit": "456a9426a982418ae252812e233989cc2a61dc91",
+    "candidate_migration_last": "013",
+    "publication_enabled": false
+  },
+  "inputs_sha256": {
+    "../BE-SOURCE-EVAL/source_use_evaluator.py": "8087cd21467b98911c2e6bb2fad2b2576f8db5785ca97b1fc739cbf4f25b1297",
+    "synthetic_schema.sql": "965d918b1e17da5d7fc8677602367bd888d90b9fe5da2ad34de2aea04c45600a",
+    "snapshot_adapter.py": "1eedc354a8ef748dcac2a2b6f3106309f9044f71eef041e5fec5f17b9a0e7251",
+    "test_snapshot_adapter.py": "b1442bb78cfb7ba8eefebef0b0c9958e8bf962722fd3e62212ba2a8c1d107720",
+    "postgres_snapshot_adapter.py": "4f0743d218d822d99ed880c551f40a62c807aca3c35a481c56887281ac930d5d",
+    "pg_snapshot_smoke.py": "44eba95250c759108b1f0d3897e461569ec4b197e825f0c6526732331a60793f"
+  },
+  "observed": {
+    "sqlite_unit_tests": 13,
+    "postgres_checks": 15,
+    "postgres_log_sha256": "d4af2f987edc1c9db8e21d3693ec9ef471b07de598b6ca3683b98b56acbbcea9",
+    "public_schema_unchanged": true,
+    "postgres_read_only_transaction_enforced": true,
+    "legacy_012_free_text_rejected": true,
+    "inflight_snapshot_stable_next_snapshot_sees_revocation": true
+  },
+  "postgres_local_images": {
+    "postgres:16-alpine": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "pt2_ci_w3source_r14-api:latest": "sha256:3c7ce79331a117d4b843549eeb75c09ecfd366bd4d1c2199a92be309ccdf66d5"
+  },
+  "qa_required_boundaries": [
+    "Use own disposable PostgreSQL/SQLite database and own container/network names.",
+    "Do not infer real rights from injected verified fields or legacy 012 JSON.",
+    "Do not load this synthetic schema as a numbered production migration.",
+    "Keep product HTTP, export and publication paths disconnected."
+  ]
+}

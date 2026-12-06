@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "task": "W2-ENG-R5",
+  "base_commit": "e5fea34a6ff475f4554d9e62a7a4e7efb137c1d9",
+  "be_handoff_sha256": "177b45e8c3e144dceefbb65bf0cb6b9d700b4b6c86321608040c9446ca9d5889",
+  "frozen_c2_handoff_sha256": "ba9512f384a6a13142a7a84e63cc3db12ba0797799e591e234519565b1fc2ee6",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees"
+  ],
+  "prior_integrated_manifest_sha256": "c072cf68fd74d9235860d7fd715fa4b956fc7888d3465311ab889c6633fab6ed",
+  "be_allowlist": [
+    {
+      "source": "BE-W2/postgres/007_personal_trees.sql",
+      "destination": "api/postgres/007_personal_trees.sql",
+      "source_sha256": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+      "integrated_sha256": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+      "bytes": 661,
+      "sha256": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4"
+    },
+    {
+      "source": "BE-W2/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "source_sha256": "6fa95fa324b0238a885eff249e665c73d2585a1aedb9465d515f435593e7d539",
+      "integrated_sha256": "325fdf167a76db5903d80e9a70d083a3b77451d87143f6716930bc3be557a411",
+      "bytes": 18643,
+      "sha256": "6fa95fa324b0238a885eff249e665c73d2585a1aedb9465d515f435593e7d539"
+    },
+    {
+      "source": "BE-W2/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "source_sha256": "2165fef18bfe987c50c7db58cff04ec8c1449b2b007d99c31ac98c6f7bd83eae",
+      "integrated_sha256": "e77f58f25ac268c74e24ef5a538b3b13987012ba7d16fa943e7913bdff6516b6",
+      "bytes": 29727,
+      "sha256": "2165fef18bfe987c50c7db58cff04ec8c1449b2b007d99c31ac98c6f7bd83eae"
+    },
+    {
+      "source": "BE-W2/ptbe/personal_tree_api.py",
+      "destination": "api/ptbe/personal_tree_api.py",
+      "source_sha256": "c9546163d087f3c1ab1ab01d4e98874ece12e59d61f733f0cd7b02c8b021803c",
+      "integrated_sha256": "c9546163d087f3c1ab1ab01d4e98874ece12e59d61f733f0cd7b02c8b021803c",
+      "bytes": 11379,
+      "sha256": "c9546163d087f3c1ab1ab01d4e98874ece12e59d61f733f0cd7b02c8b021803c"
+    },
+    {
+      "source": "BE-W2/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "source_sha256": "546d3e97a5026797b83e8bf6139f4a8cdec4b06fa4685e597c155319b5e66cf3",
+      "integrated_sha256": "546d3e97a5026797b83e8bf6139f4a8cdec4b06fa4685e597c155319b5e66cf3",
+      "bytes": 122807,
+      "sha256": "546d3e97a5026797b83e8bf6139f4a8cdec4b06fa4685e597c155319b5e66cf3"
+    },
+    {
+      "source": "BE-W2/contracts/personal-tree-v1.json",
+      "destination": "api/contracts/personal-tree-v1.json",
+      "source_sha256": "d99c359bce5ff074f67c8bf36fd4fa35d642a60ffbe5fffadfe78414fcf2bc2f",
+      "integrated_sha256": "d99c359bce5ff074f67c8bf36fd4fa35d642a60ffbe5fffadfe78414fcf2bc2f",
+      "bytes": 2587,
+      "sha256": "d99c359bce5ff074f67c8bf36fd4fa35d642a60ffbe5fffadfe78414fcf2bc2f"
+    },
+    {
+      "source": "BE-W2/contracts/w2-personal-tree-handoff-v1.json",
+      "destination": "api/contracts/w2-personal-tree-handoff-v1.json",
+      "source_sha256": "177b45e8c3e144dceefbb65bf0cb6b9d700b4b6c86321608040c9446ca9d5889",
+      "integrated_sha256": "177b45e8c3e144dceefbb65bf0cb6b9d700b4b6c86321608040c9446ca9d5889",
+      "bytes": 1464,
+      "sha256": "177b45e8c3e144dceefbb65bf0cb6b9d700b4b6c86321608040c9446ca9d5889"
+    }
+  ],
+  "fe_asset_allowlist": [
+    {
+      "source": "FE/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "69d8c679e0f4009780e18a487e3897469e7a99cd84d190894702b5060463a43c",
+      "bytes": 406
+    },
+    {
+      "source": "FE/dist/assets/index-2ZkHLNKX.js",
+      "destination": "web/assets/index-2ZkHLNKX.js",
+      "sha256": "da1c65b3bbbbb45814ff31c503dc07cdb57a5bc605a3d9a508b7cc86865795b3",
+      "bytes": 314475
+    },
+    {
+      "source": "FE/dist/assets/index-CEQFhzdr.css",
+      "destination": "web/assets/index-CEQFhzdr.css",
+      "sha256": "2a4062ed4c94c57235d8be78ca00d8ba167b1a4f974370ea4a0d9cb2ce583019",
+      "bytes": 15720
+    }
+  ],
+  "engineering_files": {
+    "README.md": "6dd6fe7b15690a773cfc16529cab52522fcb094998a18760134da386e8d41e2f",
+    "api/entrypoint.py": "9888bfe8cd1d944549c2d46451805b81abecbfb0c5637af7c743105bb73e5cf8",
+    "scripts/smoke.py": "867fee1434c59a02e82ea79e0905268d8d9b4262f9da69a01b16f632eb5366b1",
+    "scripts/h_preview_smoke.py": "8113ef406ebcd7058e8f14ff0c0ea49fc64fac0fa91af63d10c6f5d01fd8fbdb",
+    "scripts/c2_pg_same_origin_smoke.py": "a183a3cba9efc37358933d3062a0c8292d6858105b7c6cbfae69a6052e67d6df",
+    "scripts/w2_personal_same_origin_smoke.py": "e985f74b3d25b1f83eb09b83171e81dca68a8932529740bc4e493dc2a1a1720b",
+    "scripts/check_w2_inputs.py": "8069a98f3b144ec932a6fa8f5971ca91715568fbedc6872f740e7a461b4f7e93",
+    ".github/workflows/v2-ci.yml": "1a4e7a2cecfa5dbf558a83d30aa1d28c70892066a054d301aed189071596c778"
+  }
+}

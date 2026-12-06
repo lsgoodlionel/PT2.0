@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "status": "candidate_for_kb_review",
+  "types": [
+    {
+      "code": "general",
+      "label": "通用"
+    },
+    {
+      "code": "object",
+      "label": "对象"
+    },
+    {
+      "code": "material",
+      "label": "材料"
+    },
+    {
+      "code": "process",
+      "label": "工序"
+    },
+    {
+      "code": "equipment",
+      "label": "设备"
+    },
+    {
+      "code": "role",
+      "label": "岗位"
+    },
+    {
+      "code": "service",
+      "label": "服务"
+    },
+    {
+      "code": "method",
+      "label": "方法"
+    },
+    {
+      "code": "term",
+      "label": "术语"
+    }
+  ]
+}

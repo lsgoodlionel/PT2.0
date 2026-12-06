@@ -1,0 +1,39 @@
+{
+  "formal_base_commit": "cae9ff43b967ee34f6030f5960bcbe8932ff937d",
+  "g01_source_commit": "50d2a8a9813aa2ae9167db7ac072afb4cf7f7de0",
+  "formal_manifest_sha256": "1411f9393ae94b6155a4563264e8d7fe81b2ef6855932ac37c8d82ce9a8cc61d",
+  "g01_manifest_sha256": "670f62d804252b3be6281b5b3c6d4d45efbc94ae4f0fd74ae7d55bfcadbb31f9",
+  "combined_manifest_sha256": "6fa1fc7eea1bd964f77ef8938540772ef742d204629671ad5d12e4748eea911d",
+  "formal_a11y_manifest_sha256": "9d6f257163cef9a013e93c26c8ab75985b1692fdbbcf4d18e1316e957db39a74",
+  "g01_r02_manifest_sha256": "b8cb52512830e5ff04dac0a0c93f37012ae6c03e1329a5da03e171d37fffb4a3",
+  "expected_input_count": 110,
+  "formal_main_assets": {
+    "web/index.html": "ab7888db20769519b18f979207ce744cdbb3c7235d030f4427f0736d50d46cd3",
+    "web/assets/index-q9SEP1nk.js": "22402e544f130043d17e23b020dc47e5bc13bab460d9d4a5ac7e69a455aea54d",
+    "web/assets/index-DewAbsni.css": "574745f4bd5203ce2b8a227bce88bca6aa847d4cc24feca78125e20a221fa964"
+  },
+  "migration_sha256": {
+    "002_concept_type.sql": "a0dcdd1a6cd3b8a0b60e6c08129a8efce687689af7590ac9606bc946580e2a2e",
+    "003_kb_staging.sql": "130b6b0157df8623f52b1e934acbe991af5fe5ee6e7180356f4c63f25aca4f75",
+    "004_kb_package_reviews.sql": "f73f5f806d733870bce954c3555e46fef62d15e1c864b09fa64cc276ecf42dc7",
+    "005_email_activation.sql": "8be2ebe6f247309290e0a032cd548f496318fb3685fde6f60f9f469bbb662a28",
+    "006_authorized_export.sql": "8c45f8e4edcdf95a75591f8d9767a76b5f3893564dedeacf9c169d6d9238fedb",
+    "007_personal_trees.sql": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+    "008_personal_tree_shares.sql": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba",
+    "009_share_receive_codes.sql": "08e7475d9ec8f5c8d49abdc6cc610b812d87e59e747c97b30c6a9684b33a2af7",
+    "010_personal_tree_revision_metadata.sql": "f3af7d70a7fac94eb4bb6665d68b02c202683393f7deed87cdfa0b8a1768f1d7",
+    "011_share_term_and_copy_provenance.sql": "ab1191aa5287e5871792946eb1f236f786d19c4b4f38df88b3d6311df14611a1",
+    "012_kb_release_evidence.sql": "731eeaf1da29176ee1e271f7f35d4fce3b16c9efbc0f54c9b519d932ff5619e3",
+    "013_kb_vocabulary_identity.sql": "19318870e832cfa76cd65f5f6d7789e371b37158577667a4944dfe29b527a42c",
+    "014_source_rights_entities.sql": "11a483d6d183a3748a2866744ac38a85fd34b53c03337f11b3b5154a2bea6358",
+    "015_account_recovery.sql": "01011f4ca94ba00695020349c902b30fc493591adabf4c6b2b2fb2e758371b40",
+    "016_g01_review_audit.sql": "c22cf1232a67c6f0dc7f975830d0080bae65b8d1747de48e35c09418c76b9f30",
+    "schema_v1.sql": "763ec369c8bc36a2137f2b2f7d6e76f8f3a8345a3915183518e7fbc3c7113d22"
+  },
+  "sqlite_016_sha256": "c27c026d93c472acece096fbe9c3fbf057471eb61d1de3ac463304b64908e3b2",
+  "defaults": {
+    "g01_publication": false,
+    "r02_full_matrix_signed": false,
+    "recovery_enabled_in_compose": false
+  }
+}

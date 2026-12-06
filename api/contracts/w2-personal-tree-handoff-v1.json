@@ -1,0 +1,26 @@
+{
+  "contract_version": "w2-personal-tree-handoff-v1",
+  "frozen_c2_handoff_sha256": "ba9512f384a6a13142a7a84e63cc3db12ba0797799e591e234519565b1fc2ee6",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees"
+  ],
+  "files_sha256": {
+    "README.md": "ee6f96761adc14d5f9bfa2698cb74f380cf03bc0d4f4f46eda09c7793e13e039",
+    "postgres/007_personal_trees.sql": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+    "ptbe/db.py": "6fa95fa324b0238a885eff249e665c73d2585a1aedb9465d515f435593e7d539",
+    "ptbe/app.py": "2165fef18bfe987c50c7db58cff04ec8c1449b2b007d99c31ac98c6f7bd83eae",
+    "ptbe/personal_tree_api.py": "c9546163d087f3c1ab1ab01d4e98874ece12e59d61f733f0cd7b02c8b021803c",
+    "tests/test_personal_tree_api.py": "f21d1c6b8ab298984d60403c5c24e22a42983b451bae27ab99184afd993c683e",
+    "tests/test_personal_tree_postgres.py": "c26bbf91a948763fa4d6de98771673641fd82ad571f220238631cde24a452e0a",
+    "ptbe/verify_w2_handoff.py": "51c0bb73ece637fb9832e9bbf9dda2aaa2bcbee436c9d06dc0a00c52815f3a98",
+    "contracts/openapi-v1.json": "546d3e97a5026797b83e8bf6139f4a8cdec4b06fa4685e597c155319b5e66cf3",
+    "contracts/personal-tree-v1.json": "d99c359bce5ff074f67c8bf36fd4fa35d642a60ffbe5fffadfe78414fcf2bc2f"
+  },
+  "bundle_sha256": "5d72e2124abc50535747fa379a91844af3adf967d54fd5a6fe8411a6ac70e1c1"
+}

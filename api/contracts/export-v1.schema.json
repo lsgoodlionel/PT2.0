@@ -1,0 +1,272 @@
+{
+  "contract_version": "graph-export-v1",
+  "request": {
+    "properties": {
+      "schema_version": {
+        "const": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "root_category_id": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Root Category Id",
+        "type": "string"
+      },
+      "format": {
+        "enum": [
+          "json",
+          "csv"
+        ],
+        "title": "Format",
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "root_category_id",
+      "format"
+    ],
+    "title": "ExportRequest",
+    "type": "object"
+  },
+  "ticket": {
+    "properties": {
+      "export_id": {
+        "title": "Export Id",
+        "type": "string"
+      },
+      "schema_version": {
+        "const": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "format": {
+        "enum": [
+          "json",
+          "csv"
+        ],
+        "title": "Format",
+        "type": "string"
+      },
+      "root_category_id": {
+        "title": "Root Category Id",
+        "type": "string"
+      },
+      "expires_at": {
+        "title": "Expires At",
+        "type": "string"
+      },
+      "download_path": {
+        "title": "Download Path",
+        "type": "string"
+      },
+      "node_count": {
+        "title": "Node Count",
+        "type": "integer"
+      },
+      "edge_count": {
+        "title": "Edge Count",
+        "type": "integer"
+      },
+      "source_count": {
+        "title": "Source Count",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "export_id",
+      "schema_version",
+      "format",
+      "root_category_id",
+      "expires_at",
+      "download_path",
+      "node_count",
+      "edge_count",
+      "source_count"
+    ],
+    "title": "ExportTicket",
+    "type": "object"
+  },
+  "download_json": {
+    "$defs": {
+      "ExportEdge": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "from_id": {
+            "title": "From Id",
+            "type": "string"
+          },
+          "to_id": {
+            "title": "To Id",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "object"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "from_id",
+          "to_id",
+          "fields",
+          "source_id"
+        ],
+        "title": "ExportEdge",
+        "type": "object"
+      },
+      "ExportNode": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "revision_id": {
+            "title": "Revision Id",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "object"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "revision_id",
+          "fields",
+          "source_ids"
+        ],
+        "title": "ExportNode",
+        "type": "object"
+      },
+      "ExportSource": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "fields"
+        ],
+        "title": "ExportSource",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "schema_version": {
+        "const": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "root_category_id": {
+        "title": "Root Category Id",
+        "type": "string"
+      },
+      "nodes": {
+        "items": {
+          "$ref": "#/$defs/ExportNode"
+        },
+        "title": "Nodes",
+        "type": "array"
+      },
+      "edges": {
+        "items": {
+          "$ref": "#/$defs/ExportEdge"
+        },
+        "title": "Edges",
+        "type": "array"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/ExportSource"
+        },
+        "title": "Sources",
+        "type": "array"
+      }
+    },
+    "required": [
+      "schema_version",
+      "root_category_id",
+      "nodes",
+      "edges",
+      "sources"
+    ],
+    "title": "ExportPayload",
+    "type": "object"
+  },
+  "csv": {
+    "encoding": "UTF-8-BOM",
+    "columns": [
+      "schema_version",
+      "kind",
+      "id",
+      "from_id",
+      "to_id",
+      "source_id",
+      "field",
+      "value",
+      "revision_id"
+    ],
+    "record_kinds": [
+      "node",
+      "node_source",
+      "edge",
+      "source"
+    ],
+    "formula_escape": "prefix apostrophe when a cell begins, after whitespace, with = + - @",
+    "line_ending": "CRLF"
+  },
+  "permissions": {
+    "grant_default": "deny",
+    "checks": [
+      "root_category",
+      "node",
+      "node_field",
+      "edge",
+      "edge_field",
+      "source",
+      "source_field"
+    ],
+    "recheck": [
+      "generation",
+      "download"
+    ],
+    "download_on_change": "404 RESOURCE_NOT_FOUND"
+  },
+  "limits": {
+    "nodes": 100,
+    "edges": 200,
+    "sources": 200,
+    "ticket_minutes": 10
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "round": "W3-G01-RUNTIME-R16",
+  "base_commit": "d7277ebbfadd34c6297f376a22ecae5a69654b68",
+  "be_commit": "c88fea73a405537437902d331ed7c7f13b313ea1",
+  "be_manifest_sha256": "428c75f9bf7d8e2d78e0f7506887aef59f8bebbe7a39b8a12ee795023ecaa1eb",
+  "prior_manifest_sha256": "0b38c7b6f003daa8dc6cdcca6d255bbb51294ac89ac67f8a3a733e030844f9ed",
+  "migration_016_pg_sha256": "c22cf1232a67c6f0dc7f975830d0080bae65b8d1747de48e35c09418c76b9f30",
+  "migration_016_sqlite_sha256": "c27c026d93c472acece096fbe9c3fbf057471eb61d1de3ac463304b64908e3b2",
+  "production_write_disabled": true,
+  "publication_enabled": false,
+  "diagnostic_grants_not_production": true,
+  "changes": [
+    {
+      "source": "BE-G01-RUNTIME-R16/api/migrate.py",
+      "destination": "api/migrate.py",
+      "sha256": "1bd8f13cce4202e2b8dd1ef4b4c77fd7b2793a92b2e590263799a73a88d3ef14",
+      "bytes": 390,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "sha256": "a18615dff40c151c79b0f44bdfecdcd3f0e940552f590c0d0baa4c38020658c5",
+      "bytes": 31357,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "sha256": "e3d67a1e2d80ad6805a16419ceaeeef7a72bc3f12c370bf6b54bada0073b7199",
+      "bytes": 33953,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/ptbe/g01_dualstore_experiment.py",
+      "destination": "api/ptbe/g01_dualstore_experiment.py",
+      "sha256": "8ec388983e903d349508ac429a1e5d3435cf69ecead19b32f1297f0aaaa50e93",
+      "bytes": 28404,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/ptbe/package_lock.py",
+      "destination": "api/ptbe/package_lock.py",
+      "sha256": "6ed34650e4370051a8c6b154e4d1370768b49543ef1c5b2e87a537cf549d9476",
+      "bytes": 726,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/ptbe/source_use_decisions.py",
+      "destination": "api/ptbe/source_use_decisions.py",
+      "sha256": "84f9ce42deac8b6179d07367b2c7190c0761d47dc7b59da2de369ab44b86090b",
+      "bytes": 8772,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/tests/test_g01_dualstore_experiment.py",
+      "destination": "api/tests/test_g01_dualstore_experiment.py",
+      "sha256": "becdd467297a50861514aea3fd5b6e360cdbc17b4c2f2faf681dc8151ca71153",
+      "bytes": 40753,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/api/tests/test_runtime_mode_r16.py",
+      "destination": "api/tests/test_runtime_mode_r16.py",
+      "sha256": "a689ae96e196e9a644b21f917cbf863c0740b9279a91d5177da5f94c197be049",
+      "bytes": 1581,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_http_smoke.py",
+      "destination": "scripts/g01_runtime_http_smoke.py",
+      "sha256": "bb049cd0d6b66ef3fc66974ed12481894cb6ff3ca689553d0182a639a4e27eb5",
+      "bytes": 1964,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_ledger_pg_smoke.py",
+      "destination": "scripts/g01_runtime_ledger_pg_smoke.py",
+      "sha256": "6701d1b7031a27fadf4bfa42637a6758cea1d24818b75d0a41707f65f72557ff",
+      "bytes": 2154,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_lock_pg_smoke.py",
+      "destination": "scripts/g01_runtime_lock_pg_smoke.py",
+      "sha256": "2b4938a377dd141e1fbc2c10cfcc0b0311baf74094efcd97e6daae4b52c0b2bc",
+      "bytes": 7601,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_nginx.conf",
+      "destination": "scripts/g01_runtime_nginx.conf",
+      "sha256": "493377ee0dcf370d115b0f4e499f17e8ab454791b6304866f3b12242413e35e7",
+      "bytes": 294,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_probe_grants.sql",
+      "destination": "scripts/g01_runtime_probe_grants.sql",
+      "sha256": "faeb3bf0e488141385ea645826e6c643afe6a3154eae672c00bf630496f6fa93",
+      "bytes": 795,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_role_smoke.py",
+      "destination": "scripts/g01_runtime_role_smoke.py",
+      "sha256": "128d6aec004ee293718dfc0a2e2ab60d75f2c3cab16683f25762c5f093598cb2",
+      "bytes": 4188,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    },
+    {
+      "source": "BE-G01-RUNTIME-R16/scripts/g01_runtime_wait_pg_smoke.py",
+      "destination": "scripts/g01_runtime_wait_pg_smoke.py",
+      "sha256": "a5453d19059f60051cd69a982aa88976c5c10c9c2f14c81cca8c174a67ac9579",
+      "bytes": 4045,
+      "source_commit": "c88fea73a405537437902d331ed7c7f13b313ea1"
+    }
+  ]
+}

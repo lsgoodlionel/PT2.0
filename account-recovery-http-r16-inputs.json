@@ -1,0 +1,122 @@
+{
+  "round": "W1-ACCOUNT-RECOVERY-HTTP-R16",
+  "base_commit": "b27acfbb75e659f62fcfb15df50811dafcd9c984",
+  "be_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+  "prior_integrated_manifest_sha256": "b8cde0fabfef99764ba543c96ee31ccded713a84a103e824ecb6ea55071ef16c",
+  "be_machine_contract_sha256": "9f425d131fa87cf0d8fbaef7c3f9617b7b289a78a955b8851fa37bc806f4dc80",
+  "migration_order": [
+    "012_kb_release_evidence",
+    "013_kb_vocabulary_identity",
+    "014_source_rights_entities",
+    "015_account_recovery"
+  ],
+  "publication_enabled": false,
+  "recovery_candidate_default_off": true,
+  "trusted_proxy_required_for_release": true,
+  "changes": [
+    {
+      "destination": "api/candidate/account_recovery_storage.sql",
+      "integrated_sha256": "01011f4ca94ba00695020349c902b30fc493591adabf4c6b2b2fb2e758371b40",
+      "integrated_bytes": 826,
+      "source": "BE-ACCOUNT-RECOVERY-HTTP-R16/api/candidate/account_recovery_storage.sql",
+      "source_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+      "source_sha256": "01011f4ca94ba00695020349c902b30fc493591adabf4c6b2b2fb2e758371b40",
+      "source_bytes": 826
+    },
+    {
+      "destination": "api/ptbe/app.py",
+      "integrated_sha256": "aaf57f3ca44a2bafb484f1f1288a03c10897f5b6a640c9d3b3228a057b221aab",
+      "integrated_bytes": 30850,
+      "source": "BE-ACCOUNT-RECOVERY-HTTP-R16/api/ptbe/app.py",
+      "source_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+      "source_sha256": "437310f9a73022e6e9f85cfba2ae43a6a7ee29edc7289c88ac7e300bfb4ac3d1",
+      "source_bytes": 30632
+    },
+    {
+      "destination": "api/ptbe/recovery_api.py",
+      "integrated_sha256": "aab1ec27fc84d864f880c4a7763c4f0c026f5904fc4c3bbe13ed9f4651c7145f",
+      "integrated_bytes": 5562,
+      "source": "BE-ACCOUNT-RECOVERY-HTTP-R16/api/ptbe/recovery_api.py",
+      "source_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+      "source_sha256": "aab1ec27fc84d864f880c4a7763c4f0c026f5904fc4c3bbe13ed9f4651c7145f",
+      "source_bytes": 5562
+    },
+    {
+      "destination": "api/ptbe/recovery_service.py",
+      "integrated_sha256": "df3d83abd1b54bdab43c7ca043795ec3d7702cf07bb7effc06a6ad27c8c477c2",
+      "integrated_bytes": 6795,
+      "source": "BE-ACCOUNT-RECOVERY-HTTP-R16/api/ptbe/recovery_service.py",
+      "source_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+      "source_sha256": "df3d83abd1b54bdab43c7ca043795ec3d7702cf07bb7effc06a6ad27c8c477c2",
+      "source_bytes": 6795
+    },
+    {
+      "destination": "api/tests/test_recovery_http_r16.py",
+      "integrated_sha256": "a3f5b82eb57ba775ba8b0ed5542b5a046a723006c435a46630a2a7a244cc58e7",
+      "integrated_bytes": 7195,
+      "source": "BE-ACCOUNT-RECOVERY-HTTP-R16/api/tests/test_recovery_http_r16.py",
+      "source_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+      "source_sha256": "f84e0ec45ef7cc6cff21412eded74c8ee1aa31894cc7bf4af6c2aa6babad5ebd",
+      "source_bytes": 7896
+    },
+    {
+      "destination": "scripts/recovery_http_pg_smoke.py",
+      "integrated_sha256": "c330f7e1b391682d0684bb767c61664dbb213388798c611ddb6d72721bdb9f5c",
+      "integrated_bytes": 2335,
+      "source": "BE-ACCOUNT-RECOVERY-HTTP-R16/scripts/recovery_http_pg_smoke.py",
+      "source_commit": "6cc0524daca5c8543719eba5a90950c1cae14ab2",
+      "source_sha256": "d8c67946c58393b533f93887a3d98ca4f12fa9d14f53a253b8c027dfa732c269",
+      "source_bytes": 2769
+    },
+    {
+      "destination": "api/contracts/account-recovery-v2-r16.json",
+      "integrated_sha256": "9f425d131fa87cf0d8fbaef7c3f9617b7b289a78a955b8851fa37bc806f4dc80",
+      "integrated_bytes": 5282,
+      "source": "BE-ACCOUNT-RECOVERY/account-recovery-v2.json",
+      "source_sha256": "9f425d131fa87cf0d8fbaef7c3f9617b7b289a78a955b8851fa37bc806f4dc80",
+      "source_bytes": 5282
+    },
+    {
+      "destination": "api/postgres/015_account_recovery.sql",
+      "integrated_sha256": "01011f4ca94ba00695020349c902b30fc493591adabf4c6b2b2fb2e758371b40",
+      "integrated_bytes": 826,
+      "source": "ENG-R16/account-015-integration"
+    },
+    {
+      "destination": "api/ptbe/db.py",
+      "integrated_sha256": "98f4db55f79dc25060fa637d1dd4718b65a48820a469d6cf511aa4ed12f2778c",
+      "integrated_bytes": 26913,
+      "source": "ENG-R16/account-015-integration"
+    },
+    {
+      "destination": "api/entrypoint.py",
+      "integrated_sha256": "34d882e6282d461cf5db0da44abc6070f2a75551f43fa94484a85c327e9cb9c0",
+      "integrated_bytes": 4240,
+      "source": "ENG-R16/account-015-integration"
+    },
+    {
+      "destination": "scripts/smoke.py",
+      "integrated_sha256": "68c46e64c602460eaa66fc5e0f19fc953846ba9ad700e10630887bcdf75b8530",
+      "integrated_bytes": 1840,
+      "source": "ENG-R16/account-015-integration"
+    },
+    {
+      "destination": "scripts/h_preview_smoke.py",
+      "integrated_sha256": "9c86ff84904092a497aeba4bde9abfaf69570179e0440a714f5e23ff203dcb4c",
+      "integrated_bytes": 2002,
+      "source": "ENG-R16/account-015-integration"
+    },
+    {
+      "destination": "compose.yaml",
+      "integrated_sha256": "3cd5eb7a451457a6f0e0b34373a04c72d744d5ebb654b484850075d3def0aada",
+      "integrated_bytes": 1908,
+      "source": "ENG-R16/account-015-integration"
+    },
+    {
+      "destination": "docker/nginx.conf",
+      "integrated_sha256": "72a82e92e371c549b38e929dfebfb11067c54d4b2d2faa1b2495f4d9494c498f",
+      "integrated_bytes": 513,
+      "source": "ENG-R16/account-015-integration"
+    }
+  ]
+}

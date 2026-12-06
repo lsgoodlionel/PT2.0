@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "status": "candidate_for_kb_review",
+  "types": [
+    {
+      "code": "HAS_COMPONENT",
+      "forward_label": "包含部件",
+      "inverse_label": "是其组成部分"
+    },
+    {
+      "code": "USES_MATERIAL",
+      "forward_label": "使用材料",
+      "inverse_label": "可用于"
+    },
+    {
+      "code": "PRODUCED_BY_PROCESS",
+      "forward_label": "可由工序产出",
+      "inverse_label": "可产出"
+    },
+    {
+      "code": "USES_INPUT",
+      "forward_label": "可使用原料",
+      "inverse_label": "可作为原料"
+    },
+    {
+      "code": "OBTAINED_BY_PROCESS",
+      "forward_label": "可由过程取得",
+      "inverse_label": "可取得"
+    },
+    {
+      "code": "USES_EQUIPMENT",
+      "forward_label": "使用设备",
+      "inverse_label": "可用于"
+    },
+    {
+      "code": "INVOLVES_ROLE",
+      "forward_label": "涉及岗位",
+      "inverse_label": "参与"
+    },
+    {
+      "code": "APPLIES_TO",
+      "forward_label": "适用于",
+      "inverse_label": "适用对象包括"
+    },
+    {
+      "code": "REQUIRES_SKILL",
+      "forward_label": "需要技能",
+      "inverse_label": "可用于"
+    },
+    {
+      "code": "USES_TOOL",
+      "forward_label": "使用工具",
+      "inverse_label": "可用于"
+    }
+  ]
+}

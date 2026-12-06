@@ -1,0 +1,65 @@
+{
+  "round": "W3-G01-STORAGE-016-R16",
+  "base_commit": "4d516edc40bb3487edc8370ab93f095847eacc4c",
+  "be_commit": "a2322a7c637dba1e45384b51ca2b0cb8a440be97",
+  "prior_manifest_sha256": "8aa637b2144412d0b719e469330561d2cacdb26989c124571c89342f270ea8b6",
+  "old_migrations_sha256": {
+    "002_concept_type.sql": "a0dcdd1a6cd3b8a0b60e6c08129a8efce687689af7590ac9606bc946580e2a2e",
+    "003_kb_staging.sql": "130b6b0157df8623f52b1e934acbe991af5fe5ee6e7180356f4c63f25aca4f75",
+    "004_kb_package_reviews.sql": "f73f5f806d733870bce954c3555e46fef62d15e1c864b09fa64cc276ecf42dc7",
+    "005_email_activation.sql": "8be2ebe6f247309290e0a032cd548f496318fb3685fde6f60f9f469bbb662a28",
+    "006_authorized_export.sql": "8c45f8e4edcdf95a75591f8d9767a76b5f3893564dedeacf9c169d6d9238fedb",
+    "007_personal_trees.sql": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+    "008_personal_tree_shares.sql": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba",
+    "009_share_receive_codes.sql": "08e7475d9ec8f5c8d49abdc6cc610b812d87e59e747c97b30c6a9684b33a2af7",
+    "010_personal_tree_revision_metadata.sql": "f3af7d70a7fac94eb4bb6665d68b02c202683393f7deed87cdfa0b8a1768f1d7",
+    "011_share_term_and_copy_provenance.sql": "ab1191aa5287e5871792946eb1f236f786d19c4b4f38df88b3d6311df14611a1",
+    "012_kb_release_evidence.sql": "731eeaf1da29176ee1e271f7f35d4fce3b16c9efbc0f54c9b519d932ff5619e3",
+    "013_kb_vocabulary_identity.sql": "19318870e832cfa76cd65f5f6d7789e371b37158577667a4944dfe29b527a42c",
+    "014_source_rights_entities.sql": "11a483d6d183a3748a2866744ac38a85fd34b53c03337f11b3b5154a2bea6358",
+    "015_account_recovery.sql": "01011f4ca94ba00695020349c902b30fc493591adabf4c6b2b2fb2e758371b40",
+    "schema_v1.sql": "763ec369c8bc36a2137f2b2f7d6e76f8f3a8345a3915183518e7fbc3c7113d22"
+  },
+  "publication_enabled": false,
+  "changes": [
+    {
+      "destination": "api/ptbe/db.py",
+      "sha256": "6f121e38d5ce44319558d801e1e7d4f3f63c26941982a857cc93f8f24c456913",
+      "bytes": 30622
+    },
+    {
+      "destination": "api/entrypoint.py",
+      "sha256": "6e3afb358d3522bb0424d5813b07dd982f1b88c71c8ee2ca58f3e37c57df85ee",
+      "bytes": 4451
+    },
+    {
+      "destination": "api/postgres/016_g01_review_audit.sql",
+      "sha256": "c22cf1232a67c6f0dc7f975830d0080bae65b8d1747de48e35c09418c76b9f30",
+      "bytes": 2912,
+      "be_source": "BE-G01-READWRITE-R16/api/candidate/g01_dualstore_postgres.sql",
+      "be_source_sha256": "b78675900ef2efe7ea890dc82b8df5fe3ae4e13b1515e8a4c3234fb3ebedfdf3"
+    },
+    {
+      "destination": "api/sqlite/016_g01_review_audit.sql",
+      "sha256": "c27c026d93c472acece096fbe9c3fbf057471eb61d1de3ac463304b64908e3b2",
+      "bytes": 3645,
+      "be_source": "BE-G01-READWRITE-R16/api/candidate/g01_dualstore_sqlite.sql",
+      "be_source_sha256": "d182ff794fb08946a56f033868526fc4bf03dd25d4265ff40d2fff0fbeae962a"
+    },
+    {
+      "destination": "scripts/smoke.py",
+      "sha256": "9534077bb3dced5fa06dc0695e066d312c01b918430bd00ccd814a7d4f3b9ae4",
+      "bytes": 1840
+    },
+    {
+      "destination": "scripts/h_preview_smoke.py",
+      "sha256": "9911f4bac0b7cffda4857d3951ac084a250414083e70bdb65737b1212a16820e",
+      "bytes": 2002
+    },
+    {
+      "destination": "scripts/g01_storage_016_smoke.py",
+      "sha256": "58f96683d1ddd0d6e4d3d65bf026298b4eff0ba6e545bc815dc3824a50bff4ea",
+      "bytes": 7572
+    }
+  ]
+}

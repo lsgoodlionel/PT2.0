@@ -1,0 +1,72 @@
+{
+  "base_commit": "f379d63d4b67abd96d928d24aa774d170fe25c05",
+  "prior_integrated_manifest_sha256": "1c0df3b862167d7c4f87bfb1c42bf3fd53e101cf98e06954ac0662c6ed58dd9d",
+  "be_handoff_sha256": "5b45d958256fbe45f6edc84f91420b7b0c9434a0c208d308b4cc44e9a20deab4",
+  "inputs": [
+    {
+      "source": "BE-SHARE-AUTHOR/postgres/009_share_receive_codes.sql",
+      "destination": "api/postgres/009_share_receive_codes.sql",
+      "source_sha256": "08e7475d9ec8f5c8d49abdc6cc610b812d87e59e747c97b30c6a9684b33a2af7",
+      "integrated_sha256": "08e7475d9ec8f5c8d49abdc6cc610b812d87e59e747c97b30c6a9684b33a2af7"
+    },
+    {
+      "source": "BE-SHARE-AUTHOR/ptbe/share_api.py",
+      "destination": "api/ptbe/share_api.py",
+      "source_sha256": "5cfdde72f026c39a17d4e7c463b5e8768b24851ed62bd003542e1af35734334f",
+      "integrated_sha256": "5cfdde72f026c39a17d4e7c463b5e8768b24851ed62bd003542e1af35734334f"
+    },
+    {
+      "source": "BE-SHARE-AUTHOR/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "source_sha256": "a143605900cd7ad41128bb15520f2859079bcbd247e662032c1ab5bf1d7a03f8",
+      "integrated_sha256": "84dd1c9502dbcc85f2bc5268f17ff196231fe9951b30e416de5842b0a93b9cf2"
+    },
+    {
+      "source": "BE-SHARE-AUTHOR/contracts/personal-tree-share-author-v1.json",
+      "destination": "api/contracts/personal-tree-share-author-v1.json",
+      "source_sha256": "27396d04534441cc91e62c667f7e11bebf9cad022af0a54d8da8919503aaa696",
+      "integrated_sha256": "27396d04534441cc91e62c667f7e11bebf9cad022af0a54d8da8919503aaa696"
+    },
+    {
+      "source": "BE-SHARE-AUTHOR/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "source_sha256": "746fa837964c95a496b6de58180a8d1a83e5d2bd45f5535a78d3cdaac37e2869",
+      "integrated_sha256": "746fa837964c95a496b6de58180a8d1a83e5d2bd45f5535a78d3cdaac37e2869"
+    },
+    {
+      "source": "BE-SHARE-AUTHOR/contracts/share-author-handoff-v1.json",
+      "destination": "api/contracts/share-author-handoff-v1.json",
+      "source_sha256": "5b45d958256fbe45f6edc84f91420b7b0c9434a0c208d308b4cc44e9a20deab4",
+      "integrated_sha256": "5b45d958256fbe45f6edc84f91420b7b0c9434a0c208d308b4cc44e9a20deab4"
+    },
+    {
+      "source": "FE-AUTHOR-R11/dist-author/index.html",
+      "destination": "web/index.html",
+      "source_sha256": "b3a337700fb858fa72f4a8e4fc2729889b9aa54caf08dabfdc17ed96525395e9",
+      "integrated_sha256": "b3a337700fb858fa72f4a8e4fc2729889b9aa54caf08dabfdc17ed96525395e9"
+    },
+    {
+      "source": "FE-AUTHOR-R11/dist-author/assets/index-BTb18lwm.js",
+      "destination": "web/assets/index-BTb18lwm.js",
+      "source_sha256": "4b40d08bcb4cfb36c85e41cd4e33ab03a7a5cad24c5c226fbca7a65191d58d05",
+      "integrated_sha256": "4b40d08bcb4cfb36c85e41cd4e33ab03a7a5cad24c5c226fbca7a65191d58d05"
+    },
+    {
+      "source": "FE-AUTHOR-R11/dist-author/assets/index-Ds0L8rRP.css",
+      "destination": "web/assets/index-Ds0L8rRP.css",
+      "source_sha256": "61be5055dfc3182cdf8547bbd1c4c8971653aa72910e99442a953f1147cd18ae",
+      "integrated_sha256": "61be5055dfc3182cdf8547bbd1c4c8971653aa72910e99442a953f1147cd18ae"
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-De4oARVe.js",
+    "web/assets/index-B6gt-tKK.css"
+  ],
+  "engineering_files": {
+    "README.md": "4a9402f70aab6141ca1358c0619e8915c8ab799d62371dba8ff66fab05ef8a39",
+    "api/entrypoint.py": "645afd0789b7b981077461d128adc6b0aa887c3265941b5469998a002cce1e78",
+    "scripts/smoke.py": "d64aed78f8cd59dc05cf28e31676ced740132032d2e28958b24d74d3c7a79ecf",
+    "scripts/h_preview_smoke.py": "643a1b5cca7475bd8351747d52a33d69a35878000ac8217801b83ac255287cc4",
+    "scripts/check_share_author_r11_inputs.py": "922d0f5edf22b0fc52105f9bb563916d2557809c959113b0e5468bca302b08d4"
+  }
+}

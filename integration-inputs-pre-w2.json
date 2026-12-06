@@ -1,0 +1,289 @@
+{
+  "frozen_at": "2026-12-04",
+  "base_commit": "fadd84cb208f496a63ac93c71e9dbdd688a37a07",
+  "inputs": [
+    {
+      "source": "BE/ptbe/__init__.py",
+      "destination": "api/ptbe/__init__.py",
+      "sha256": "23bab17f3ab36177b3969ee2af5666741e597d266b0ee0e996b6e48d7665c99c",
+      "bytes": 39
+    },
+    {
+      "source": "BE-C2/ptbe/contracts.py",
+      "destination": "api/ptbe/contracts.py",
+      "sha256": "72eb75e3cec5abfcde4d81f8c9330b791a75a72e16b75a2bb747c7b017178edc",
+      "bytes": 4666
+    },
+    {
+      "source": "BE/ptbe/domain.py",
+      "destination": "api/ptbe/domain.py",
+      "sha256": "a3f9a0ff5d828fdec1ae6e1b682ac853645783b2a661e2b7eed69f7240d3bf87",
+      "bytes": 1833
+    },
+    {
+      "source": "BE/ptbe/export_contracts.py",
+      "destination": "api/ptbe/export_contracts.py",
+      "sha256": "75d1d6e5db7338de9ad4e2cc7338e3e5dd6f6382c66d08f4ebd069c5c816b6fe",
+      "bytes": 1786
+    },
+    {
+      "source": "BE/ptbe/read_api.py",
+      "destination": "api/ptbe/read_api.py",
+      "sha256": "2b9fb67cc149ac87b594d56b53535bef1c6fd76462ac6c60e9692757f50ce01a",
+      "bytes": 14557
+    },
+    {
+      "source": "BE-C2/contracts/kb-package-v1.schema.json",
+      "destination": "api/contracts/kb-package-v1.schema.json",
+      "sha256": "0bb5d3c01b91ba295154332255f272b90e174f33078dbd4bff75adf222135f1d",
+      "bytes": 12380
+    },
+    {
+      "source": "BE/contracts/relation-types-v1.json",
+      "destination": "api/contracts/relation-types-v1.json",
+      "sha256": "70dce01c11c71f8f81fca344bb37ec08ec3fd06e11fa166f9b51f48ed2888bea",
+      "bytes": 1292
+    },
+    {
+      "source": "BE-H01/ptbe/api_models.py",
+      "destination": "api/ptbe/api_models.py",
+      "sha256": "537d7b3c7b5eb4aac88f04a8024f52c846c25ba18c77d93b2ff72d617717e077",
+      "bytes": 2721
+    },
+    {
+      "source": "BE/ptbe/passwords.py",
+      "destination": "api/ptbe/passwords.py",
+      "sha256": "0c63584c8a55466d1310f3ecda59be32fe8998393664d9a3307e7ec4122c4131",
+      "bytes": 1334
+    },
+    {
+      "source": "BE-C2/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "sha256": "733aa9b6d763c29f5b5a9ff63a75e33914f4ecc3a5144f12846082edb881b4e1",
+      "bytes": 108498
+    },
+    {
+      "source": "BE/requirements.txt",
+      "destination": "api/requirements.txt",
+      "sha256": "fbaec22f886708f7d2fac6e81ae74b6486bbc4f021d317e4a2c3ac71abec93eb",
+      "bytes": 64
+    },
+    {
+      "source": "FE/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "8752cd43ef714c4ca39602fac017263bf0cc76d5994f74791bc69961e7096a2a",
+      "bytes": 406
+    },
+    {
+      "source": "BE/postgres/schema_v1.sql",
+      "destination": "api/postgres/schema_v1.sql",
+      "sha256": "763ec369c8bc36a2137f2b2f7d6e76f8f3a8345a3915183518e7fbc3c7113d22",
+      "bytes": 4954
+    },
+    {
+      "source": "BE/postgres/002_concept_type.sql",
+      "destination": "api/postgres/002_concept_type.sql",
+      "sha256": "a0dcdd1a6cd3b8a0b60e6c08129a8efce687689af7590ac9606bc946580e2a2e",
+      "bytes": 162
+    },
+    {
+      "source": "BE/postgres/003_kb_staging.sql",
+      "destination": "api/postgres/003_kb_staging.sql",
+      "sha256": "130b6b0157df8623f52b1e934acbe991af5fe5ee6e7180356f4c63f25aca4f75",
+      "bytes": 586
+    },
+    {
+      "source": "BE-H02/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "sha256": "c9b513b0c24bbc61535a26210d871fc1ca3c95a8c1e703f3494947d1b8542162",
+      "bytes": 30114,
+      "integrated_sha256": "b275d2e942783b85e0defe6fa9cd9eebb97001e88a7aefa2ea3f0f37c1461aec",
+      "integration_note": "Minimal same-origin login fix 362e9313 applied to latest BE app; ops routes retained."
+    },
+    {
+      "source": "BE-H01/ptbe/manage.py",
+      "destination": "api/ptbe/manage.py",
+      "sha256": "b9a2c20af436f0a466f7c230c56b57c50b0fb8346d6c98779b35b8c65c17a092",
+      "bytes": 1401
+    },
+    {
+      "source": "BE/requirements-postgres.txt",
+      "destination": "api/requirements-postgres.txt",
+      "sha256": "3e15f863cfc75311c3be1a3802ef43a064676ac34a777cf6b4636401ba5029cd",
+      "bytes": 44
+    },
+    {
+      "source": "BE-C2/ptbe/kb_staging.py",
+      "destination": "api/ptbe/kb_staging.py",
+      "sha256": "e9bf5ecb5a1bf5ad6985f799bad3b28a59109370f40d1f2c5a5f5c1756c18326",
+      "bytes": 12142
+    },
+    {
+      "source": "BE-H02/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "sha256": "2856ec0e581cc2b57e23582a1feef9ce86ae6f1731487af2c744525283be3917",
+      "bytes": 19210,
+      "integrated_sha256": "9363f16d1f8ac0bf7417d80387d2d6c515bf03c3c4a66a8d219aa43653646ef7"
+    },
+    {
+      "source": "BE/postgres/004_kb_package_reviews.sql",
+      "destination": "api/postgres/004_kb_package_reviews.sql",
+      "sha256": "f73f5f806d733870bce954c3555e46fef62d15e1c864b09fa64cc276ecf42dc7",
+      "bytes": 929
+    },
+    {
+      "source": "BE/ptbe/kb_review.py",
+      "destination": "api/ptbe/kb_review.py",
+      "sha256": "9cecb7bcc9dc674d9a58b5badb1a0d56fe912a279abf60059c81f65dc8cb8563",
+      "bytes": 9494
+    },
+    {
+      "source": "BE-C2/ptbe/ops_api.py",
+      "destination": "api/ptbe/ops_api.py",
+      "sha256": "e8b102a3292972862645343a9388c6cea51e0fcbb4a0f59623861058db633883",
+      "bytes": 8139
+    },
+    {
+      "source": "BE/contracts/concept-types-v1.json",
+      "destination": "api/contracts/concept-types-v1.json",
+      "sha256": "a7b0b8aec1d1593eca4f91283e5959486d59f3d1ba2274ecfa49927c20192c71",
+      "bytes": 628
+    },
+    {
+      "source": "BE-C2/ptbe/kb_preview.py",
+      "destination": "api/ptbe/kb_preview.py",
+      "sha256": "333b0e8fc1287aa286d5c2ac18105bdf675ef24183b4ec531d125bf5bb32c0bb",
+      "bytes": 7821
+    },
+    {
+      "source": "FE/dist/assets/index-yvyc6sV_.css",
+      "destination": "web/assets/index-yvyc6sV_.css",
+      "sha256": "19e13903f3b15bbe27927fab2a5168d88e0420564f6b1a51d433a70cd39e7f0e",
+      "bytes": 13283
+    },
+    {
+      "source": "FE/dist/assets/index-BGbAyRHy.js",
+      "destination": "web/assets/index-BGbAyRHy.js",
+      "sha256": "a63941b6b9cd9a7eda26b7df0745f4e375e6dc9d7d691a5e07ff2c7f3d377979",
+      "bytes": 303977
+    },
+    {
+      "source": "BE-H01/postgres/005_email_activation.sql",
+      "destination": "api/postgres/005_email_activation.sql",
+      "sha256": "8be2ebe6f247309290e0a032cd548f496318fb3685fde6f60f9f469bbb662a28",
+      "bytes": 382
+    },
+    {
+      "source": "BE-H01/ptbe/email_activation.py",
+      "destination": "api/ptbe/email_activation.py",
+      "sha256": "8670fb1e245710a215b2c84035ec3359ad3e25ac693764399ab5016240c480bb",
+      "bytes": 6547
+    },
+    {
+      "source": "BE-H01/contracts/auth-examples-v1.json",
+      "destination": "api/contracts/auth-examples-v1.json",
+      "sha256": "1c8831ddc3847bd2322b7ae494d70d567cbbb5237f1209d7239faeb29d320aa4",
+      "bytes": 2412
+    },
+    {
+      "source": "FE-H01/dist/index.html",
+      "destination": "web/h01/index.html",
+      "sha256": "a721d714b3642ed4d0b946fe3072d12ea79d1ca00b9dcec346b3b469f3d1bb81",
+      "bytes": 368
+    },
+    {
+      "source": "FE-H01/dist/assets/index-CGnzsZze.js",
+      "destination": "web/assets/index-CGnzsZze.js",
+      "sha256": "ade049292d28ce3b10a10573e4c1d3e3dcf520839832cd45335a45bff6fc774e",
+      "bytes": 229024
+    },
+    {
+      "source": "FE-H01/dist/assets/index-gIv_Yilh.css",
+      "destination": "web/assets/index-gIv_Yilh.css",
+      "sha256": "38a130016506a3df4b97409e60cee343e3b6ab87c7c647287a568a2684f31801",
+      "bytes": 5778
+    },
+    {
+      "source": "BE-H02/postgres/006_authorized_export.sql",
+      "destination": "api/postgres/006_authorized_export.sql",
+      "sha256": "8c45f8e4edcdf95a75591f8d9767a76b5f3893564dedeacf9c169d6d9238fedb",
+      "bytes": 1195
+    },
+    {
+      "source": "BE-H02/ptbe/export_api.py",
+      "destination": "api/ptbe/export_api.py",
+      "sha256": "3d892178265aa42be4cc4d54e80e61f10b9b77eb0354f979265d162bc0dae1d2",
+      "bytes": 13099
+    },
+    {
+      "source": "BE-H02/ptbe/export_export_contract.py",
+      "destination": "api/ptbe/export_export_contract.py",
+      "sha256": "1cadddfa0ea2f6018fbca3e6f446f9a9c6732dd2f69f57d4ac27df276eff7965",
+      "bytes": 1492
+    },
+    {
+      "source": "BE-H02/contracts/export-v1.schema.json",
+      "destination": "api/contracts/export-v1.schema.json",
+      "sha256": "e8704f3559814f3c4778b12d700b51618023176b68a2004a871221a5dda5b511",
+      "bytes": 5635
+    },
+    {
+      "source": "BE-H02/contracts/export-synthetic-v1.json",
+      "destination": "api/contracts/export-synthetic-v1.json",
+      "sha256": "c4adc358d4605888b363c35ee3f3fe398b535385123df0d3072ebfc61938a410",
+      "bytes": 872
+    },
+    {
+      "source": "BE-H02/contracts/export-consumer.md",
+      "destination": "api/contracts/export-consumer.md",
+      "sha256": "569e15a6c13dbcdeeb455abbd37254d93cf08781bb65fa0ad4d92d54f5203be0",
+      "bytes": 2007
+    },
+    {
+      "source": "FE-H02/dist/index.html",
+      "destination": "web/h02/index.html",
+      "sha256": "002c87e62038fd39f0cfe4b4520df3df43cb11f5e6eb5449505a9e6f227543ac",
+      "bytes": 378
+    },
+    {
+      "source": "FE-H02/dist/assets/index-CgPKVss2.js",
+      "destination": "web/assets/index-CgPKVss2.js",
+      "sha256": "16b11d3af7af92c9b36400b4433085b52886950dcfa21edf63458b9b8aa3a477",
+      "bytes": 231568
+    },
+    {
+      "source": "FE-H02/dist/assets/index-Ds_MlJOT.css",
+      "destination": "web/assets/index-Ds_MlJOT.css",
+      "sha256": "2f38f54a5d199713adf7314104a51eff966a1e4367f75f3f2cc243f207637bfa",
+      "bytes": 5671
+    },
+    {
+      "source": "BE-C2/contracts/c2-lineage-v1.json",
+      "destination": "api/contracts/c2-lineage-v1.json",
+      "sha256": "0d04329df7100a6300b62540e1b068050d45143650345fdb39671a97c7035881",
+      "bytes": 1441
+    },
+    {
+      "source": "BE-C2/contracts/c2-lineage-consumer.md",
+      "destination": "api/contracts/c2-lineage-consumer.md",
+      "sha256": "ffe52291bada7a9758b849b3d2b5e5696019017541113719f432574bc6113f6b",
+      "bytes": 1533
+    },
+    {
+      "source": "BE-C2/contracts/c2-handoff-v1.json",
+      "destination": "api/contracts/c2-handoff-v1.json",
+      "sha256": "ba9512f384a6a13142a7a84e63cc3db12ba0797799e591e234519565b1fc2ee6",
+      "bytes": 1516
+    }
+  ],
+  "round": "W1 integration candidate: PostgreSQL ops and filters plus reviewed login fix",
+  "fe_asset_version": "W1-FE-01D real type/relation filter build",
+  "be_004_status": "BE ENG_HANDOFF now fixes 001-004 and application hashes; ops API remains pending PM/QA acceptance.",
+  "login_fix_commit": "362e9313b0ac7f8ef1af7bfb0ac6ad643d515b5a",
+  "prior_manifest_sha256": "a35cf8f57727f12bb5d7acec555f14558adf6e8b0da426dd709a520ad914860c",
+  "intake_manifest_sha256": "711de6806288448b1c0ba786f708da38d4a46ee45d9374efa29bc2a260be717b",
+  "previous_integrated_manifest_sha256": "9e43ea70c669fdd0a04436db9037b2c2eea82f3b3c451f9863ba5ecad415be7c",
+  "h01_intake_manifest_sha256": "4cd4b000dabe479721b212c09d0bd365e63442584b197dc3e5b1cd39a72db6fe",
+  "h02_intake_manifest_sha256": "c7c1e86bba0e88855ca63ed529968a0f28cafac1953edc736d39dbd103c13810",
+  "c2_intake_manifest_sha256": "49e24150fe70b9bae36eb1be7b14f96c06e7aaba4f0d4c0f93a7c9e534e4b881"
+}

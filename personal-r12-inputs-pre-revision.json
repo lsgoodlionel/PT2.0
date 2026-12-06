@@ -1,0 +1,85 @@
+{
+  "base_commit": "cfab32020300e746affad2b6036b7c2f7f71fa77",
+  "prior_integrated_manifest_sha256": "a3fd9b4dd4625c322fb1145fa8252cf25e691fc082a76c31d4bd541930a65703",
+  "be_handoff_sha256": "650f6d6a85d080b9b8fc3f552954a46ddf251de16e8db8990fd2ba872f7f6195",
+  "inputs": [
+    {
+      "source": "BE-R12/postgres/010_personal_tree_revision_metadata.sql",
+      "destination": "api/postgres/010_personal_tree_revision_metadata.sql",
+      "source_sha256": "f3af7d70a7fac94eb4bb6665d68b02c202683393f7deed87cdfa0b8a1768f1d7",
+      "integrated_sha256": "f3af7d70a7fac94eb4bb6665d68b02c202683393f7deed87cdfa0b8a1768f1d7"
+    },
+    {
+      "source": "BE-R12/postgres/011_share_term_and_copy_provenance.sql",
+      "destination": "api/postgres/011_share_term_and_copy_provenance.sql",
+      "source_sha256": "ab1191aa5287e5871792946eb1f236f786d19c4b4f38df88b3d6311df14611a1",
+      "integrated_sha256": "ab1191aa5287e5871792946eb1f236f786d19c4b4f38df88b3d6311df14611a1"
+    },
+    {
+      "source": "BE-R12/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "source_sha256": "26ec1be51af301ebed9b06006f1cf2a6b3e9a6c97e79698037ed7776c0e3ef27",
+      "integrated_sha256": "df88f7a3a0d0395f99333e28d223b10e5b3906ab5de1a41d02810361b71d36b3"
+    },
+    {
+      "source": "BE-R12/ptbe/personal_tree_api.py",
+      "destination": "api/ptbe/personal_tree_api.py",
+      "source_sha256": "90b8f07188d9b13ee4e78bcc06c4506bae1126e5c102f4e3f709abbe7301bb38",
+      "integrated_sha256": "90b8f07188d9b13ee4e78bcc06c4506bae1126e5c102f4e3f709abbe7301bb38"
+    },
+    {
+      "source": "BE-R12/ptbe/share_api.py",
+      "destination": "api/ptbe/share_api.py",
+      "source_sha256": "60d2e167600dac1036792d9e05f1cae2cd43200526a804201109713f3d7d4d70",
+      "integrated_sha256": "60d2e167600dac1036792d9e05f1cae2cd43200526a804201109713f3d7d4d70"
+    },
+    {
+      "source": "BE-R12/contracts/personal-tree-r12-v1.json",
+      "destination": "api/contracts/personal-tree-r12-v1.json",
+      "source_sha256": "b04fcd6af67d714df933ada95c7b7a123b058b463c9529aff9f69e028af5d356",
+      "integrated_sha256": "b04fcd6af67d714df933ada95c7b7a123b058b463c9529aff9f69e028af5d356"
+    },
+    {
+      "source": "BE-R12/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "source_sha256": "98901b6934b164c8f79bd7630e49d551dbd53614be9231d8857e0f25af889990",
+      "integrated_sha256": "98901b6934b164c8f79bd7630e49d551dbd53614be9231d8857e0f25af889990"
+    },
+    {
+      "source": "BE-R12/contracts/r12-handoff-v1.json",
+      "destination": "api/contracts/r12-handoff-v1.json",
+      "source_sha256": "650f6d6a85d080b9b8fc3f552954a46ddf251de16e8db8990fd2ba872f7f6195",
+      "integrated_sha256": "650f6d6a85d080b9b8fc3f552954a46ddf251de16e8db8990fd2ba872f7f6195"
+    },
+    {
+      "source": "FE-PERSONAL-R12/dist-r12/index.html",
+      "destination": "web/index.html",
+      "source_sha256": "7270e43fa4f6a732493b3331ae943d68c74154608f10039b7f0de52b8372636f",
+      "integrated_sha256": "7270e43fa4f6a732493b3331ae943d68c74154608f10039b7f0de52b8372636f"
+    },
+    {
+      "source": "FE-PERSONAL-R12/dist-r12/assets/index-CJEjZWO6.js",
+      "destination": "web/assets/index-CJEjZWO6.js",
+      "source_sha256": "8dd0988a16d7e34f1943e7a50b685c0ae1b7e3838d73cf2a0dbaaac2cb5b7980",
+      "integrated_sha256": "8dd0988a16d7e34f1943e7a50b685c0ae1b7e3838d73cf2a0dbaaac2cb5b7980"
+    },
+    {
+      "source": "FE-PERSONAL-R12/dist-r12/assets/index-BVzZw83x.css",
+      "destination": "web/assets/index-BVzZw83x.css",
+      "source_sha256": "095ba23837a03b4b545b4b5d9cdc194b2f23eb91cee30378116f2ccb4b362618",
+      "integrated_sha256": "095ba23837a03b4b545b4b5d9cdc194b2f23eb91cee30378116f2ccb4b362618"
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-BTb18lwm.js",
+    "web/assets/index-Ds0L8rRP.css"
+  ],
+  "engineering_files": {
+    "README.md": "71797d3430bf168dde173a8eeed029ddaa2c6ab6fc03beda66ce39bfb299bf71",
+    "api/entrypoint.py": "0439c0dd3802fc4881a6da650dcd31884f98a68a43a42eca6a5f6d22aee1f776",
+    "scripts/smoke.py": "32787a9ee3637c26c664c3a735cff8c1c597aeb52ff039f4f4faaea4f8557a2a",
+    "scripts/h_preview_smoke.py": "eb0e0a109dddf8fbef36c7d059dbebbcff0ee57ca33d94476ffbfa63583441da",
+    "scripts/check_personal_r12_inputs.py": "a5c2942aa5ca2b27a29e6176e107b966126d09a425fc4845ad82e0dca37dfc30",
+    "scripts/r12_legacy_share_probe.py": "d4172aeb982a7c45f790b7f73d853bd6b81ad279ad723d6b8d6b2f9ce818ad99"
+  }
+}

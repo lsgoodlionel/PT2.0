@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "task": "W1-WORLD-BROWSE-R8",
+  "base_commit": "e096e1ce860b53e655dfd38f168e35f6788ffcfc",
+  "prior_integrated_manifest_sha256": "189c52c3a3aa2cb513e88171bfd1fefc28dc1fd1d5813aeb946a039b8363989a",
+  "fe_handoff": "交付/W2/FE-WORLD-R8.md",
+  "fe_asset_allowlist": [
+    {
+      "source": "FE-WORLD-R8/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "5bb0c2ab9143f46ac8861459a6068641102e9c5629ed7d3dc9ddd881b7ffab26",
+      "bytes": 406
+    },
+    {
+      "source": "FE-WORLD-R8/dist/assets/index-DyJLmFz6.js",
+      "destination": "web/assets/index-DyJLmFz6.js",
+      "sha256": "c8a50ba2942928e7fba9740a1da8d4ad0f68b888c9852c35993782a093651432",
+      "bytes": 329246
+    },
+    {
+      "source": "FE-WORLD-R8/dist/assets/index-r8lbqMIu.css",
+      "destination": "web/assets/index-r8lbqMIu.css",
+      "sha256": "f099ff19a8b8f8666f48586bedf849c0ca70319292cfbbb137e03d23880c7fb7",
+      "bytes": 18376
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-DpPEJkbB.js",
+    "web/assets/index-C0eyg6pn.css"
+  ],
+  "preserved_migrations": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees"
+  ],
+  "engineering_files": {
+    "README.md": "1daaf0577b059c3b1ad961488b57747ace36db3565e8765e653e9626821abea4",
+    ".github/workflows/v2-ci.yml": "c13521af648de01940dca9e7cdf70e4f248a1d5c69dd8daf0a8995e4065bfe4b",
+    "scripts/check_world_r8_inputs.py": "06b6a339d4dcfca1962d0011731b36529f3072ebc19e54910230cec489a7af69",
+    "scripts/world_r8_pg_smoke.py": "bd4f86661222f6f605b3e6fd8cef4ce12bf3f37159afc06a59bc800ce6316e70",
+    "scripts/c2_pg_same_origin_smoke.py": "21d689e32771a0e87e0ee257d68ccd7f2af69ac5bc7fec0add3029fc355a8eca",
+    "scripts/w2_personal_same_origin_smoke.py": "3bf21234b94facf0930917cf3d0c90f0c24027afaa33a5dd9ac1f176de23294d"
+  }
+}

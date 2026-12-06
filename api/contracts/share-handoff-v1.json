@@ -1,0 +1,32 @@
+{
+  "handoff_id": "pt2.w2.share-snapshot.v1",
+  "status": "isolated_candidate",
+  "input": "BE-W2 frozen 007",
+  "browser_base": "0dd445898c5258ef3aab9081740d6808df65c03c",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees",
+    "008_personal_tree_shares"
+  ],
+  "files_sha256": {
+    "README.md": "7f3c657e00e243beb0faf4fee8e954737d7ff18f02db0f9f3d39e406cec287a3",
+    "postgres/007_personal_trees.sql": "9ba7d73691d65b47f03a0326d021b411fe9a360de644db1101916f4154753bb4",
+    "postgres/008_personal_tree_shares.sql": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba",
+    "ptbe/app.py": "abc47cf1b19c44484388d20de141ab54b51da2995cc787bb1b63630e6b04be08",
+    "ptbe/db.py": "b7fbb29b322a32b92bb200b91489ef1df6fd2deccbcf16ddddc1ec01b430f2c2",
+    "ptbe/share_api.py": "a9544488ef01d92820112842b0cd2f774608e8290459e7e73f137447df8d7046",
+    "contracts/openapi-v1.json": "870ead8aee83af1e72809bf8e97d8c6a7e7fba0d966bed7ed7cf59a86fec623d",
+    "contracts/personal-tree-share-v1.json": "32ed5d1ee3b5df5611f817f23c29583af5238edae0d97394b663f075d5d21a1a",
+    "tests/test_personal_tree_shares.py": "e6f4fca89a398e5b6c37950ee8518a7dc627dc10e7f73af1b47af71639a27f25",
+    "tests/test_personal_tree_shares_postgres.py": "ec0360580026c243205c12a050eb6e0f6fd84c7928b28de85d84decbec2f7aab"
+  },
+  "validation": {
+    "sqlite": "52 tests passed, 7 PostgreSQL-only skipped",
+    "isolated_postgres": "52 tests passed"
+  }
+}

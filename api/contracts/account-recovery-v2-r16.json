@@ -1,0 +1,118 @@
+{
+  "contract_version": "w1-account-recovery-v2-isolated",
+  "status": "isolated_feature_gated_http_candidate_no_numbered_migration",
+  "base": {
+    "formal_eng_commit": "cae9ff43b967ee34f6030f5960bcbe8932ff937d",
+    "formal_migration_last": "011",
+    "h01_activation_migration": "005",
+    "public_registration": false,
+    "outbound_mail_enabled": false
+  },
+  "transport": {
+    "same_origin_required": true,
+    "cross_site_fetch_rejected": true,
+    "cache_control": "no-store",
+    "browser_credentials": "same-origin",
+    "recovery_mail": "isolated_capture_only",
+    "return_url_parameter": "forbidden",
+    "recovery_page": "/account/recover",
+    "after_success_page": "/login"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/request-recovery",
+      "auth": "anonymous_or_existing_cookie_ignored_for_identity",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["email"],
+        "properties": {
+          "email": {"type": "string", "minLength": 3, "maxLength": 254}
+        }
+      },
+      "responses": {
+        "202": {"body": {"accepted": true}, "same_for": ["unknown", "pending_email", "disabled", "verified_active", "cooldown"]},
+        "422": {"error_code": "VALIDATION_FAILED", "meaning": "malformed request only"},
+        "429": {"error_code": "RATE_LIMITED", "meaning": "outer rate limit independent of account existence"},
+        "503": {"error_code": "RECOVERY_UNAVAILABLE", "meaning": "capture transport disabled for all account states"}
+      },
+      "eligible_delivery": "active_account_with_email_verified_at",
+      "recipient_specific_transport_failure": "same_202_no_challenge_commit_internal_alert",
+      "challenge_ttl_seconds": 1800,
+      "resend_cooldown_seconds": 60,
+      "previous_challenge": "invalidate_when_new_challenge_commits",
+      "sets_session": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/complete-recovery",
+      "auth": "one_time_recovery_challenge_not_session",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["email", "challenge", "new_password"],
+        "properties": {
+          "email": {"type": "string", "minLength": 3, "maxLength": 254},
+          "challenge": {"type": "string", "minLength": 1, "maxLength": 256},
+          "new_password": {"type": "string", "minLength": 12, "maxLength": 1024}
+        }
+      },
+      "responses": {
+        "200": {"body": {"recovered": true, "requires_login": true}},
+        "401": {"error_code": "RECOVERY_INVALID", "same_for": ["unknown", "pending_email", "disabled", "wrong", "expired", "consumed", "attempts_exhausted"]},
+        "422": {"error_code": "VALIDATION_FAILED", "meaning": "malformed request or password policy only"},
+        "429": {"error_code": "RATE_LIMITED", "meaning": "outer rate limit independent of account existence"}
+      },
+      "challenge_attempt_limit": 5,
+      "success_transaction": [
+        "replace_password_hash",
+        "consume_challenge",
+        "increment_actor_auth_epoch",
+        "revoke_all_actor_sessions",
+        "clear_login_failure_state",
+        "append_audit"
+      ],
+      "success_cookies": "delete_pt_session_and_pt_csrf_if_present",
+      "sets_new_session": false
+    }
+  ],
+  "storage_contract_draft": {
+    "separate_from_account_email_challenges": true,
+    "fields": ["actor_id", "challenge_hash", "issued_at", "expires_at", "consumed_at", "attempts", "request_generation"],
+    "challenge_plaintext_location": "private_isolated_mail_capture_only",
+    "challenge_hash_algorithm": "SHA-256_of_random_32_byte_token",
+    "single_current_challenge_per_actor": true,
+    "database_enforces": ["actor_foreign_key", "single_current_row", "nonnegative_attempts"],
+    "migration_number": "ENG_to_assign_after_integrated_baseline_review"
+  },
+  "http_candidate": {
+    "worktree": "开发工作区/BE-ACCOUNT-RECOVERY-HTTP-R16",
+    "feature_flag": "PTBE_RECOVERY_CANDIDATE=1",
+    "default_product_route_enabled": false,
+    "mail_capture_required_for_request": true,
+    "rate_limit": {
+      "email_and_network_independent": true,
+      "window_seconds_env": "PTBE_RECOVERY_RATE_WINDOW_SECONDS",
+      "email_limit_env": "PTBE_RECOVERY_EMAIL_LIMIT",
+      "network_limit_env": "PTBE_RECOVERY_NETWORK_LIMIT",
+      "hmac_key_env": "PTBE_RECOVERY_RATE_KEY",
+      "network_identity": "direct_request_client_host_no_untrusted_forwarded_headers",
+      "bucket_storage": "unnumbered_account_recovery_rate_limits"
+    },
+    "success_redirect": "client_navigates_to_fixed_/login_after_200",
+    "success_cookie_action": "delete_pt_session_and_pt_csrf",
+    "cache_control": "no-store"
+  },
+  "qa_scenarios": [
+    "unknown_pending_disabled_verified_same_202_body_and_headers",
+    "only_verified_active_captured_mail_and_60s_cooldown",
+    "old_challenge_invalid_after_resend",
+    "wrong_expired_consumed_and_five_attempts_same_401",
+    "cross_site_origin_and_fetch_rejected_without_challenge_or_session_write",
+    "success_revokes_current_and_other_sessions_then_requires_login",
+    "challenge_race_one_winner_and_atomic_rollback",
+    "return_url_and_next_not_accepted",
+    "mail_capture_0600_no_outbound_delivery"
+  ]
+}

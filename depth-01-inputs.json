@@ -1,0 +1,30 @@
+{
+  "round": "W1-WORLD-DEPTH-01",
+  "base_commit": "b608da06741b3f1ae980c87f12a785acf50f5279",
+  "prior_integrated_manifest_sha256": "17945d6627b64637fa7c44c65417f1b9e4e6dc5a1e6d276725e05f9a0b86407d",
+  "w2_story_manifest_sha256": "0f5d9b5f052e733319fcba9314571a96d07a370c9de9ac6902897b6afdedb150",
+  "source_report": "交付/W1/FE-WORLD-DEPTH-01.md",
+  "inputs": [
+    {
+      "source": "FE-WORLD-DEPTH-01/dist-r12/index.html",
+      "destination": "web/index.html",
+      "sha256": "21550171ab56eb6b2f915c20dc07b8851e56327cc1fc54f67191cd23fff780f4",
+      "bytes": 406
+    },
+    {
+      "source": "FE-WORLD-DEPTH-01/dist-r12/assets/index-C--iX8JO.js",
+      "destination": "web/assets/index-C--iX8JO.js",
+      "sha256": "bdbb74778719e60a1d7391784aca277632512d6addb259cfcce69cab09574a56",
+      "bytes": 423658
+    },
+    {
+      "source": "FE-WORLD-DEPTH-01/dist-r12/assets/index-DewAbsni.css",
+      "destination": "web/assets/index-DewAbsni.css",
+      "sha256": "574745f4bd5203ce2b8a227bce88bca6aa847d4cc24feca78125e20a221fa964",
+      "bytes": 23709
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-C_C-YWty.js"
+  ]
+}

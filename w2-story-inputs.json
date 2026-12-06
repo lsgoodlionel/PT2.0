@@ -1,0 +1,31 @@
+{
+  "base_commit": "8ac659cdda9a2739640e875664db81cdde9d03f5",
+  "prior_integrated_manifest_sha256": "b448bfa56732c74b90a88cc134f013d0f4299979bd87f1f98c8d827293a61c8b",
+  "prior_r12_revision_manifest_sha256": "454ddf0267a813e0bc3abd3a4bfbcc40991f2b7c52a544c5297dd94829f1f75a",
+  "be_support_constraints_source": "BE-CROSS-LAYER/contracts/story_constraints_v1.json",
+  "be_support_constraints_sha256": "a199a7c2ac184549d3ff947540b687d9e792ad5e01532a52c2ba8fb56d820b3b",
+  "inputs": [
+    {
+      "source": "FE-CROSS-W2/dist-r12/index.html",
+      "destination": "web/index.html",
+      "source_sha256": "c4fc64de5910268a4d845d0bf45867113d323bd6fa43fa4ff820e72d4abb551a",
+      "integrated_sha256": "c4fc64de5910268a4d845d0bf45867113d323bd6fa43fa4ff820e72d4abb551a"
+    },
+    {
+      "source": "FE-CROSS-W2/dist-r12/assets/index-C_C-YWty.js",
+      "destination": "web/assets/index-C_C-YWty.js",
+      "source_sha256": "12a90acccd12da5534a92724b15c5fff11b4ca367b1dcb17a6db5f06dd10fc77",
+      "integrated_sha256": "12a90acccd12da5534a92724b15c5fff11b4ca367b1dcb17a6db5f06dd10fc77"
+    },
+    {
+      "source": "FE-CROSS-W2/dist-r12/assets/index-DewAbsni.css",
+      "destination": "web/assets/index-DewAbsni.css",
+      "source_sha256": "574745f4bd5203ce2b8a227bce88bca6aa847d4cc24feca78125e20a221fa964",
+      "integrated_sha256": "574745f4bd5203ce2b8a227bce88bca6aa847d4cc24feca78125e20a221fa964"
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-Cit2W3p_.js",
+    "web/assets/index-NeVvbatD.css"
+  ]
+}

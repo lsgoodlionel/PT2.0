@@ -1,0 +1,69 @@
+{
+  "contract_id": "pt2.personal-tree-share.v1",
+  "status": "isolated_candidate",
+  "schema_version": 1,
+  "authentication": "verified active account via same-origin pt_session HttpOnly cookie",
+  "write_headers": ["X-CSRF-Token", "Idempotency-Key"],
+  "routes": {
+    "invite": "POST /api/v1/personal-trees/{tree_id}/shares",
+    "read": "GET /api/v1/personal-tree-shares/{share_id}",
+    "copy": "POST /api/v1/personal-tree-shares/{share_id}/copy",
+    "export_json": "GET /api/v1/personal-tree-shares/{share_id}/export",
+    "revoke": "POST /api/v1/personal-tree-shares/{share_id}/revoke"
+  },
+  "invite_request_example": {
+    "expected_version": 2,
+    "branch_root_id": "selected",
+    "recipient_account_id": "verified-reader",
+    "allow_copy": false,
+    "allow_export": false
+  },
+  "read_response_example": {
+    "schema_version": 1,
+    "share_id": "synthetic-share-id",
+    "tree_version": 2,
+    "branch_root_id": "selected",
+    "allow_view": true,
+    "allow_copy": false,
+    "allow_export": false,
+    "nodes": [
+      {
+        "id": "selected",
+        "parent_id": null,
+        "title": "共享分支",
+        "sort_key": 0,
+        "concept_id": null,
+        "snapshot_revision_id": null,
+        "reference_unavailable": false
+      },
+      {
+        "id": "leaf",
+        "parent_id": "selected",
+        "title": "叶子",
+        "sort_key": 0,
+        "concept_id": null,
+        "snapshot_revision_id": null,
+        "reference_unavailable": true
+      }
+    ]
+  },
+  "rules": [
+    "Only the tree owner may invite and revoke; recipient must be an existing active verified account.",
+    "The selected branch is rooted at branch_root_id and excludes parent, siblings, notes, canvas coordinates and history.",
+    "The snapshot stores the selected tree revision and then-current public concept revision internally.",
+    "Every read, export and copy rechecks the recipient, share grant and current public concept authorization.",
+    "A concept reference is exposed only while its stored public revision is still the current published revision; otherwise only an unavailable placeholder is exposed.",
+    "Copy and export require independent explicit grants; JSON export contains structure and currently permitted references, never public concept body.",
+    "Revocation makes future read, copy and export requests return the same RESOURCE_NOT_FOUND shape as unknown or foreign shares.",
+    "Responses carry Cache-Control: no-store; write actions require a cookie session, CSRF and an idempotency key."
+  ],
+  "errors": {
+    "AUTH_REQUIRED": 401,
+    "CSRF_REQUIRED": 403,
+    "RESOURCE_NOT_FOUND": 404,
+    "TREE_VERSION_CONFLICT": 409,
+    "IDEMPOTENCY_KEY_REUSED": 409,
+    "VALIDATION_FAILED": 422
+  },
+  "migration": "008_personal_tree_shares after frozen 007_personal_trees; reserve number with ENG before merge"
+}

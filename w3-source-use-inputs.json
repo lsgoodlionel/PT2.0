@@ -1,0 +1,36 @@
+{
+  "round": "W3-SOURCE-USE",
+  "base_commit": "7f926d06d5316fa07ea05164cc27a68bcfd92245",
+  "source_commit": "dc00fe3e6b37eadedbd9eca3f1e5b16e541e790c",
+  "prior_integrated_manifest_sha256": "134b6321552f8209ad9ae284fb72869f84215a4c4405594a73e81cf5b21903e7",
+  "prior_storage_manifest_sha256": "ff01bafb9f77f9c77f586543e9167a6a034df9882560b220c2de1d4e56d762dc",
+  "inputs": [
+    {
+      "source": "BE-W3-SOURCE-USE/api/contracts/source-use-decision-v1.json",
+      "destination": "api/contracts/source-use-decision-v1.json",
+      "sha256": "dc9526353ed233cdeaebd7eb2d80b52e4b474c643f0b37580d8a84fce16a4e61",
+      "bytes": 5716
+    },
+    {
+      "source": "BE-W3-SOURCE-USE/api/ptbe/source_use_decisions.py",
+      "destination": "api/ptbe/source_use_decisions.py",
+      "sha256": "991909a394cb155fc6d77ac9d03a8f1f8568af1d7a95280deca54c094ad9aaa0",
+      "bytes": 8888
+    },
+    {
+      "source": "BE-W3-SOURCE-USE/api/ptbe/ops_api.py",
+      "destination": "api/ptbe/ops_api.py",
+      "sha256": "45d47e68435567d19eb08fa3acc7021971e497c985194052f464225aacab49d3",
+      "bytes": 11380
+    },
+    {
+      "source": "BE-W3-SOURCE-USE/scripts/w3_source_use_smoke.py",
+      "destination": "scripts/w3_source_use_smoke.py",
+      "sha256": "e221a897deb9562d81f6365b9537106fe88b247fd96d3265d7edf576d1253832",
+      "bytes": 12232
+    }
+  ],
+  "migration_012_sha256": "731eeaf1da29176ee1e271f7f35d4fce3b16c9efbc0f54c9b519d932ff5619e3",
+  "migration_013_sha256": "19318870e832cfa76cd65f5f6d7789e371b37158577667a4944dfe29b527a42c",
+  "no_publication_head": true
+}

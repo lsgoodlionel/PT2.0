@@ -1,0 +1,48 @@
+{
+  "base_commit": "cf17522a4748b5ca5e0b1866c77388debedfabf3",
+  "scope": "10 selected routes from 44 uncovered; synthetic PostgreSQL/Nginx evidence only",
+  "readiness_after_this_card": "503/unverified/no-store; FULL_APP_MATRIX_SIGNED remains false",
+  "h01": {
+    "routes": [
+      "POST /api/v1/auth/resend-activation",
+      "POST /api/v1/auth/activate"
+    ],
+    "read_tables": ["accounts", "actors", "account_email_challenges"],
+    "write_privileges": [
+      "account_email_challenges INSERT",
+      "account_email_challenges UPDATE(challenge_hash,issued_at,expires_at,consumed_at,attempts)",
+      "accounts UPDATE(password_hash,email_verified_at)",
+      "actors UPDATE(auth_epoch)",
+      "sessions UPDATE(revoked)",
+      "login_failures DELETE",
+      "audit INSERT",
+      "audit_id_seq USAGE"
+    ],
+    "runtime_test": "resend 202; activation 200; replay 401; revoke accounts.email_verified_at UPDATE gives 500 and transaction unchanged, then restore and succeed",
+    "mail": "local capture only; no external delivery or real identity"
+  },
+  "world_read": {
+    "routes": [
+      "GET /api/v1/taxonomies",
+      "GET /api/v1/categories/{category_id}",
+      "GET /api/v1/categories/{category_id}/children",
+      "GET /api/v1/categories/{category_id}/concepts",
+      "GET /api/v1/concepts/{concept_id}",
+      "GET /api/v1/concepts/{concept_id}/placements",
+      "GET /api/v1/concepts/{concept_id}/relations",
+      "GET /api/v1/search"
+    ],
+    "base_auth_read": ["actors", "accounts", "sessions"],
+    "business_read_union": ["taxonomies", "categories", "concepts", "concept_placements", "revisions", "sources", "concept_sources", "relations", "qualifications"],
+    "additional_grants_over_base": ["taxonomies SELECT", "concept_placements SELECT", "concept_sources SELECT"],
+    "write_privileges": [],
+    "runtime_test": "8 routes 200; anonymous 401; 3 table SELECT revocations fail route and restore; qualification revocation hides protected root and concept, regrant restores",
+    "column_precision_blocker": "read_api.py has SELECT * on taxonomies/categories/concepts/revisions/relations and other paths, so table-level SELECT is needed until BE uses explicit projections; this card does not claim column-level least privilege"
+  },
+  "next_gate": [
+    "BE replace SELECT * with explicit columns where column-level grants are required",
+    "add H01/world route checks to opt-in readiness and preserve fail closed for remaining 34 routes",
+    "QA independently rerun fixed-scope PostgreSQL/Nginx positive and privilege-negative matrix",
+    "complete remaining 34 route families before signing full application readiness"
+  ]
+}

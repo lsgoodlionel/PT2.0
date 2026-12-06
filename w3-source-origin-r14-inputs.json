@@ -1,0 +1,24 @@
+{
+  "round": "W3-SOURCE-ORIGIN-R14",
+  "base_commit": "b71b5afc264bb0690c1ad67483f30f2cc09708ae",
+  "prior_integrated_manifest_sha256": "98ca0ca22a201a613dae0606caf74a3cd12a52eb85bf7883787e7272afaecfca",
+  "prior_source_use_manifest_sha256": "821205fb1e0ef693de2ccd8a68a307fa265da2e9c42cba5c53e7e51ed67c0aa1",
+  "changes": [
+    {
+      "destination": "api/ptbe/app.py",
+      "sha256": "abe4f5bef7806ceb643da4260654fc6f3c76a0e653abe6797258451ef9d8718c",
+      "bytes": 30391
+    },
+    {
+      "destination": "api/ptbe/ops_api.py",
+      "sha256": "126eee85ff5b85dfcfe0a229cc1592edff17150b80b4bef1bba144abe8e92d93",
+      "bytes": 11438
+    },
+    {
+      "destination": "scripts/w3_source_use_same_origin_smoke.py",
+      "sha256": "566f5b2083be5e0e183ff9b9e5f8c4bdf5b73c40f3f40f4d10d72b44469f214e",
+      "bytes": 10713
+    }
+  ],
+  "origin_contract": "Nginx overwrites X-Forwarded-Proto and forwards the request Host; app same_origin compares exact scheme and authority."
+}

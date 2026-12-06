@@ -1,0 +1,56 @@
+{
+  "round": "W3-G01-R02-READINESS-R16",
+  "base_commit": "ee0923b5bea2db29b9737e4d7e6c6cdbf972eebe",
+  "be_base_commit": "1c74b158234270f43241ea6a298be45f8b314f70",
+  "be_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3",
+  "prior_manifest_sha256": "c27c0f6572e0927840753818950222cc5f2608ae36beb8cd889eab55013ffe32",
+  "migration_016_pg_sha256": "c22cf1232a67c6f0dc7f975830d0080bae65b8d1747de48e35c09418c76b9f30",
+  "migration_016_sqlite_sha256": "c27c026d93c472acece096fbe9c3fbf057471eb61d1de3ac463304b64908e3b2",
+  "candidate_flag_default_off": true,
+  "full_app_matrix_signed": false,
+  "publication_enabled": false,
+  "changes": [
+    {
+      "source": "BE-G01-READINESS-R02-R16/api/entrypoint.py",
+      "destination": "api/entrypoint.py",
+      "sha256": "7decaefeb4397e6e42b6fb63231f5e1407afb15719ca186a25eac0f3487ca5ea",
+      "bytes": 4629,
+      "source_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3"
+    },
+    {
+      "source": "BE-G01-READINESS-R02-R16/api/r02_readiness.py",
+      "destination": "api/r02_readiness.py",
+      "sha256": "1566cc06c7ea838b05be531dd1fdd6014fb83042f0c5c7849201a1ceadc91fb1",
+      "bytes": 8952,
+      "source_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3"
+    },
+    {
+      "source": "BE-G01-READINESS-R02-R16/scripts/r02_candidate_grants.sql",
+      "destination": "scripts/r02_candidate_grants.sql",
+      "sha256": "73de5b343413a0bb4b2aa49b13eaf44ac0211d0d70cb935e5ee33dfe1ed22972",
+      "bytes": 1549,
+      "source_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3"
+    },
+    {
+      "source": "BE-G01-READINESS-R02-R16/scripts/r02_candidate_http_smoke.py",
+      "destination": "scripts/r02_candidate_http_smoke.py",
+      "sha256": "f37273350fbf04b64a12b78033d60511b0b38e966e3724b8a8fdfe1fb18c6842",
+      "bytes": 2777,
+      "source_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3"
+    },
+    {
+      "source": "BE-G01-READINESS-R02-R16/scripts/r02_candidate_pg_smoke.py",
+      "destination": "scripts/r02_candidate_pg_smoke.py",
+      "sha256": "7d12040f94e08789b43157202b5b9d1ac525c029416b042c86ef61001db2e1ee",
+      "bytes": 2595,
+      "source_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3"
+    },
+    {
+      "source": "BE-G01-READINESS-R02-R16/scripts/r02_route_matrix.json",
+      "destination": "scripts/r02_route_matrix.json",
+      "sha256": "332a74eb3a066a594b32b006db1ed9e6b3c9048af89ad7e2b896d63b988cdab2",
+      "bytes": 4474,
+      "source_commit": "3f4e11b5f4c8dd5057089f9030d7fcf122c2b2c3"
+    }
+  ]
+}

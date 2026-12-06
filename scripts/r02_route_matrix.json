@@ -1,0 +1,32 @@
+{
+  "version": "r02-runtime-candidate-v1",
+  "base_commit": "1c74b158234270f43241ea6a298be45f8b314f70",
+  "status": "partial_slice_blocks_global_ready",
+  "runtime_gate": "PTBE_R02_READINESS_CANDIDATE=1",
+  "default_product_readiness_unchanged": true,
+  "full_app_matrix_signed": false,
+  "live_uncovered_routes_at_test": 44,
+  "catalog": "39 named public tables, required auth columns, three historical compatibility columns; does not prove data access",
+  "ledger_and_triggers": "Database(mode=runtime) exact 001-016 checksum/applied_at and six 016 trigger semantics on every candidate readiness request",
+  "auth_columns": {
+    "actors": ["id", "active", "auth_epoch", "read_level"],
+    "accounts": ["actor_id", "email", "password_hash", "email_verified_at"],
+    "sessions": ["session_hash", "actor_id", "csrf_hash", "expires_at", "revoked", "auth_epoch"],
+    "qualifications": ["actor_id", "domain_code", "level", "expires_at"],
+    "role_grants": ["actor_id", "role", "domain_code", "expires_at"],
+    "login_failures": ["email", "attempts", "window_started_at", "blocked_until"]
+  },
+  "route_matrix": [
+    {"method":"GET","path":"/api/v1/me","read":"auth_columns plus actual sessions/actors/accounts join","write":[],"proof":"PG zero-row SQL + synthetic HTTP 200"},
+    {"method":"POST","path":"/api/v1/auth/login","read":"auth_columns","write":["login_failures INSERT/UPDATE(attempts,window_started_at,blocked_until)/DELETE","sessions INSERT/UPDATE(revoked)","audit INSERT","audit_id_seq USAGE"],"proof":"PG privilege check + synthetic unknown-account HTTP 401"},
+    {"method":"POST","path":"/api/v1/auth/logout","read":"auth_columns","write":["sessions UPDATE(revoked)","audit INSERT","audit_id_seq USAGE"],"proof":"PG privilege check; live route end-to-end pending"},
+    {"method":"GET","path":"/api/v1/ops/kb/packages/{package_id}/sources/{source_code}/uses/{use_code}/eligibility","read":"G01 28 named-table upper bound; code contains SELECT *; exact columns pending","write":[],"proof":"PG 28-table SQL + G01/legacy-012 HTTP 200 denied-safe; not full column audit"},
+    {"method":"POST","path":"/api/v1/ops/kb/source-reviewer-grants","read":"G01 28 named-table upper bound; exact columns pending","write":["kb_source_reviewer_grant_events INSERT","role_grants INSERT/UPDATE(expires_at)/DELETE","kb_source_write_audit_events INSERT","idempotency INSERT","audit INSERT","audit_id_seq USAGE"],"proof":"PG privilege check + synthetic HTTP 200/403"},
+    {"method":"POST","path":"/api/v1/ops/kb/packages/{package_id}/sources/{source_code}/reviews","read":"G01 28 named-table upper bound; exact columns pending","write":["kb_source_version_records INSERT","kb_source_rights_credentials INSERT","kb_source_review_events INSERT","kb_source_write_audit_events INSERT","idempotency INSERT","audit INSERT","audit_id_seq USAGE"],"proof":"PG privilege check + ENG ee0923b5 synthetic G01 suite; own HTTP pending"},
+    {"method":"POST","path":"/api/v1/ops/kb/packages/{package_id}/sources/{source_code}/uses/{use_code}/bound-decisions","read":"G01 28 named-table upper bound; exact columns pending","write":["kb_source_use_decisions INSERT","kb_source_decision_credentials INSERT","kb_source_decision_attestations INSERT","kb_source_write_audit_events INSERT","idempotency INSERT","audit INSERT","audit_id_seq USAGE"],"proof":"PG privilege check + ENG ee0923b5 synthetic G01 suite; own HTTP pending"},
+    {"method":"POST","path":"/api/v1/ops/kb/source-credentials/{credential_id}/revoke","read":"G01 28 named-table upper bound; exact columns pending","write":["kb_source_rights_credentials UPDATE(revoked_at)","kb_source_write_audit_events INSERT","idempotency INSERT","audit INSERT","audit_id_seq USAGE"],"proof":"PG privilege check + ENG ee0923b5 synthetic G01 suite; own HTTP pending"}
+  ],
+  "fail_closed": ["missing/bad/extra ledger", "wrong/disabled trigger", "missing/wrong-kind table", "missing required column", "auth or G01 named SELECT denied", "required DML/sequence denied", "any registered route absent from matrix", "full_app_matrix_signed=false"],
+  "unmapped_enabled_families": ["activation/resend/recovery", "public world read and operations", "proposals", "H01/H02", "personal tree and sharing", "export/download"],
+  "next_gate": "replace G01 SELECT * upper bound with exact per-route columns, cover every enabled path and real DML/HTTP, sign immutable full matrix, then allow global readiness 200; keep default and 001-016 unchanged until QA"
+}

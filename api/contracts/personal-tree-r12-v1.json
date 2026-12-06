@@ -1,0 +1,74 @@
+{
+  "contract_id": "pt2.personal-tree-r12.v1",
+  "status": "isolated_candidate",
+  "base_commit": "cfab32020300e746affad2b6036b7c2f7f71fa77",
+  "schema_version": 1,
+  "migrations": ["010_personal_tree_revision_metadata", "011_share_term_and_copy_provenance"],
+  "history_routes": {
+    "list": "GET /api/v1/personal-trees/{tree_id}/revisions?limit=50&cursor=",
+    "read": "GET /api/v1/personal-trees/{tree_id}/revisions/{version}",
+    "diff": "GET /api/v1/personal-trees/{tree_id}/diff?from_version=1&to_version=2",
+    "restore": "POST /api/v1/personal-trees/{tree_id}/restore"
+  },
+  "restore_request_example": {
+    "expected_version": 3,
+    "source_version": 1,
+    "reason": "恢复误删前的结构"
+  },
+  "history_item_example": {
+    "version": 4,
+    "title": "共享结构",
+    "title_is_exact": true,
+    "content_sha256": "<revision-sha256>",
+    "created_at": "<utc-time>",
+    "origin_kind": "restore",
+    "restored_from_version": 2,
+    "reason": "恢复误删前的结构"
+  },
+  "diff_item_example": {
+    "node_id": "stable-node-id",
+    "kinds": ["structure", "content", "position"],
+    "before": "<current-authorized-TreeNodeView>",
+    "after": "<current-authorized-TreeNodeView>"
+  },
+  "diff_kinds": ["added", "removed", "structure", "content", "position"],
+  "history_rules": [
+    "Only the tree owner can list, read, diff or restore; a foreign tree and an unknown tree have the same 404 shape.",
+    "Stable node IDs drive comparisons. Structure covers parent and sort order; content covers title, note and currently visible public reference; position covers canvas coordinates.",
+    "Historical public references are projected using current authorization. Hidden concepts never reveal their ID, title or old revision in history, diff or restore responses.",
+    "Restore checks expected_version under a transaction lock, writes a new revision with source_version and reason, and updates the current head atomically. Old revisions and existing shares are unchanged.",
+    "Existing 007 revisions did not record exact tree title. Their historical title falls back to the root node title and is marked title_is_exact=false; new revisions have exact title metadata.",
+    "Idempotent restore rechecks current public authorization before replaying its prior result. A failed validation, conflict or source lookup does not move the head."
+  ],
+  "share_routes": {
+    "invite": "POST /api/v1/personal-trees/{tree_id}/shares/by-code",
+    "read": "GET /api/v1/personal-tree-shares/{share_id}",
+    "copy": "POST /api/v1/personal-tree-shares/{share_id}/copy",
+    "export": "GET /api/v1/personal-tree-shares/{share_id}/export",
+    "copy_origin": "GET /api/v1/personal-trees/{tree_id}/copy-origin"
+  },
+  "share_deadline_example": {
+    "expires_at": "2099-01-01T00:00:00Z",
+    "where": ["ShareCreate", "InviteByCode"],
+    "default": null
+  },
+  "copy_origin_response_example": {
+    "origin_kind": "shared_snapshot",
+    "copied_at": "<utc-time>"
+  },
+  "share_rules": [
+    "Invite expires_at is optional, timezone-aware and strictly in the future. Null retains indefinite legacy shares.",
+    "Each read, copy and export checks current share expiry and authorization; expired, revoked, unknown and foreign shares share the same 404 shape.",
+    "A copied tree remains the recipient's independent tree after source share expiry or revocation.",
+    "Copy provenance is written in the same transaction as the new tree. The owner-only response contains origin_kind and copied_at, never source tree ID, share ID, source owner or recipient account ID.",
+    "A provenance response is informational and never grants access to a source share or private tree."
+  ],
+  "errors": {
+    "AUTH_REQUIRED": 401,
+    "CSRF_REQUIRED": 403,
+    "RESOURCE_NOT_FOUND": 404,
+    "TREE_VERSION_CONFLICT": 409,
+    "IDEMPOTENCY_KEY_REUSED": 409,
+    "VALIDATION_FAILED": 422
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "contract_version": "w3-source-use-read-r16-candidate",
+  "status": "isolated_candidate_not_integrated",
+  "base_commit": "456a9426a982418ae252812e233989cc2a61dc91",
+  "formal_eng_commit_at_handoff": "cae9ff43b967ee34f6030f5960bcbe8932ff937d",
+  "formal_migration_last": "011",
+  "candidate_migrations_unchanged": {
+    "012_kb_release_evidence.sql": "731eeaf1da29176ee1e271f7f35d4fce3b16c9efbc0f54c9b519d932ff5619e3",
+    "013_kb_vocabulary_identity.sql": "19318870e832cfa76cd65f5f6d7789e371b37158577667a4944dfe29b527a42c"
+  },
+  "storage": {
+    "ddl_path": "api/candidate/source_rights_storage.sql",
+    "ddl_sha256": "11a483d6d183a3748a2866744ac38a85fd34b53c03337f11b3b5154a2bea6358",
+    "migration_number": null,
+    "tables": [
+      "kb_source_version_records",
+      "kb_source_rights_credentials",
+      "kb_source_decision_credentials",
+      "kb_source_reviewer_grant_events",
+      "kb_source_decision_attestations"
+    ],
+    "old_012_json_is_approval": false,
+    "new_tables_empty_after_upgrade": true,
+    "publication_head_created": false
+  },
+  "endpoint": {
+    "method": "GET",
+    "candidate_feature_flag": "PTBE_SOURCE_READ_CANDIDATE=1",
+    "path": "/api/v1/ops/kb/packages/{package_id}/sources/{source_code}/uses/{use_code}/eligibility",
+    "use_code_enum": ["link", "excerpt", "adaptation", "public_display", "export"],
+    "auth": "verified_account_current_server_session_cookie",
+    "visibility": "knowledge_admin_or_current_source_rights_reviewer_in_source_domain",
+    "client_may_send": ["package_id", "source_code", "use_code"],
+    "client_must_not_send": ["verified", "allowed", "evidence", "reviewer_role", "published"],
+    "success_schema": {
+      "type": "object",
+      "required": ["package_id", "source_code", "use_code", "allowed", "reason_code", "source_version_id", "decision_tip_id", "publishable"],
+      "properties": {
+        "package_id": {"type": "string"},
+        "source_code": {"type": "string"},
+        "use_code": {"type": "string"},
+        "allowed": {"type": "boolean"},
+        "reason_code": {"type": "string"},
+        "source_version_id": {"type": ["string", "null"]},
+        "decision_tip_id": {"type": ["string", "null"]},
+        "publishable": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "hidden_status": 404,
+    "hidden_error_code": "RESOURCE_NOT_FOUND",
+    "anonymous_status": 401,
+    "cache_control": "no-store",
+    "publication_effect": false
+  },
+  "read_snapshot": {
+    "postgres": "REPEATABLE READ READ ONLY",
+    "sqlite": "BEGIN with PRAGMA query_only=ON",
+    "checks": ["current_session_and_auth_epoch", "operator_role", "exact_package_digest_and_base_pair", "source_record_sha256", "independent_version_and_verifier_grant", "one_use_decision_chain", "credential_digest_and_current_checker_grant", "decision_attestation", "expiry_and_revocation"],
+    "no_public_or_export_write": true
+  },
+  "examples": [
+    {
+      "case": "old_012_free_text_only",
+      "status": 200,
+      "allowed": false,
+      "reason_code": "source_version_unverified"
+    },
+    {
+      "case": "synthetic_controlled_display",
+      "status": 200,
+      "allowed": true,
+      "reason_code": "allowed",
+      "publishable": false
+    },
+    {
+      "case": "display_allow_export_missing",
+      "status": 200,
+      "allowed": false,
+      "reason_code": "source_use_decision_missing"
+    },
+    {
+      "case": "wrong_role_or_unknown_package",
+      "status": 404,
+      "error_code": "RESOURCE_NOT_FOUND"
+    }
+  ]
+}

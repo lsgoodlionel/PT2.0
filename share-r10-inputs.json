@@ -1,0 +1,57 @@
+{
+  "base_commit": "0dd445898c5258ef3aab9081740d6808df65c03c",
+  "be_handoff_sha256": "ae914ec9f68355ec2f2b245ebd62f3ddba2eccd37d26d77febe80399750d73aa",
+  "prior_integrated_manifest_sha256": "03f36ecc0474521c764f5ff4b4e7ff5a63d1a375844183c987e4c42c50d5c6db",
+  "inputs": [
+    {
+      "source": "BE-SHARE/postgres/008_personal_tree_shares.sql",
+      "destination": "api/postgres/008_personal_tree_shares.sql",
+      "source_sha256": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba",
+      "integrated_sha256": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba"
+    },
+    {
+      "source": "BE-SHARE/ptbe/share_api.py",
+      "destination": "api/ptbe/share_api.py",
+      "source_sha256": "a9544488ef01d92820112842b0cd2f774608e8290459e7e73f137447df8d7046",
+      "integrated_sha256": "a9544488ef01d92820112842b0cd2f774608e8290459e7e73f137447df8d7046"
+    },
+    {
+      "source": "BE-SHARE/contracts/personal-tree-share-v1.json",
+      "destination": "api/contracts/personal-tree-share-v1.json",
+      "source_sha256": "32ed5d1ee3b5df5611f817f23c29583af5238edae0d97394b663f075d5d21a1a",
+      "integrated_sha256": "32ed5d1ee3b5df5611f817f23c29583af5238edae0d97394b663f075d5d21a1a"
+    },
+    {
+      "source": "BE-SHARE/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "source_sha256": "870ead8aee83af1e72809bf8e97d8c6a7e7fba0d966bed7ed7cf59a86fec623d",
+      "integrated_sha256": "870ead8aee83af1e72809bf8e97d8c6a7e7fba0d966bed7ed7cf59a86fec623d"
+    },
+    {
+      "source": "BE-SHARE/contracts/share-handoff-v1.json",
+      "destination": "api/contracts/share-handoff-v1.json",
+      "source_sha256": "ae914ec9f68355ec2f2b245ebd62f3ddba2eccd37d26d77febe80399750d73aa",
+      "integrated_sha256": "ae914ec9f68355ec2f2b245ebd62f3ddba2eccd37d26d77febe80399750d73aa"
+    },
+    {
+      "source": "BE-SHARE/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "source_sha256": "abc47cf1b19c44484388d20de141ab54b51da2995cc787bb1b63630e6b04be08",
+      "integrated_sha256": "08b39bd019d1e204559380ee4d6ab9c649fbcd6f949bfbed3406b988518ef5af"
+    },
+    {
+      "source": "BE-SHARE/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "source_sha256": "b7fbb29b322a32b92bb200b91489ef1df6fd2deccbcf16ddddc1ec01b430f2c2",
+      "integrated_sha256": "a05ea58f6013afbb3d8392911948096a751c348b2aac4c09dec5887aa6bf3383"
+    }
+  ],
+  "engineering_files": {
+    "api/entrypoint.py": "d5a8b55ee6aad6b4ea2a57db8d08b5d5b1c668fb3d4b1a28d470ef1c8c1d9ea4",
+    "scripts/smoke.py": "c7b6e35c4c0943a12c506ccd2453ce3f1e7843db0a3ed62b544c176f4666b52d",
+    "scripts/h_preview_smoke.py": "99d9d04e226f6f175b0a43a30b576be59140b278a83ece04ed1f3f5247b5dd7e",
+    "scripts/w2_personal_same_origin_smoke.py": "6872dcfe2daeac06ecb80748cc3366cea962a20b8f6a568e842f8e6dbaf054e6",
+    "scripts/share_r10_same_origin_smoke.py": "94fca4711e73bac32a4538c1fba618d544a99ea136f7b54090b064094367842c",
+    "README.md": "cc6194770f28065701e51b4a7d0e644c5bbc912bc5a3b9cc7fcd98388744951d"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "W1-H-ENG",
+  "base_commit": "85378e65cf6003f1b5456bbed20b036b4850f5d7",
+  "state": "integrated",
+  "be_handoff": {
+    "path": "contracts/ops-handoff-v1.json",
+    "sha256": "6bcc2805c13361c5f7daffa68721c732868ed960516af2c3cae926f527b71d2f",
+    "file_count": 20,
+    "route_count": 6,
+    "migration_order": [
+      "001_initial",
+      "002_concept_type",
+      "003_kb_staging",
+      "004_kb_package_reviews"
+    ]
+  },
+  "allowlist": [
+    {
+      "role": "BE",
+      "source": "ptbe/kb_staging.py",
+      "destination": "api/ptbe/kb_staging.py",
+      "sha256": "cde536c431e936c99cb580b1eb3e5d0dd1ec6697dcefd4d067b5e4c41bf4ab0f"
+    },
+    {
+      "role": "BE",
+      "source": "ptbe/kb_preview.py",
+      "destination": "api/ptbe/kb_preview.py",
+      "sha256": "4af61fd2520cea16ad697599ee68f42bc2473710826315d37d36cbf35a05ae57"
+    },
+    {
+      "role": "BE",
+      "source": "ptbe/ops_api.py",
+      "destination": "api/ptbe/ops_api.py",
+      "sha256": "27878aea3c3fb5570005f0de9a30cd04bb8eb3e2b6d826482c929790ea25c775"
+    },
+    {
+      "role": "BE",
+      "source": "contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "sha256": "76aec64ad8b4a31c73e71c1be2e338733271a361e7d721a0600abe06079226be"
+    },
+    {
+      "role": "FE",
+      "source": "dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "8752cd43ef714c4ca39602fac017263bf0cc76d5994f74791bc69961e7096a2a"
+    },
+    {
+      "role": "FE",
+      "source": "dist/assets/index-yvyc6sV_.css",
+      "destination": "web/assets/index-yvyc6sV_.css",
+      "sha256": "19e13903f3b15bbe27927fab2a5168d88e0420564f6b1a51d433a70cd39e7f0e"
+    },
+    {
+      "role": "FE",
+      "source": "dist/assets/index-BGbAyRHy.js",
+      "destination": "web/assets/index-BGbAyRHy.js",
+      "sha256": "a63941b6b9cd9a7eda26b7df0745f4e375e6dc9d7d691a5e07ff2c7f3d377979"
+    }
+  ],
+  "integration_rule": "Preserve integrated same-origin app.py; copy only pinned BE/FE runtime inputs after both source gates and PM acceptance. 001-004 migrations match accepted BE handoff; never overwrite stable worktree.",
+  "base_integration_inputs_sha256": "a35cf8f57727f12bb5d7acec555f14558adf6e8b0da426dd709a520ad914860c",
+  "source_reports": [
+    "W1-H-BE",
+    "W1-H-FE",
+    "W1-H-FE-409"
+  ],
+  "prior_complete_commit": "a22094acd77bdd2ed4d89e1e1758e18f8e0e7c57",
+  "prior_candidate_manifest_sha256": "dcd85e67da8392907127dcbff3c088dd9807b55476c4159aa9f17e808d62a190"
+}

@@ -1,0 +1,24 @@
+{
+  "base_commit": "cf17522a4748b5ca5e0b1866c77388debedfabf3",
+  "ci_changed": false,
+  "evidence": {
+    "probe-first.log": "bc68fb2db90088dc66a75bc1bf9a98615a2d0cc21a27a210cfc03a0f84c0f879",
+    "route-inventory.json": "d9f4fc4a75e8391e528a6e09869f547be8fa89f6e809dce572b09170ee292d72"
+  },
+  "files": {
+    "r02-h01-world-matrix-r16.json": "59dfdb57ba173fd628a0f67752f463ba02a4cec7694811396ceb7024b19769a8",
+    "scripts/r02_h01_world_grants.sql": "ca51044356807e85e2e486769959ccf40acda9b3095c6de0d4e0eb379f0b569f",
+    "scripts/r02_h01_world_inventory.py": "28435e1aba9c8e0101a5b506367d09dea2265c43472490f6b86e7ca333ce57a8",
+    "scripts/r02_h01_world_pg_http.py": "3f53f52aa781ead7733e718db82b1698c02378cdec123e35ecedbd181287ac7e",
+    "scripts/r02_h01_world_routes.json": "03e7fe56cef77cbada4c234e28e37bfd26e6e49ab699ce5d82631f3d7b39d496"
+  },
+  "migration_changed": false,
+  "product_changed": false,
+  "scope": {
+    "global_readiness": false,
+    "pending": 34,
+    "selected_h01": 2,
+    "selected_world": 8,
+    "uncovered": 44
+  }
+}

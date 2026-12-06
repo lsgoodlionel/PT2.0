@@ -1,0 +1,45 @@
+{
+  "contract_version": "c2-lineage-v1",
+  "data_classification": "synthetic_isolated_only",
+  "source": {
+    "package_id": "kb-candidate-20261204-03",
+    "package_version": "0.3.0-candidate",
+    "digest_sha256": "d137f5144e831f6dd776ac9183c3604ec8feb669d3eca3921f5f40ca4fb2bdab",
+    "manifest_sha256": "d29832ab632aaba7fdfc12eee19692e57fea208d93c0412441653bd129634793"
+  },
+  "target_original": {
+    "package_id": "kb-candidate-20261204-c2p1",
+    "package_version": "0.3.1-candidate",
+    "digest_sha256": "b02a0a5231558f454b04aa017f080fd9f9ebe133a55ae67054374f5ad1dde446",
+    "manifest_sha256": "66abc483fe679b6626933124f55be9f35b918ab4ae52d92049b3bd1542b930f7"
+  },
+  "paired_manifest_additions": {
+    "base_package_id": "kb-candidate-20261204-03",
+    "base_package_version": "0.3.0-candidate",
+    "base_digest_sha256": "d137f5144e831f6dd776ac9183c3604ec8feb669d3eca3921f5f40ca4fb2bdab"
+  },
+  "legacy": {
+    "can_compare": true,
+    "lineage_verified": false,
+    "publishable": false
+  },
+  "paired": {
+    "can_compare": true,
+    "lineage_verified": true,
+    "placements_added": [
+      "c.hot.rolling|kb.s09.05",
+      "c.slab|kb.s05.02"
+    ],
+    "publishable": false
+  },
+  "staging_package_count": 3,
+  "public_table_counts": {
+    "categories": 0,
+    "concepts": 0,
+    "concept_placements": 0,
+    "relations": 0,
+    "sources": 0
+  },
+  "publication_gate_blocked": true,
+  "source_license_unresolved_count": 14
+}

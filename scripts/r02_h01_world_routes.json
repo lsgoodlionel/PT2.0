@@ -1,0 +1,318 @@
+{
+    "base": "cf17522a4748b5ca5e0b1866c77388debedfabf3",
+    "full_app_ready": false,
+    "h01": 2,
+    "remaining_after_selected_routes": 34,
+    "routes": [
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/categories/{category_id}",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/categories/{category_id}/children",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/categories/{category_id}/concepts",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/concepts/{concept_id}",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/concepts/{concept_id}/placements",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/concepts/{concept_id}/relations",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/exports/{export_id}/download",
+            "selected_for_probe": false,
+            "source": "export_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/openapi.json",
+            "selected_for_probe": false,
+            "source": "applications.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/ops/kb/packages",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/ops/kb/packages/{package_id}",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/ops/kb/packages/{package_id}/preview",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-tree-shares/{share_id}",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-tree-shares/{share_id}/export",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-tree-shares/{share_id}/owner-preview",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-trees/{tree_id}",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-trees/{tree_id}/copy-origin",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-trees/{tree_id}/diff",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-trees/{tree_id}/revisions",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-trees/{tree_id}/revisions/{version}",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/personal-trees/{tree_id}/shares",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "GET",
+            "path": "/api/v1/proposals/{proposal_id}",
+            "selected_for_probe": false,
+            "source": "app.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/search",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "world_read",
+            "method": "GET",
+            "path": "/api/v1/taxonomies",
+            "selected_for_probe": true,
+            "source": "read_api.py"
+        },
+        {
+            "family": "h01_activation",
+            "method": "POST",
+            "path": "/api/v1/auth/activate",
+            "selected_for_probe": true,
+            "source": "app.py"
+        },
+        {
+            "family": "h01_activation",
+            "method": "POST",
+            "path": "/api/v1/auth/resend-activation",
+            "selected_for_probe": true,
+            "source": "app.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/exports",
+            "selected_for_probe": false,
+            "source": "export_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/ops/kb/packages/{package_id}/admin-decision",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/ops/kb/packages/{package_id}/begin-review",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/ops/kb/packages/{package_id}/professional-decisions",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/ops/kb/packages/{package_id}/source-use-decisions",
+            "selected_for_probe": false,
+            "source": "ops_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-tree-receive-codes",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-tree-shares/{share_id}/copy",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-tree-shares/{share_id}/revoke",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-trees",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-trees/{tree_id}/restore",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-trees/{tree_id}/shares",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-trees/{tree_id}/shares/by-code",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/personal-trees/{tree_id}/shares/preview",
+            "selected_for_probe": false,
+            "source": "share_api.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/proposals",
+            "selected_for_probe": false,
+            "source": "app.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/proposals/{proposal_id}/admin-decision",
+            "selected_for_probe": false,
+            "source": "app.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/proposals/{proposal_id}/publish",
+            "selected_for_probe": false,
+            "source": "app.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/proposals/{proposal_id}/reviews",
+            "selected_for_probe": false,
+            "source": "app.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "POST",
+            "path": "/api/v1/proposals/{proposal_id}/submit",
+            "selected_for_probe": false,
+            "source": "app.py"
+        },
+        {
+            "family": "other_unverified",
+            "method": "PUT",
+            "path": "/api/v1/personal-trees/{tree_id}",
+            "selected_for_probe": false,
+            "source": "personal_tree_api.py"
+        }
+    ],
+    "uncovered_total": 44,
+    "world_read": 8
+}

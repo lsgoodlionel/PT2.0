@@ -1,0 +1,30 @@
+{
+  "base_commit": "e4b1b6453a3deb5a1a5178b3198bbb27a89fcfe2",
+  "prior_integrated_manifest_sha256": "987e847a3068e856179f7ad88ec1bdcd2034f3f509aaf8b9e843c6a73db68399",
+  "prior_r12_manifest_sha256": "30e5c115d70a8fc188542e9593d172da6d5e85227df20bbf857f97a3ed135fa6",
+  "be_handoff_sha256": "650f6d6a85d080b9b8fc3f552954a46ddf251de16e8db8990fd2ba872f7f6195",
+  "inputs": [
+    {
+      "source": "FE-PERSONAL-R12-FIX/dist-r12/index.html",
+      "destination": "web/index.html",
+      "source_sha256": "254b7d5b55ddd495fa3126b9cbbf92b83da4757920df10c1f381ed5d5f0c5267",
+      "integrated_sha256": "254b7d5b55ddd495fa3126b9cbbf92b83da4757920df10c1f381ed5d5f0c5267"
+    },
+    {
+      "source": "FE-PERSONAL-R12-FIX/dist-r12/assets/index-Cit2W3p_.js",
+      "destination": "web/assets/index-Cit2W3p_.js",
+      "source_sha256": "76ae2077371fe16f245bb5f81cac99d08462069a4793fd6b45362065e31fc8f0",
+      "integrated_sha256": "76ae2077371fe16f245bb5f81cac99d08462069a4793fd6b45362065e31fc8f0"
+    },
+    {
+      "source": "FE-PERSONAL-R12-FIX/dist-r12/assets/index-NeVvbatD.css",
+      "destination": "web/assets/index-NeVvbatD.css",
+      "source_sha256": "34705914e638ec60a16bf51e18c451d1d90d20b1ab467ef4d6d5362641010283",
+      "integrated_sha256": "34705914e638ec60a16bf51e18c451d1d90d20b1ab467ef4d6d5362641010283"
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-CJEjZWO6.js",
+    "web/assets/index-BVzZw83x.css"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "contract_version": "graph-export-v1",
+  "data_classification": "synthetic_only",
+  "request": {"schema_version": 1, "root_category_id": "root", "format": "json"},
+  "headers": ["Idempotency-Key", "X-CSRF-Token"],
+  "reader_expected": {
+    "node_ids": ["body", "car"],
+    "edge_ids": ["r-body"],
+    "source_ids": ["s-good"],
+    "omitted_node_ids": ["ore"],
+    "omitted_concept_fields": ["car.body"],
+    "omitted_relation_fields": ["r-body.scope"]
+  },
+  "expert_expected": {"node_ids": ["body", "car", "ore"], "edge_ids": ["r-body", "r-ore"], "source_ids": ["s-good"]},
+  "download_after_grant_revocation": {"status": 404, "code": "RESOURCE_NOT_FOUND"},
+  "csv_formula_cells": ["=HYPERLINK(...) only as a quoted text cell", "+private-scope only as a quoted text cell"],
+  "publication_boundary": "synthetic export grants only; no real source license approval"
+}

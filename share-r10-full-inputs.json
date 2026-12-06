@@ -1,0 +1,29 @@
+{
+  "base_commit": "d1a90b4c0dcc98968319522dab9579b5575fef5b",
+  "prior_integrated_manifest_sha256": "9811328c816d867743b2d696b00caa6ebb7f74c91138cc9fff137a27167beb1a",
+  "be_handoff_sha256": "ae914ec9f68355ec2f2b245ebd62f3ddba2eccd37d26d77febe80399750d73aa",
+  "fe_asset_allowlist": [
+    {
+      "source": "FE-SHARE-R10/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "0a003d8f0b2504a65b2ff49b49a5fce954827c4b86ef8590b414a99793cf274d"
+    },
+    {
+      "source": "FE-SHARE-R10/dist/assets/index-De4oARVe.js",
+      "destination": "web/assets/index-De4oARVe.js",
+      "sha256": "da964d796ed81311b8ea69a0697c12dbc6e557a13123b536fa687e89770882ce"
+    },
+    {
+      "source": "FE-SHARE-R10/dist/assets/index-B6gt-tKK.css",
+      "destination": "web/assets/index-B6gt-tKK.css",
+      "sha256": "bae95453ecc5a521e9e7955818957b3900c5fd20ae4412a570e6b67afe8d7596"
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-DhTMLyo1.js",
+    "web/assets/index-r8lbqMIu.css"
+  ],
+  "engineering_files": {
+    "README.md": "8300cd16f9ff77c824edee19adc17b224934e4f06dbd1edc1614c49cb2548bce"
+  }
+}

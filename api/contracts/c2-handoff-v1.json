@@ -1,0 +1,26 @@
+{
+  "contract_version": "be-c2-handoff-v1",
+  "source_h02_handoff_sha256": "ebbd182843775ffd37ccef641662660fb6cf2e141e47e75f2e6cf918bd1e20a0",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export"
+  ],
+  "files_sha256": {
+    "README.md": "0537c0130dd013b38b23502b698cabff663ada4cdd3a4bafaad1dc558bd9b7a4",
+    "ptbe/contracts.py": "72eb75e3cec5abfcde4d81f8c9330b791a75a72e16b75a2bb747c7b017178edc",
+    "ptbe/kb_staging.py": "e9bf5ecb5a1bf5ad6985f799bad3b28a59109370f40d1f2c5a5f5c1756c18326",
+    "ptbe/kb_preview.py": "333b0e8fc1287aa286d5c2ac18105bdf675ef24183b4ec531d125bf5bb32c0bb",
+    "ptbe/ops_api.py": "e8b102a3292972862645343a9388c6cea51e0fcbb4a0f59623861058db633883",
+    "ptbe/verify_c2_lineage.py": "ebfe0f21e529eaa9cddf997d45af2fc04ddd77eb0a65ae2d96dd9846a7e2cd11",
+    "tests/test_c2_lineage.py": "3f7ac521354001a6fe859a38c28cc9411158d78de51963026ac953c5363dc063",
+    "contracts/openapi-v1.json": "733aa9b6d763c29f5b5a9ff63a75e33914f4ecc3a5144f12846082edb881b4e1",
+    "contracts/kb-package-v1.schema.json": "0bb5d3c01b91ba295154332255f272b90e174f33078dbd4bff75adf222135f1d",
+    "contracts/c2-lineage-v1.json": "0d04329df7100a6300b62540e1b068050d45143650345fdb39671a97c7035881",
+    "contracts/c2-lineage-consumer.md": "ffe52291bada7a9758b849b3d2b5e5696019017541113719f432574bc6113f6b"
+  },
+  "bundle_sha256": "a826188c8653ec960c0fe06e6755ebcc52e06f54092355caeeea7294e7c02007"
+}

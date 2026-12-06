@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task": "W2-R6-APP",
+  "base_commit": "45650c6447da47976763d5154d10b6691cfa0cb6",
+  "prior_integrated_manifest_sha256": "c1e11a1c72138027ceca479b1de2afb4cc07832127a2c1b4004e1a10826a52ca",
+  "fe_handoff": "交付/W2/FE-C6.md",
+  "fe_asset_allowlist": [
+    {
+      "source": "FE-C6/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "ca93bffe1a9c974d6d8c3ba76bc2c4f60dbb6b973a66db30dd56e2d51b3906d0",
+      "bytes": 406
+    },
+    {
+      "source": "FE-C6/dist/assets/index-ZbBjsXuW.js",
+      "destination": "web/assets/index-ZbBjsXuW.js",
+      "sha256": "0ce54d8bd107df759f2048846191c70a584ce09db7f1842b02e6ea0b65d6cae6",
+      "bytes": 323175
+    },
+    {
+      "source": "FE-C6/dist/assets/index-OI_av2lH.css",
+      "destination": "web/assets/index-OI_av2lH.css",
+      "sha256": "16ca82e2172b93a9be6ae7f61171de8d4941dff130e868a49c1b218c6965f008",
+      "bytes": 16831
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-2ZkHLNKX.js",
+    "web/assets/index-CEQFhzdr.css"
+  ],
+  "preserved_migrations": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees"
+  ],
+  "engineering_files": {
+    "README.md": "20723c48b672c69ab6103c9753fcc6a98d99f09ab4babef0efa4156f22501bd7",
+    ".github/workflows/v2-ci.yml": "2825718d71fca881eba23c14da78087e131195a07996c1b42fbfcc05399e288f",
+    "scripts/check_r6_inputs.py": "5848ff229b14c4c2e2444e747a78431ac28718a1e2acc1db4ac1905fea197c41",
+    "scripts/c2_pg_same_origin_smoke.py": "6836f7f124b16d7491b28b88335cdcef76cc65650336aeed7d161ec2b0545071",
+    "scripts/w2_personal_same_origin_smoke.py": "632eafd5205eea5a60d3faf7c6e3de09b3f7083fb69ce91eb92eb5e0cf53c22c"
+  }
+}

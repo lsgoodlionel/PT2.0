@@ -1,0 +1,41 @@
+name: V2 Release Preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact reviewed main commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify reviewed main commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ACTUAL_SHA: ${{ github.sha }}
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$EXPECTED_SHA" = "$ACTUAL_SHA"
+
+  gate:
+    needs: verify-ref
+    runs-on: ubuntu-latest
+    environment: v2-production
+    timeout-minutes: 5
+    steps:
+      - name: Verify explicit release enablement
+        env:
+          RELEASE_ENABLED: ${{ vars.V2_PRODUCTION_ENABLED }}
+        run: |
+          test "$RELEASE_ENABLED" = 'true'
+          echo 'Release preflight passed for reviewed commit.'
+
+# This workflow deliberately does not deploy. W3 must add a reviewed release
+# implementation only after environment protection and recovery checks exist.

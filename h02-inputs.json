@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task": "W1-H02-ENG",
+  "base_commit": "789c46405051e32b9bd483a3e8e16c7bf106054e",
+  "be_handoff_sha256": "ebbd182843775ffd37ccef641662660fb6cf2e141e47e75f2e6cf918bd1e20a0",
+  "frozen_h01_handoff_sha256": "2b3ae86d4dcaf49b9b65f66b5395bcc35cc60d3610b40d48f0825d812ea67b4c",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export"
+  ],
+  "export_paths": [
+    "/api/v1/exports",
+    "/api/v1/exports/{export_id}/download"
+  ],
+  "allowlist": [
+    {
+      "source": "BE-H02/postgres/006_authorized_export.sql",
+      "destination": "api/postgres/006_authorized_export.sql",
+      "source_sha256": "8c45f8e4edcdf95a75591f8d9767a76b5f3893564dedeacf9c169d6d9238fedb",
+      "integrated_sha256": "8c45f8e4edcdf95a75591f8d9767a76b5f3893564dedeacf9c169d6d9238fedb"
+    },
+    {
+      "source": "BE-H02/ptbe/export_api.py",
+      "destination": "api/ptbe/export_api.py",
+      "source_sha256": "3d892178265aa42be4cc4d54e80e61f10b9b77eb0354f979265d162bc0dae1d2",
+      "integrated_sha256": "3d892178265aa42be4cc4d54e80e61f10b9b77eb0354f979265d162bc0dae1d2"
+    },
+    {
+      "source": "BE-H02/ptbe/export_export_contract.py",
+      "destination": "api/ptbe/export_export_contract.py",
+      "source_sha256": "1cadddfa0ea2f6018fbca3e6f446f9a9c6732dd2f69f57d4ac27df276eff7965",
+      "integrated_sha256": "1cadddfa0ea2f6018fbca3e6f446f9a9c6732dd2f69f57d4ac27df276eff7965"
+    },
+    {
+      "source": "BE-H02/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "source_sha256": "112ee600dc7938ea7c6695f41e4b132bf1441ae12d066583ff0289d03b8cb0e7",
+      "integrated_sha256": "112ee600dc7938ea7c6695f41e4b132bf1441ae12d066583ff0289d03b8cb0e7"
+    },
+    {
+      "source": "BE-H02/contracts/export-v1.schema.json",
+      "destination": "api/contracts/export-v1.schema.json",
+      "source_sha256": "e8704f3559814f3c4778b12d700b51618023176b68a2004a871221a5dda5b511",
+      "integrated_sha256": "e8704f3559814f3c4778b12d700b51618023176b68a2004a871221a5dda5b511"
+    },
+    {
+      "source": "BE-H02/contracts/export-synthetic-v1.json",
+      "destination": "api/contracts/export-synthetic-v1.json",
+      "source_sha256": "c4adc358d4605888b363c35ee3f3fe398b535385123df0d3072ebfc61938a410",
+      "integrated_sha256": "c4adc358d4605888b363c35ee3f3fe398b535385123df0d3072ebfc61938a410"
+    },
+    {
+      "source": "BE-H02/contracts/export-consumer.md",
+      "destination": "api/contracts/export-consumer.md",
+      "source_sha256": "569e15a6c13dbcdeeb455abbd37254d93cf08781bb65fa0ad4d92d54f5203be0",
+      "integrated_sha256": "569e15a6c13dbcdeeb455abbd37254d93cf08781bb65fa0ad4d92d54f5203be0"
+    },
+    {
+      "source": "BE-H02/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "source_sha256": "c9b513b0c24bbc61535a26210d871fc1ca3c95a8c1e703f3494947d1b8542162",
+      "integrated_sha256": "b275d2e942783b85e0defe6fa9cd9eebb97001e88a7aefa2ea3f0f37c1461aec"
+    },
+    {
+      "source": "BE-H02/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "source_sha256": "2856ec0e581cc2b57e23582a1feef9ce86ae6f1731487af2c744525283be3917",
+      "integrated_sha256": "9363f16d1f8ac0bf7417d80387d2d6c515bf03c3c4a66a8d219aa43653646ef7"
+    }
+  ],
+  "integration_rule": "Keep H01 canonical email preflight, strict same_origin, all existing OpenAPI paths and main FE; H02 static page is separate.",
+  "fe_page_state": "isolated_same_origin_entry_not_main_fe_route",
+  "fe_page_allowlist": [
+    {
+      "source": "FE-H02/dist/index.html",
+      "destination": "web/h02/index.html",
+      "sha256": "002c87e62038fd39f0cfe4b4520df3df43cb11f5e6eb5449505a9e6f227543ac",
+      "bytes": 378
+    },
+    {
+      "source": "FE-H02/dist/assets/index-CgPKVss2.js",
+      "destination": "web/assets/index-CgPKVss2.js",
+      "sha256": "16b11d3af7af92c9b36400b4433085b52886950dcfa21edf63458b9b8aa3a477",
+      "bytes": 231568
+    },
+    {
+      "source": "FE-H02/dist/assets/index-Ds_MlJOT.css",
+      "destination": "web/assets/index-Ds_MlJOT.css",
+      "sha256": "2f38f54a5d199713adf7314104a51eff966a1e4367f75f3f2cc243f207637bfa",
+      "bytes": 5671
+    }
+  ],
+  "source_reports": [
+    "W1-H02-BE",
+    "第 2 周期 H02-FE",
+    "第 4 周期 H02 重放：最终 H01 底座"
+  ],
+  "prior_integrated_manifest_sha256": "8775b2f3a7cd3cc80937c53d24f8221a64d6258feda8c3bc0e4a1436be184fa2",
+  "prior_h01_manifest_sha256": "4cd4b000dabe479721b212c09d0bd365e63442584b197dc3e5b1cd39a72db6fe",
+  "h01_migration_sha256": "8be2ebe6f247309290e0a032cd548f496318fb3685fde6f60f9f469bbb662a28",
+  "engineering_files": {
+    "api/entrypoint.py": "cd99f218a456b89959699f44ef230002aef6f1c8aed8da60bddf95e052e833a8",
+    "compose.yaml": "1293d9bfcaca9e2b6030064512474d14c2d14ffc17f81e487b75104d28b107f2",
+    ".github/workflows/v2-ci.yml": "23badbd305a40e228be55d852bba3708334e3bdb8e82c77279f7030934ab75d3",
+    "README.md": "ffb86da5505d4bd8e0d878a3755c30a7c6fb9b27031dd6ce9101bb8cf29524a0",
+    "scripts/check_h02_inputs.py": "31283b74f781db9867cf5c9aff6cee97affa21cbab36e43ca152f108f684e33a",
+    "scripts/smoke.py": "0de307b77d29429885c85b905eed4560059e625ee96a01302a34780102faf89d",
+    "scripts/h_preview_smoke.py": "aa1489f53addb8451d9991ecc926e14e61c27b95d0626c5e7f6dbe9e724a0dd1",
+    "scripts/pg_ops_smoke.py": "224b3d818de9cb07172f1f4610e84db32ce5a05f359453045148431639ecd1d0",
+    "scripts/h02_export_pg_smoke.py": "948508f45bd383c1fac5ece9025cd5dec8a6ba2dd9995b0d47b8f071d6cb7a2e",
+    "scripts/h02_export_isolated_pg.py": "2cb5790c8211bd99ba2476ce18a9b05280dc56f28889c95d1bd9560a954018bc"
+  }
+}

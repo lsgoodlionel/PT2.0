@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "C2-ENG-R4",
+  "base_commit": "7b2e581b9e3377f7c572a00b8ba71a3cd61082a8",
+  "prior_integrated_manifest_sha256": "9e43ea70c669fdd0a04436db9037b2c2eea82f3b3c451f9863ba5ecad415be7c",
+  "be_handoff_sha256": "ba9512f384a6a13142a7a84e63cc3db12ba0797799e591e234519565b1fc2ee6",
+  "kb_base_manifest_sha256": "d29832ab632aaba7fdfc12eee19692e57fea208d93c0412441653bd129634793",
+  "kb_derived_manifest_sha256": "8a6b933fe494cdab5208fcb537ea0d8417c099f93da91944c26d2b52b47c9bc6",
+  "allowlist": [
+    {
+      "source": "BE-C2/ptbe/contracts.py",
+      "destination": "api/ptbe/contracts.py",
+      "sha256": "72eb75e3cec5abfcde4d81f8c9330b791a75a72e16b75a2bb747c7b017178edc",
+      "bytes": 4666
+    },
+    {
+      "source": "BE-C2/ptbe/kb_staging.py",
+      "destination": "api/ptbe/kb_staging.py",
+      "sha256": "e9bf5ecb5a1bf5ad6985f799bad3b28a59109370f40d1f2c5a5f5c1756c18326",
+      "bytes": 12142
+    },
+    {
+      "source": "BE-C2/ptbe/kb_preview.py",
+      "destination": "api/ptbe/kb_preview.py",
+      "sha256": "333b0e8fc1287aa286d5c2ac18105bdf675ef24183b4ec531d125bf5bb32c0bb",
+      "bytes": 7821
+    },
+    {
+      "source": "BE-C2/ptbe/ops_api.py",
+      "destination": "api/ptbe/ops_api.py",
+      "sha256": "e8b102a3292972862645343a9388c6cea51e0fcbb4a0f59623861058db633883",
+      "bytes": 8139
+    },
+    {
+      "source": "BE-C2/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "sha256": "733aa9b6d763c29f5b5a9ff63a75e33914f4ecc3a5144f12846082edb881b4e1",
+      "bytes": 108498
+    },
+    {
+      "source": "BE-C2/contracts/kb-package-v1.schema.json",
+      "destination": "api/contracts/kb-package-v1.schema.json",
+      "sha256": "0bb5d3c01b91ba295154332255f272b90e174f33078dbd4bff75adf222135f1d",
+      "bytes": 12380
+    },
+    {
+      "source": "BE-C2/contracts/c2-lineage-v1.json",
+      "destination": "api/contracts/c2-lineage-v1.json",
+      "sha256": "0d04329df7100a6300b62540e1b068050d45143650345fdb39671a97c7035881",
+      "bytes": 1441
+    },
+    {
+      "source": "BE-C2/contracts/c2-lineage-consumer.md",
+      "destination": "api/contracts/c2-lineage-consumer.md",
+      "sha256": "ffe52291bada7a9758b849b3d2b5e5696019017541113719f432574bc6113f6b",
+      "bytes": 1533
+    },
+    {
+      "source": "BE-C2/contracts/c2-handoff-v1.json",
+      "destination": "api/contracts/c2-handoff-v1.json",
+      "sha256": "ba9512f384a6a13142a7a84e63cc3db12ba0797799e591e234519565b1fc2ee6",
+      "bytes": 1516
+    }
+  ],
+  "engineering_files": {
+    "README.md": "06ef1d35249db1fdd7a51b75b0d7dd7dc7d245ed1160a0b74c7d7839541cde4b",
+    "scripts/check_c2_inputs.py": "8a691f9472c3516f2baf81ba291c1e71112efcc55e688617b27bcab1aab38856",
+    "scripts/c2_pg_same_origin_smoke.py": "e24264f823281b85e8eae739d8ef4e97acbaf812cef46a94679f10124448bed6",
+    ".github/workflows/v2-ci.yml": "41015f8e651069fc75911ba372ee0cc8626de0751153fd631c8a9feb2329b863"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "round": "W3-G01-WRITE-016-R16",
+  "base_commit": "cdbcfb64dc1056c6ab8f4250c4d2dcaaf8d44443",
+  "be_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d",
+  "prior_manifest_sha256": "11fdaa544265c8de24994780a018267c30edd65a2c3b5c81e10ee9b47bccd78e",
+  "migration_016_pg_sha256": "c22cf1232a67c6f0dc7f975830d0080bae65b8d1747de48e35c09418c76b9f30",
+  "migration_016_sqlite_sha256": "c27c026d93c472acece096fbe9c3fbf057471eb61d1de3ac463304b64908e3b2",
+  "contract_sha256": "1850ea451a7b470a570602779ab93d9a82c5859489c8fd526a0c2d9c3c0ed19b",
+  "feature_default_off": true,
+  "production_write_disabled": true,
+  "publication_enabled": false,
+  "changes": [
+    {
+      "source": "BE-G01-WRITE-016-R16/api/contracts/g01-readwrite-r16.json",
+      "destination": "api/contracts/g01-readwrite-r16.json",
+      "sha256": "2c266c3db816cd5fca56aef31be70192992e75d7be880f7e088a2887d14447de",
+      "bytes": 2030,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/contracts/g01-write-016-r16.json",
+      "destination": "api/contracts/g01-write-016-r16.json",
+      "sha256": "1850ea451a7b470a570602779ab93d9a82c5859489c8fd526a0c2d9c3c0ed19b",
+      "bytes": 4108,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "sha256": "afe3ab01e6f3ff38663074ee3ce494f13c24d591573504bcb7a0d3665a72f0a8",
+      "bytes": 31279,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/ptbe/g01_dualstore_experiment.py",
+      "destination": "api/ptbe/g01_dualstore_experiment.py",
+      "sha256": "046047d9f20338209c7a5157ca8e0d98479565c9ea95ce9eea4401add000e898",
+      "bytes": 27888,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/ptbe/g01_write_api.py",
+      "destination": "api/ptbe/g01_write_api.py",
+      "sha256": "2e1bcaef711ee42056cee0adf3bfdb1b49f4d2cafe919259849f1e51bbcffeec",
+      "bytes": 5294,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/ptbe/source_use_read.py",
+      "destination": "api/ptbe/source_use_read.py",
+      "sha256": "f2ffccde113d0e4167715f942ef8146ec703bbc2c74da5cb4c97908872036c81",
+      "bytes": 13910,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/ptbe/source_use_read_api.py",
+      "destination": "api/ptbe/source_use_read_api.py",
+      "sha256": "f43cd91bffe8ff0def1e6f14c5d32b95b07bd3e6ac8903e82c2b89b1ddc0df70",
+      "bytes": 1741,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/api/tests/test_g01_dualstore_experiment.py",
+      "destination": "api/tests/test_g01_dualstore_experiment.py",
+      "sha256": "4818baf5b67311db18dd1a12d3f4a4b041a7c54722ffece65fa6730e8e3b1cad",
+      "bytes": 38709,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    },
+    {
+      "source": "BE-G01-WRITE-016-R16/scripts/g01_dualstore_pg_smoke.py",
+      "destination": "scripts/g01_dualstore_pg_smoke.py",
+      "sha256": "0454ca8cf7d9057a186862af2d6c59663e3f27d904b51eac057131fa9785d65d",
+      "bytes": 20422,
+      "source_commit": "4b3b55f0918ab5d8271bda131d92d27dcca80c8d"
+    }
+  ]
+}

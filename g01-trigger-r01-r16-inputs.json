@@ -1,0 +1,26 @@
+{
+  "round": "W3-G01-TRIGGER-R01-R16",
+  "base_commit": "fc8d2f15c2722692e373d34ac5f2f0d334f0331e",
+  "be_commit": "53ef7888cb7769b410d2f81b1cb4f503e34ea30c",
+  "prior_manifest_sha256": "97ba05a746265083f1904a41ab385ad52019c813eef23300a45c1ec4ed2bf8dd",
+  "migration_016_pg_sha256": "c22cf1232a67c6f0dc7f975830d0080bae65b8d1747de48e35c09418c76b9f30",
+  "migration_016_sqlite_sha256": "c27c026d93c472acece096fbe9c3fbf057471eb61d1de3ac463304b64908e3b2",
+  "production_write_disabled": true,
+  "publication_enabled": false,
+  "changes": [
+    {
+      "source": "BE-G01-TRIGGER-CHECK-R16/api/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "sha256": "f2cfbf1a0c558093b24e383a54bfed90eb9bd5ea0ed1b5246838e2b5975fd575",
+      "bytes": 36198,
+      "source_commit": "53ef7888cb7769b410d2f81b1cb4f503e34ea30c"
+    },
+    {
+      "source": "BE-G01-TRIGGER-CHECK-R16/scripts/g01_runtime_trigger_pg_smoke.py",
+      "destination": "scripts/g01_runtime_trigger_pg_smoke.py",
+      "sha256": "ef09335f9329799276ff875750b1d78eee1610b87023214ff9d0dc5cf20a0cc4",
+      "bytes": 5463,
+      "source_commit": "53ef7888cb7769b410d2f81b1cb4f503e34ea30c"
+    }
+  ]
+}

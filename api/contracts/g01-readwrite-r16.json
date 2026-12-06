@@ -1,0 +1,35 @@
+{
+  "contract_version": "w3-g01-readwrite-r16-unnumbered-candidate",
+  "status": "isolated_synthetic_only",
+  "base_commit": "85880472479856a4036c35315799d35ff8ff653a",
+  "formal_migration_last": "015_account_recovery",
+  "numbered_migration": null,
+  "candidate_flag": "PTBE_G01_READWRITE_CANDIDATE=1",
+  "prerequisite_flag": "PTBE_SOURCE_READ_CANDIDATE=1",
+  "endpoint": "GET /api/v1/ops/kb/packages/{package_id}/sources/{source_code}/uses/{use_code}/eligibility",
+  "endpoint_scope": "existing_internal_read_candidate_only; no_new_write_HTTP",
+  "review_event": {
+    "table": "kb_source_review_events",
+    "new_field": "supersedes_target_id",
+    "approve": "target_id_present; supersedes_target_id_null; exact_current_fact_digest",
+    "reject_or_needs_material": "target_id_null; optional_supersedes_target_id; if prior_live_fact_exists, supersedes_target_id_required",
+    "prior_fact_binding": ["subject_kind", "package_id", "package_digest_sha256", "source_code", "source_record_sha256", "use_code_for_credential", "prior_approve_event_digest"],
+    "atomic_negative": "append_review_event_plus_update_014_revoked_at_projection_plus_audit_plus_idempotency_same_transaction",
+    "append_only": true
+  },
+  "common_read_write_gate": [
+    "current_verified_server_session_and_operator_role",
+    "paired_base_package_and_current_source_digest",
+    "version_and_credential_current_reviewer_grant_by_other_current_admin",
+    "checker_not_package_author",
+    "exactly_one_matching_approve_event_per_fact_with_no_conflict_and_current_fact_digest",
+    "no_superseding_reject_or_needs_material_event",
+    "exact_use_credential_binding_and_decision_attestation",
+    "current_revocation_and_expiry"
+  ],
+  "old_012_free_text_is_rights_evidence": false,
+  "public_publish_export_effect": false,
+  "sqlite_tests": 20,
+  "postgres_checks": 20,
+  "not_ready": ["formal_migration_number", "product_write_HTTP", "real_rights_document", "production_database_roles", "cross_connection_revoke_vs_bound_lock_order", "publication"]
+}

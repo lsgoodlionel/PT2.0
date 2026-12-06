@@ -1,0 +1,36 @@
+{
+  "handoff_id": "pt2.w2.share-author.v1",
+  "status": "isolated_candidate",
+  "browser_base": "96521a4c7554b64b123278246c12df3305f712ef",
+  "share_full_base": "f379d63d4b67abd96d928d24aa774d170fe25c05",
+  "source_share_handoff_sha256": "ae914ec9f68355ec2f2b245ebd62f3ddba2eccd37d26d77febe80399750d73aa",
+  "migration_order": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees",
+    "008_personal_tree_shares",
+    "009_share_receive_codes"
+  ],
+  "files_sha256": {
+    "README.md": "693183993f0e4e682448445d862005489a4a404fa02d605efd0976383dd276a4",
+    "postgres/008_personal_tree_shares.sql": "55230d7ace332522614603461e41c566d4952563d3eb06143a1ca83a6a1deeba",
+    "postgres/009_share_receive_codes.sql": "08e7475d9ec8f5c8d49abdc6cc610b812d87e59e747c97b30c6a9684b33a2af7",
+    "ptbe/app.py": "abc47cf1b19c44484388d20de141ab54b51da2995cc787bb1b63630e6b04be08",
+    "ptbe/db.py": "a143605900cd7ad41128bb15520f2859079bcbd247e662032c1ab5bf1d7a03f8",
+    "ptbe/share_api.py": "5cfdde72f026c39a17d4e7c463b5e8768b24851ed62bd003542e1af35734334f",
+    "contracts/openapi-v1.json": "746fa837964c95a496b6de58180a8d1a83e5d2bd45f5535a78d3cdaac37e2869",
+    "contracts/personal-tree-share-v1.json": "32ed5d1ee3b5df5611f817f23c29583af5238edae0d97394b663f075d5d21a1a",
+    "contracts/personal-tree-share-author-v1.json": "27396d04534441cc91e62c667f7e11bebf9cad022af0a54d8da8919503aaa696",
+    "tests/test_personal_tree_shares.py": "e6f4fca89a398e5b6c37950ee8518a7dc627dc10e7f73af1b47af71639a27f25",
+    "tests/test_share_author_api.py": "653164e9ade5fe3437837ec80e5cc6a2a1d885f8de0cede29cecec51ced25d7e",
+    "tests/test_share_author_postgres.py": "18ddb81bf757b8bb03ef43ba3419b6d85104a8b857d3cc1adbccd90218ffb32e"
+  },
+  "validation": {
+    "sqlite": "57 tests run, 8 PostgreSQL-only skipped, no failures",
+    "isolated_postgres": "57 tests passed, no skips"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "round": "W3-SOURCE-READ-R16",
+  "base_commit": "6110734e916b52541ae7f471912cf1aaa9a1c07b",
+  "be_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+  "prior_integrated_manifest_sha256": "864057c4d4be6dfc5031f7fa685360a37031987ea9579773cccd63cfdf401526",
+  "be_machine_contract_sha256": "655fb2fcce79c0b74554020a467db95c51f5be39cf435b3df1a431b069c55276",
+  "migration_order": [
+    "012_kb_release_evidence",
+    "013_kb_vocabulary_identity",
+    "014_source_rights_entities"
+  ],
+  "account_recovery_next": "015_separate_after_source",
+  "publication_enabled": false,
+  "changes": [
+    {
+      "destination": "api/candidate/source_rights_storage.sql",
+      "integrated_sha256": "11a483d6d183a3748a2866744ac38a85fd34b53c03337f11b3b5154a2bea6358",
+      "integrated_bytes": 3090,
+      "source": "BE-SOURCE-READ-R16/api/candidate/source_rights_storage.sql",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "11a483d6d183a3748a2866744ac38a85fd34b53c03337f11b3b5154a2bea6358",
+      "source_bytes": 3090
+    },
+    {
+      "destination": "api/contracts/source-use-read-r16.json",
+      "integrated_sha256": "655fb2fcce79c0b74554020a467db95c51f5be39cf435b3df1a431b069c55276",
+      "integrated_bytes": 3520,
+      "source": "BE-SOURCE-READ-R16/api/contracts/source-use-read-r16.json",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "655fb2fcce79c0b74554020a467db95c51f5be39cf435b3df1a431b069c55276",
+      "source_bytes": 3520
+    },
+    {
+      "destination": "api/ptbe/source_use_evaluator.py",
+      "integrated_sha256": "8087cd21467b98911c2e6bb2fad2b2576f8db5785ca97b1fc739cbf4f25b1297",
+      "integrated_bytes": 8919,
+      "source": "BE-SOURCE-READ-R16/api/ptbe/source_use_evaluator.py",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "8087cd21467b98911c2e6bb2fad2b2576f8db5785ca97b1fc739cbf4f25b1297",
+      "source_bytes": 8919
+    },
+    {
+      "destination": "api/ptbe/source_use_read.py",
+      "integrated_sha256": "64a5ca88fe309eea581ef6d873a8284a7e15b882b9f71dda02391d515b7cddd3",
+      "integrated_bytes": 11903,
+      "source": "BE-SOURCE-READ-R16/api/ptbe/source_use_read.py",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "64a5ca88fe309eea581ef6d873a8284a7e15b882b9f71dda02391d515b7cddd3",
+      "source_bytes": 11903
+    },
+    {
+      "destination": "api/ptbe/source_use_read_api.py",
+      "integrated_sha256": "35d6a896b714ea96c81ab12c190738d381a2832cfcd0a564558c8e0f8844d1cd",
+      "integrated_bytes": 1642,
+      "source": "BE-SOURCE-READ-R16/api/ptbe/source_use_read_api.py",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "35d6a896b714ea96c81ab12c190738d381a2832cfcd0a564558c8e0f8844d1cd",
+      "source_bytes": 1642
+    },
+    {
+      "destination": "api/ptbe/app.py",
+      "integrated_sha256": "ef50a0a8f80783451f2bf634d46990daa7b1d95d4f78c1992f5a8892739e309e",
+      "integrated_bytes": 30588,
+      "source": "BE-SOURCE-READ-R16/api/ptbe/app.py",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "ef50a0a8f80783451f2bf634d46990daa7b1d95d4f78c1992f5a8892739e309e",
+      "source_bytes": 30588
+    },
+    {
+      "destination": "api/tests/test_source_use_read_r16.py",
+      "integrated_sha256": "b1b46a2c5289e3568856150460ba86c5b5cc66a3d63e306a7987cd0bb1c2cdbd",
+      "integrated_bytes": 9533,
+      "source": "BE-SOURCE-READ-R16/api/tests/test_source_use_read_r16.py",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "c91b4adfd7cc99335ded278c8382d9eaa427267a6e0046b71439054938a7e9b1",
+      "source_bytes": 9730
+    },
+    {
+      "destination": "scripts/source_use_read_pg_smoke.py",
+      "integrated_sha256": "a3d22ff01b44f7c548660e5a26c4777d43092bf14858c5be927892028bc5128c",
+      "integrated_bytes": 8231,
+      "source": "BE-SOURCE-READ-R16/scripts/source_use_read_pg_smoke.py",
+      "source_commit": "2058aa078dd0702e191fe2385693b489369383f5",
+      "source_sha256": "4ea247af4c63bab55322efe7f7b645152c544ee6051ea6a0d71b64a4e986e18d",
+      "source_bytes": 8613
+    },
+    {
+      "destination": "api/postgres/014_source_rights_entities.sql",
+      "integrated_sha256": "11a483d6d183a3748a2866744ac38a85fd34b53c03337f11b3b5154a2bea6358",
+      "integrated_bytes": 3090,
+      "source": "ENG-R16/source-migration-integration"
+    },
+    {
+      "destination": "api/ptbe/db.py",
+      "integrated_sha256": "9e81849f3538cc910c9e07b838b9107764174c76f49e7513a29aa86228a1d254",
+      "integrated_bytes": 25764,
+      "source": "ENG-R16/source-migration-integration"
+    },
+    {
+      "destination": "api/entrypoint.py",
+      "integrated_sha256": "c0b7fd9bb99dde4dbeec65306d697362f4acaee742b33d83176131803bbf8318",
+      "integrated_bytes": 4025,
+      "source": "ENG-R16/source-migration-integration"
+    },
+    {
+      "destination": "scripts/smoke.py",
+      "integrated_sha256": "a8a6008b8a701960f791aff8a3eed2a7191d06eb381a808c2a8d1ad55a7ae4f2",
+      "integrated_bytes": 1840,
+      "source": "ENG-R16/source-migration-integration"
+    },
+    {
+      "destination": "scripts/h_preview_smoke.py",
+      "integrated_sha256": "948509ea6f0c204903bb14ae891a13c3a2d4af03b9134013042cdc2c686aac01",
+      "integrated_bytes": 2002,
+      "source": "ENG-R16/source-migration-integration"
+    }
+  ]
+}

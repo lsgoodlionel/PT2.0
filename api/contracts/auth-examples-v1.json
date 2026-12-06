@@ -1,0 +1,112 @@
+{
+  "contract_version": "pm-w1-h01-v1",
+  "data_classification": "synthetic_only",
+  "examples": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "fields": [
+          "email",
+          "password"
+        ]
+      },
+      "status": 200,
+      "body": {
+        "account": {
+          "id": "example-login",
+          "status": "active",
+          "read_level": "L1",
+          "domain_qualifications": [],
+          "capabilities": [
+            "read_world"
+          ],
+          "auth_epoch": 1
+        }
+      },
+      "set_cookie_names": [
+        "pt_csrf",
+        "pt_session"
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "headers": [
+          "X-CSRF-Token"
+        ]
+      },
+      "status": 200,
+      "body": {
+        "logged_out": true
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/auth/activate",
+        "fields": [
+          "email",
+          "challenge",
+          "password"
+        ]
+      },
+      "status": 200,
+      "body": {
+        "activated": true
+      },
+      "sets_session": false
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/auth/resend-activation",
+        "fields": [
+          "email"
+        ]
+      },
+      "status": 202,
+      "body": {
+        "accepted": true
+      },
+      "same_for_unknown_and_verified": true
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "fields": [
+          "email",
+          "password"
+        ],
+        "account_state": "pending_email"
+      },
+      "status": 401,
+      "error_code": "INVALID_CREDENTIALS",
+      "sets_session": false
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/auth/activate",
+        "fields": [
+          "email",
+          "challenge",
+          "password"
+        ],
+        "challenge_state": "used_or_expired"
+      },
+      "status": 401,
+      "error_code": "ACTIVATION_INVALID"
+    }
+  ],
+  "provisioning": {
+    "channel": "operator_cli",
+    "command": "python3 -m ptbe.manage invite-account --email <address> --capture-file <private-local-file>",
+    "mail_transport": "local_capture_only",
+    "public_registration": false,
+    "third_party_linking": false,
+    "initial_account_state": "pending_email"
+  }
+}

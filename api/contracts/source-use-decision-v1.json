@@ -1,0 +1,239 @@
+{
+  "contract_version": "w3-source-use-v1",
+  "csrf_cookie": "pt_csrf",
+  "csrf_header": "X-CSRF-Token",
+  "idempotency_header": "Idempotency-Key",
+  "publication_effect": false,
+  "request_schema": {
+    "$defs": {
+      "AuthorityEvidenceRef": {
+        "properties": {
+          "authority_ref": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Authority Ref",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Locator",
+            "type": "string"
+          },
+          "source_locator": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Source Locator",
+            "type": "string"
+          },
+          "source_version_ref": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Source Version Ref",
+            "type": "string"
+          },
+          "use_code": {
+            "enum": [
+              "link",
+              "excerpt",
+              "adaptation",
+              "public_display",
+              "export"
+            ],
+            "title": "Use Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "authority_ref",
+          "locator",
+          "source_locator",
+          "use_code",
+          "source_version_ref"
+        ],
+        "title": "AuthorityEvidenceRef",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "authority_evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/AuthorityEvidenceRef"
+        },
+        "minItems": 1,
+        "title": "Authority Evidence Refs",
+        "type": "array"
+      },
+      "decision": {
+        "enum": [
+          "allow",
+          "deny",
+          "revoke"
+        ],
+        "title": "Decision",
+        "type": "string"
+      },
+      "expected_base_digest_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Expected Base Digest Sha256",
+        "type": "string"
+      },
+      "expected_base_package_id": {
+        "minLength": 1,
+        "title": "Expected Base Package Id",
+        "type": "string"
+      },
+      "expected_base_package_version": {
+        "minLength": 1,
+        "title": "Expected Base Package Version",
+        "type": "string"
+      },
+      "expected_current_decision_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Expected Current Decision Id"
+      },
+      "expected_digest": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Expected Digest",
+        "type": "string"
+      },
+      "expected_source_record_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Expected Source Record Sha256",
+        "type": "string"
+      },
+      "reason": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "title": "Reason",
+        "type": "string"
+      },
+      "source_code": {
+        "minLength": 1,
+        "title": "Source Code",
+        "type": "string"
+      },
+      "source_version_ref": {
+        "minLength": 1,
+        "title": "Source Version Ref",
+        "type": "string"
+      },
+      "use_code": {
+        "enum": [
+          "link",
+          "excerpt",
+          "adaptation",
+          "public_display",
+          "export"
+        ],
+        "title": "Use Code",
+        "type": "string"
+      },
+      "valid_until": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Valid Until"
+      }
+    },
+    "required": [
+      "expected_digest",
+      "expected_base_package_id",
+      "expected_base_digest_sha256",
+      "expected_base_package_version",
+      "source_code",
+      "expected_source_record_sha256",
+      "source_version_ref",
+      "use_code",
+      "decision",
+      "authority_evidence_refs",
+      "reason"
+    ],
+    "title": "SourceUseDecisionRequest",
+    "type": "object"
+  },
+  "response_schema": {
+    "properties": {
+      "decision": {
+        "title": "Decision",
+        "type": "string"
+      },
+      "decision_id": {
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "package_digest_sha256": {
+        "title": "Package Digest Sha256",
+        "type": "string"
+      },
+      "package_id": {
+        "title": "Package Id",
+        "type": "string"
+      },
+      "publishable": {
+        "title": "Publishable",
+        "type": "boolean"
+      },
+      "source_code": {
+        "title": "Source Code",
+        "type": "string"
+      },
+      "source_record_sha256": {
+        "title": "Source Record Sha256",
+        "type": "string"
+      },
+      "supersedes_decision_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Supersedes Decision Id"
+      },
+      "use_code": {
+        "title": "Use Code",
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision_id",
+      "package_id",
+      "package_digest_sha256",
+      "source_code",
+      "source_record_sha256",
+      "use_code",
+      "decision",
+      "supersedes_decision_id",
+      "publishable"
+    ],
+    "title": "SourceUseDecisionView",
+    "type": "object"
+  },
+  "responses": {
+    "201": "decision",
+    "401": "AUTH_REQUIRED",
+    "403": "CSRF_REQUIRED or REVIEWER_INELIGIBLE",
+    "404": "RESOURCE_NOT_FOUND",
+    "409": "REVIEW_CONFLICT",
+    "422": "VALIDATION_FAILED"
+  },
+  "route": "POST /api/v1/ops/kb/packages/{package_id}/source-use-decisions",
+  "session_cookie": "pt_session"
+}

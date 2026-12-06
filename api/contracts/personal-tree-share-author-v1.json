@@ -1,0 +1,63 @@
+{
+  "contract_id": "pt2.personal-tree-share-author.v1",
+  "status": "isolated_candidate",
+  "extends": "pt2.personal-tree-share.v1",
+  "auth": "verified active same-origin cookie session",
+  "write_security": ["pt_session", "pt_csrf", "X-CSRF-Token"],
+  "routes": {
+    "reader_issue_code": "POST /api/v1/personal-tree-receive-codes",
+    "author_preview": "POST /api/v1/personal-trees/{tree_id}/shares/preview",
+    "author_invite": "POST /api/v1/personal-trees/{tree_id}/shares/by-code",
+    "author_list": "GET /api/v1/personal-trees/{tree_id}/shares?limit=50&cursor=",
+    "author_existing_preview": "GET /api/v1/personal-tree-shares/{share_id}/owner-preview",
+    "author_revoke": "POST /api/v1/personal-tree-shares/{share_id}/revoke"
+  },
+  "reader_code_request_example": {"label": "读者甲"},
+  "author_preview_request_example": {
+    "expected_version": 2,
+    "branch_root_id": "branch-stable-id",
+    "receive_code": "<reader-provided-opaque-code>",
+    "allow_copy": false,
+    "allow_export": false
+  },
+  "author_preview_response_example": {
+    "schema_version": 1,
+    "tree_version": 2,
+    "branch_root_id": "branch-stable-id",
+    "recipient_label": "读者甲",
+    "allow_view": true,
+    "allow_copy": false,
+    "allow_export": false,
+    "nodes": [{
+      "id": "branch-stable-id",
+      "parent_id": null,
+      "title": "共享分支",
+      "sort_key": 0,
+      "concept_id": null,
+      "snapshot_revision_id": null,
+      "reference_unavailable": false
+    }]
+  },
+  "rules": [
+    "A verified reader issues a 256-bit opaque receive code and deliberately gives it to an author; the service stores only its SHA-256 digest.",
+    "The receive code expires after the configured PTBE_SHARE_RECEIVE_CODE_TTL_MINUTES (default 30, allowed 5-1440), is replaced by a newly issued code, and can create only one invitation; this does not set a share expiry.",
+    "No route searches users by email, lists accounts, or returns recipient email or account ID in the new product flow.",
+    "The author preview does not consume the code and uses the same server-side branch snapshot projection with the intended reader's current public access.",
+    "The author list is owner-scoped, paginated after authorization, and includes revoked status without recipient email or account ID.",
+    "The existing direct recipient_account_id route remains for non-production v1 compatibility and returns the ordinary 404 shape under APP_ENV=production; product UI uses only the code route.",
+    "The selected branch is re-rooted and excludes parent, siblings, notes, canvas coordinates, attachments and history.",
+    "Current public authorization and stored revision equality are rechecked; a changed or hidden reference becomes an ID-free placeholder.",
+    "The invitation, code consumption, receipt metadata, idempotency record and audit event commit in one database transaction.",
+    "All API responses carry Cache-Control: no-store."
+  ],
+  "errors": {
+    "AUTH_REQUIRED": 401,
+    "CSRF_REQUIRED": 403,
+    "RESOURCE_NOT_FOUND": 404,
+    "TREE_VERSION_CONFLICT": 409,
+    "IDEMPOTENCY_KEY_REUSED": 409,
+    "VALIDATION_FAILED": 422
+  },
+  "migration": "009_share_receive_codes after frozen 008_personal_tree_shares, subject to ENG serial migration assignment",
+  "out_of_scope": ["share_expiry", "persistent_copy_provenance", "markdown", "attachments", "public_link", "frontend_author_ui"]
+}

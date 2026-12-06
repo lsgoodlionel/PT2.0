@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "task": "W1-WORLD-BROWSE-R9",
+  "base_commit": "3df2987b8bb78a645da8f2ff012c7f352edbca78",
+  "prior_integrated_manifest_sha256": "742bf0fd20f48f95396c7070324f11b3091e7ffee4bb669d4ec9a2d780f8ff0e",
+  "fe_handoff": "交付/W2/FE-WORLD-R9.md",
+  "fe_asset_allowlist": [
+    {
+      "source": "FE-WORLD-R9/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "a4385b1147372aa208b2ad56a96c9dd8aa1bf11f46efb2b41ae5814d6f516999",
+      "bytes": 406
+    },
+    {
+      "source": "FE-WORLD-R9/dist/assets/index-DhTMLyo1.js",
+      "destination": "web/assets/index-DhTMLyo1.js",
+      "sha256": "ac1156abdede2f65dcc15226c79b46047801d6db15f7580b29da3764734ec345",
+      "bytes": 332269
+    },
+    {
+      "source": "FE-WORLD-R9/dist/assets/index-r8lbqMIu.css",
+      "destination": "web/assets/index-r8lbqMIu.css",
+      "sha256": "f099ff19a8b8f8666f48586bedf849c0ca70319292cfbbb137e03d23880c7fb7",
+      "bytes": 18376
+    }
+  ],
+  "removed_main_assets": [
+    "web/assets/index-DyJLmFz6.js"
+  ],
+  "preserved_migrations": [
+    "001_initial",
+    "002_concept_type",
+    "003_kb_staging",
+    "004_kb_package_reviews",
+    "005_email_activation",
+    "006_authorized_export",
+    "007_personal_trees"
+  ],
+  "engineering_files": {
+    "README.md": "7bc47140a373cf2eb91dcb3dbde27868d0e12ba38bd47533cae457cb9cb62171",
+    ".github/workflows/v2-ci.yml": "83fbe26e636a0420a7fe5e122599cdcc642f8feef743338057d0ca875d182b16",
+    "scripts/check_world_r9_inputs.py": "b16ad059a283feceec770decf138984b06be6a62d06b299018e7cbc2a3356dfa",
+    "scripts/world_r9_anchor_pg_smoke.py": "5aa6618418ee27667c7ed9c3541fc280c0159ede0b28a8a34eace55a6077c0f4",
+    "scripts/world_r8_pg_smoke.py": "cb089ac2e791fe5c06203992bbab6a86000aa394de8a536c0182e8dd593639e1",
+    "scripts/c2_pg_same_origin_smoke.py": "e67611d7bb88bfcc55ba8b8921352cb2f99206f3064aa06a6ef546719fe901fc",
+    "scripts/w2_personal_same_origin_smoke.py": "49f20ea815db89cdf81be2b1ed89a7407027a07e210dc1181be454ac058ede3a"
+  }
+}

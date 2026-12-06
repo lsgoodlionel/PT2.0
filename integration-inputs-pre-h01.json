@@ -1,0 +1,177 @@
+{
+  "frozen_at": "2026-12-04",
+  "base_commit": "85378e65cf6003f1b5456bbed20b036b4850f5d7",
+  "inputs": [
+    {
+      "source": "BE/ptbe/__init__.py",
+      "destination": "api/ptbe/__init__.py",
+      "sha256": "23bab17f3ab36177b3969ee2af5666741e597d266b0ee0e996b6e48d7665c99c",
+      "bytes": 39
+    },
+    {
+      "source": "BE/ptbe/contracts.py",
+      "destination": "api/ptbe/contracts.py",
+      "sha256": "35c6d477cfb9fecf1691f77f2094b0e3fc28ff55ab6ee9d8e36970e1df16e139",
+      "bytes": 4232
+    },
+    {
+      "source": "BE/ptbe/domain.py",
+      "destination": "api/ptbe/domain.py",
+      "sha256": "a3f9a0ff5d828fdec1ae6e1b682ac853645783b2a661e2b7eed69f7240d3bf87",
+      "bytes": 1833
+    },
+    {
+      "source": "BE/ptbe/export_contracts.py",
+      "destination": "api/ptbe/export_contracts.py",
+      "sha256": "75d1d6e5db7338de9ad4e2cc7338e3e5dd6f6382c66d08f4ebd069c5c816b6fe",
+      "bytes": 1786
+    },
+    {
+      "source": "BE/ptbe/read_api.py",
+      "destination": "api/ptbe/read_api.py",
+      "sha256": "2b9fb67cc149ac87b594d56b53535bef1c6fd76462ac6c60e9692757f50ce01a",
+      "bytes": 14557
+    },
+    {
+      "source": "BE/contracts/kb-package-v1.schema.json",
+      "destination": "api/contracts/kb-package-v1.schema.json",
+      "sha256": "f379d5e31ee3d372268dbee30effdbd4e466f98756d8e08516e631ad14ed8cf6",
+      "bytes": 11871
+    },
+    {
+      "source": "BE/contracts/relation-types-v1.json",
+      "destination": "api/contracts/relation-types-v1.json",
+      "sha256": "70dce01c11c71f8f81fca344bb37ec08ec3fd06e11fa166f9b51f48ed2888bea",
+      "bytes": 1292
+    },
+    {
+      "source": "BE/ptbe/api_models.py",
+      "destination": "api/ptbe/api_models.py",
+      "sha256": "aa653aebd907391cf47996f9cd18dfd514d2e3e072a9253c57e0f9890a2ab557",
+      "bytes": 2305
+    },
+    {
+      "source": "BE/ptbe/passwords.py",
+      "destination": "api/ptbe/passwords.py",
+      "sha256": "0c63584c8a55466d1310f3ecda59be32fe8998393664d9a3307e7ec4122c4131",
+      "bytes": 1334
+    },
+    {
+      "source": "BE/contracts/openapi-v1.json",
+      "destination": "api/contracts/openapi-v1.json",
+      "sha256": "76aec64ad8b4a31c73e71c1be2e338733271a361e7d721a0600abe06079226be",
+      "bytes": 90057
+    },
+    {
+      "source": "BE/requirements.txt",
+      "destination": "api/requirements.txt",
+      "sha256": "fbaec22f886708f7d2fac6e81ae74b6486bbc4f021d317e4a2c3ac71abec93eb",
+      "bytes": 64
+    },
+    {
+      "source": "FE/dist/index.html",
+      "destination": "web/index.html",
+      "sha256": "8752cd43ef714c4ca39602fac017263bf0cc76d5994f74791bc69961e7096a2a",
+      "bytes": 406
+    },
+    {
+      "source": "BE/postgres/schema_v1.sql",
+      "destination": "api/postgres/schema_v1.sql",
+      "sha256": "763ec369c8bc36a2137f2b2f7d6e76f8f3a8345a3915183518e7fbc3c7113d22",
+      "bytes": 4954
+    },
+    {
+      "source": "BE/postgres/002_concept_type.sql",
+      "destination": "api/postgres/002_concept_type.sql",
+      "sha256": "a0dcdd1a6cd3b8a0b60e6c08129a8efce687689af7590ac9606bc946580e2a2e",
+      "bytes": 162
+    },
+    {
+      "source": "BE/postgres/003_kb_staging.sql",
+      "destination": "api/postgres/003_kb_staging.sql",
+      "sha256": "130b6b0157df8623f52b1e934acbe991af5fe5ee6e7180356f4c63f25aca4f75",
+      "bytes": 586
+    },
+    {
+      "source": "BE/ptbe/app.py",
+      "destination": "api/ptbe/app.py",
+      "sha256": "925c5b48ea23db4df12722bbd73bb8d563f7c2f7a3420059277efaa5d2ebcaac",
+      "bytes": 27144,
+      "integrated_sha256": "dddae099fcf003b0b7d675b39b06fb1806d8d92a22f3e67013964a20d8e95278",
+      "integration_note": "Minimal same-origin login fix 362e9313 applied to latest BE app; ops routes retained."
+    },
+    {
+      "source": "BE/ptbe/manage.py",
+      "destination": "api/ptbe/manage.py",
+      "sha256": "ebdb6e1787ccd05261a1e77d9fe5d1ab00c7d4e19b09b216715067eb206e574b",
+      "bytes": 989
+    },
+    {
+      "source": "BE/requirements-postgres.txt",
+      "destination": "api/requirements-postgres.txt",
+      "sha256": "3e15f863cfc75311c3be1a3802ef43a064676ac34a777cf6b4636401ba5029cd",
+      "bytes": 44
+    },
+    {
+      "source": "BE/ptbe/kb_staging.py",
+      "destination": "api/ptbe/kb_staging.py",
+      "sha256": "cde536c431e936c99cb580b1eb3e5d0dd1ec6697dcefd4d067b5e4c41bf4ab0f",
+      "bytes": 11223
+    },
+    {
+      "source": "BE/ptbe/db.py",
+      "destination": "api/ptbe/db.py",
+      "sha256": "f55a5dc89c92cf7ba50f65e9556f2c2357a73425bf84c6edb02edd601c669fd2",
+      "bytes": 15938
+    },
+    {
+      "source": "BE/postgres/004_kb_package_reviews.sql",
+      "destination": "api/postgres/004_kb_package_reviews.sql",
+      "sha256": "f73f5f806d733870bce954c3555e46fef62d15e1c864b09fa64cc276ecf42dc7",
+      "bytes": 929
+    },
+    {
+      "source": "BE/ptbe/kb_review.py",
+      "destination": "api/ptbe/kb_review.py",
+      "sha256": "9cecb7bcc9dc674d9a58b5badb1a0d56fe912a279abf60059c81f65dc8cb8563",
+      "bytes": 9494
+    },
+    {
+      "source": "BE/ptbe/ops_api.py",
+      "destination": "api/ptbe/ops_api.py",
+      "sha256": "27878aea3c3fb5570005f0de9a30cd04bb8eb3e2b6d826482c929790ea25c775",
+      "bytes": 8039
+    },
+    {
+      "source": "BE/contracts/concept-types-v1.json",
+      "destination": "api/contracts/concept-types-v1.json",
+      "sha256": "a7b0b8aec1d1593eca4f91283e5959486d59f3d1ba2274ecfa49927c20192c71",
+      "bytes": 628
+    },
+    {
+      "source": "BE/ptbe/kb_preview.py",
+      "destination": "api/ptbe/kb_preview.py",
+      "sha256": "4af61fd2520cea16ad697599ee68f42bc2473710826315d37d36cbf35a05ae57",
+      "bytes": 6843
+    },
+    {
+      "source": "FE/dist/assets/index-yvyc6sV_.css",
+      "destination": "web/assets/index-yvyc6sV_.css",
+      "sha256": "19e13903f3b15bbe27927fab2a5168d88e0420564f6b1a51d433a70cd39e7f0e",
+      "bytes": 13283
+    },
+    {
+      "source": "FE/dist/assets/index-BGbAyRHy.js",
+      "destination": "web/assets/index-BGbAyRHy.js",
+      "sha256": "a63941b6b9cd9a7eda26b7df0745f4e375e6dc9d7d691a5e07ff2c7f3d377979",
+      "bytes": 303977
+    }
+  ],
+  "round": "W1 integration candidate: PostgreSQL ops and filters plus reviewed login fix",
+  "fe_asset_version": "W1-FE-01D real type/relation filter build",
+  "be_004_status": "BE ENG_HANDOFF now fixes 001-004 and application hashes; ops API remains pending PM/QA acceptance.",
+  "login_fix_commit": "362e9313b0ac7f8ef1af7bfb0ac6ad643d515b5a",
+  "prior_manifest_sha256": "a35cf8f57727f12bb5d7acec555f14558adf6e8b0da426dd709a520ad914860c",
+  "intake_manifest_sha256": "711de6806288448b1c0ba786f708da38d4a46ee45d9374efa29bc2a260be717b",
+  "previous_integrated_manifest_sha256": "388f5efcd8b5320a797865740ad8078898013a7324e81488d93b119b26e4a529"
+}

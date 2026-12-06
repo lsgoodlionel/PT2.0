@@ -1,0 +1,53 @@
+{
+  "contract_version": "w3-source-read-intake-gate-r16-v1",
+  "state": "preintake_no_be_handoff",
+  "base_commit": "d26a510daf49b6c895af4015d32a180cd100a68e",
+  "formal_commit_at_preparation": "cae9ff43b967ee34f6030f5960bcbe8932ff937d",
+  "source_origin_commit": "456a9426a982418ae252812e233989cc2a61dc91",
+  "baseline_sha256": {
+    "w3-source-snapshot-r16-inputs.json": "aff4c0a0f5d9d5e5db0502e55942e30b2eb98b277d28971c91bf00b81fee576c",
+    "w3-source-snapshot-r16-full.json": "dc4b5dfd29df202f95409b0d0dfa30d7a0603c24aacb8dd18d78016a2d98aedd",
+    "scripts/check_w3_source_snapshot_r16.py": "11d17790735ad990c3e66e30aa58b2da7a7f44a594182bc00f2a1c5d6152b0df",
+    "api/postgres/012_kb_release_evidence.sql": "731eeaf1da29176ee1e271f7f35d4fce3b16c9efbc0f54c9b519d932ff5619e3",
+    "api/postgres/013_kb_vocabulary_identity.sql": "19318870e832cfa76cd65f5f6d7789e371b37158577667a4944dfe29b527a42c"
+  },
+  "migration_number_assigned": null,
+  "recovery_migration_number_assigned": null,
+  "publication_enabled": false,
+  "expected_entity_order": [
+    "immutable_source_version",
+    "versioned_rights_evidence_and_decision_link",
+    "reviewer_grant_revoke_events",
+    "read_only_same_snapshot_evaluator",
+    "release_event_and_head_later"
+  ],
+  "source_storage_invariants": [
+    "old_001_013_bytes_unchanged",
+    "old_012_allow_not_auto_authorized",
+    "old_role_grants_not_auto_authorized",
+    "new_tables_empty_on_upgrade",
+    "old_public_tables_and_decisions_unchanged",
+    "pg_sqlite_atomic_rollback",
+    "revoke_visible_on_next_request"
+  ],
+  "read_interface_invariants": [
+    "authenticated_verified_active_reviewer_and_current_domain",
+    "origin_and_fetch_metadata_for_mutations",
+    "read_only_repeatable_snapshot",
+    "specific_version_material_use_territory_channel",
+    "public_display_does_not_grant_export",
+    "same_shape_denial_for_unauthorized",
+    "get_zero_write",
+    "assert_publishable_total_refuse"
+  ],
+  "handoff_required": [
+    "be_clean_commit",
+    "machine_manifest_sha256",
+    "path_sha_size_allowlist",
+    "pg_and_sqlite_upgrade_and_empty_tests",
+    "openapi_contract_and_denial_examples",
+    "source_qa_independent_fixed_sha"
+  ],
+  "account_recovery_separate": true,
+  "account_recovery_contract_sha256": "613972314705f1607ec08e30f6a200edb349d4e9afc773b23e3c8fc04cfe80c2"
+}

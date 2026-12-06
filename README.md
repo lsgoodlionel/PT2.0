@@ -1,0 +1,20 @@
+# PT2.0
+
+PT2.0 是一个世界树知识库和个人知识树应用。当前集成版包含目录和概念浏览、个人树与分支分享、邮箱核验、授权结构导出，以及知识包和来源权限的审核基础。数据与业务状态由独立环境管理。
+
+## 本地运行
+
+安装 Docker 和 Docker Compose v2。复制 `.env.example` 为本地 `.env`，设置独立的数据库密码，然后运行：
+
+```sh
+docker compose up -d --build
+```
+
+默认从 `http://127.0.0.1:18081` 访问 Web。服务就绪后，`/api/v1/readiness` 应报告 PostgreSQL 迁移 001–016 已核验。开发邮件捕获用于本地验证。
+
+## 开发与验证
+
+- `api/` 包含 API 和数据库迁移，`web/` 包含当前集成的 Web 资产。
+- `scripts/` 包含合成测试和集成校验。GitHub Actions 的 V2 CI 在独立 Compose 项目中测试 PostgreSQL 与同源 HTTP。
+- `candidates/` 包含独立运行的投递租约和会话管理候选。会话管理前端使用合成数据预览。当前应用保持现有路由。
+- [查看集成范围和候选验证方式](docs/v2-integration-status.md)。
