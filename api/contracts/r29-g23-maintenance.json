@@ -1,0 +1,159 @@
+{
+  "card": "R29-G2-G3",
+  "base_commit": "7ade72e4ef1d4b5d8255d6c48473adbb56074cd1",
+  "status": "isolated_implemented_candidate_not_formal_publication",
+  "enablement": "separate G23_ENABLE=1 and APP_ENV=test|development only; production and default closed",
+  "input": {
+    "draft_id": "project-original:R29-8:maintenance:v0.1",
+    "version_digest": "16b40723bf3fee1244c06be304ca3423da92dc8595bf0d7cbfa08035e44b9624",
+    "draft_path": "runtime read-only external mount; exact digest and two paragraph digests required; never bundled in API or FE",
+    "source_receipt": "R29-8/W4 receipt, original candidate and NIST reference both pending named review",
+    "dual_entry_mapping_sha256": "f97637afc2c07cb0086ebbc0b5fba000154cdbb585c2a6fc055e56557c049401",
+    "test_only": "all model, rights, reviewer and administrator approvals must be labelled synthetic; no formal approval inferred",
+    "segment_rights_delta_sha256": "61b695be0dccaba69264b4acd0858ae95cc8852bd87425fd98dcf8b2afeb17b9"
+  },
+  "stable_test_ids": {
+    "concept_id": "test.r29.g3.maintenance",
+    "case_id": "g23-maintenance-review",
+    "entry_codes": [
+      "kb.s09.01",
+      "kb.s09.05"
+    ],
+    "entry_titles": [
+      "机械",
+      "生产工艺"
+    ],
+    "entry_breadcrumb": [
+      "工程与制造"
+    ],
+    "paragraph_ids": [
+      "R29-8-C1",
+      "R29-8-C2"
+    ]
+  },
+  "review": {
+    "routes": "existing nine /api/v1/ops/review-pipeline routes unchanged",
+    "order": "exact draft version and two source bindings -> source/model process and online transfer test rights -> three distinct fake models -> three distinct currently qualified same-domain test experts -> independent test admin final approve",
+    "approved_internal": "not public publication; public tables remain unchanged",
+    "processing_rights": "synthetic test-only exact case/source/model/use/version rows persisted in g23_processing_rights; absent, expired or revoked denies preprocessing/finalize"
+  },
+  "five_uses": [
+    "public_display",
+    "adaptation",
+    "excerpt",
+    "link",
+    "export"
+  ],
+  "source_ref_projection": {
+    "fields": [
+      "source_id",
+      "label",
+      "fragment_id",
+      "source_version",
+      "locator",
+      "url",
+      "use_status"
+    ],
+    "label": "NIST 制造设备维护资料",
+    "locator": "fixed fragment ID and SHA-256 from KB-R29-G3 mapping, never source full text",
+    "use_status": {
+      "link": "allowed_test_only",
+      "excerpt": "allowed_test_only",
+      "export": "allowed_test_only or revoked_test_only per block and NIST version"
+    },
+    "url": "NIST landing URL only when current link use is allowed",
+    "hide_rule": "public_display, excerpt and link checked independently for both original blocks and NIST source; withdrawn source version hides all linked blocks and tickets",
+    "locator_shape": {
+      "fragment_sha256": "64 lowercase hex",
+      "source_sha256": "64 lowercase hex"
+    }
+  },
+  "reader": "current active synthetic pt_session plus unexpired g23_read_grant for actor_id=reader; no Bearer/header identity; unauthorized reader and unknown object same 404 after authentication",
+  "rights_gate": "Current exact-version original block and NIST source rights are independent by use. Read requires public_display/excerpt/link for both blocks and NIST; export additionally requires export for every selected block and NIST. Adaptation remains separate; no route grants it. Source version withdrawal hides every linked block and ticket next request.",
+  "read_routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/g23/entries",
+      "response": "items[{entry_code,title,breadcrumb,topic_id}],next_cursor"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/g23/entries/{entry_code}",
+      "response": "entry_code,title,breadcrumb,topic_id,association=candidate_navigation_only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/g23/entries/{entry_code}/concepts",
+      "response": "items[{concept_id,version_digest,title,visible_summary}],next_cursor"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/g23/concepts/{concept_id}",
+      "response": "concept_id,version_digest,title,visible_summary,body_segments[{block_id,text,paragraph_digest,source_refs}],entries[{entry_code,title}],synthetic_internal_preview,published=false"
+    }
+  ],
+  "export_routes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/g23/exports",
+      "request": "JSON concept_id,expected_version_digest, optional block_ids subset [R29-8-C1,R29-8-C2] (omitted=whole package); Idempotency-Key header",
+      "response": "export_id,download_path,version_digest",
+      "condition": "same-origin Origin/Fetch Metadata, X-CSRF-Token plus pt_csrf, current reader/rights/review gate"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/g23/exports/{export_id}/download",
+      "response": "Content-Type:application/json and attachment Content-Disposition; selected currently authorized paragraph(s) and references",
+      "condition": "recheck current reader/rights/review gate; revoked or stale hidden 404"
+    }
+  ],
+  "internal_test_revoke": [
+    {
+      "method": "POST",
+      "path": "/api/v1/g23/internal/blocks/{block_id}/rights/{use_code}/revoke",
+      "request": "expected_revision,reason,idempotency_key",
+      "response": "revision,revoked",
+      "condition": "synthetic manager Cookie/Origin/CSRF; block-specific right and audit atomic"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/g23/internal/sources/{source_id}/rights/{use_code}/revoke",
+      "request": "same",
+      "response": "revision,revoked",
+      "condition": "NIST source-level use only; synthetic manager"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/g23/internal/sources/{source_id}/revoke",
+      "request": "same",
+      "response": "revision,revoked",
+      "condition": "source version withdrawal; hides all linked blocks"
+    }
+  ],
+  "errors": {
+    "anonymous": "401 AUTH_REQUIRED",
+    "hidden_or_unknown": "404 RESOURCE_NOT_FOUND same shape",
+    "write_guard": "403 ACCESS_DENIED",
+    "version_conflict": "409 STATE_CONFLICT",
+    "mount_or_authority_unavailable": "503 AUTHORITY_UNAVAILABLE"
+  },
+  "cache": "Cache-Control:no-store on every G23 response including download",
+  "pagination": "only one synthetic concept per entry in this card; stable next_cursor=null; authorization before count/page",
+  "non_goals": [
+    "no formal concept/category code",
+    "no public concept/revision/source/placement/index write",
+    "no real 163 or model API",
+    "no claimed source licence",
+    "no release header",
+    "no original text in repository/frontend assets"
+  ],
+  "schema_tables": [
+    "g23_rights source_id+block_id+use_code",
+    "g23_source_versions source_id",
+    "g23_processing_rights case_id+source_id+model_id+use_code",
+    "g23_reader_grants actor_id",
+    "g23_exports export_id and actor+idempotency digest",
+    "g23_idempotency",
+    "g23_audit"
+  ]
+}

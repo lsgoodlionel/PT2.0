@@ -386,6 +386,12 @@ class Database:
                                            "postgres/015_account_recovery.sql").read_text())
             _apply_sqlite_g01_review_audit(conn, (Path(__file__).resolve().parents[1] /
                                                  "sqlite/016_g01_review_audit.sql").read_bytes())
+            from .session_017 import apply_sqlite_017
+            apply_sqlite_017(conn, (Path(__file__).resolve().parents[1] /
+                                   "sqlite/017_session_public_id.sql").read_bytes())
+            from .h01_018 import apply_sqlite_018
+            apply_sqlite_018(conn, (Path(__file__).resolve().parents[1] /
+                                   "sqlite/018_h01_delivery.sql").read_bytes())
 
     @staticmethod
     def _postgres_migrations():
@@ -405,7 +411,9 @@ class Database:
                       ("013_kb_vocabulary_identity", migration_dir / "013_kb_vocabulary_identity.sql"),
                       ("014_source_rights_entities", migration_dir / "014_source_rights_entities.sql"),
                       ("015_account_recovery", migration_dir / "015_account_recovery.sql"),
-                      ("016_g01_review_audit", migration_dir / "016_g01_review_audit.sql")]
+                      ("016_g01_review_audit", migration_dir / "016_g01_review_audit.sql"),
+                      ("017_session_public_id", migration_dir / "017_session_public_id.sql"),
+                      ("018_h01_delivery", migration_dir / "018_h01_delivery.sql")]
 
     def _verify_postgres_runtime(self):
         expected = {version: hashlib.sha256(path.read_bytes()).hexdigest()
@@ -423,6 +431,9 @@ class Database:
                 row = conn.execute("SELECT to_regclass(?) AS object_name", (name,)).fetchone()
                 if not row or row["object_name"] is None:
                     raise RuntimeError("runtime required object missing")
+            from .h01_018 import verify_postgres_018
+            if not verify_postgres_018(conn):
+                raise RuntimeError("runtime H01 018 storage invalid")
             # A name count accepts a disabled trigger or a namesake on another
             # relation. Verify the effective 016 trigger installed on each
             # intended public table for an ordinary application session.
@@ -475,11 +486,24 @@ class Database:
             if (len(rows) != 1 or rows[0]["version"] != "016_g01_review_audit" or
                     rows[0]["checksum"] != expected or not rows[0]["applied_at"]):
                 raise RuntimeError("runtime sqlite migration ledger mismatch")
+            session_source = (Path(__file__).resolve().parents[1] /
+                              "sqlite/017_session_public_id.sql").read_bytes()
+            sessions = conn.execute("SELECT version,checksum,applied_at "
+                                    "FROM r01b_sqlite_migrations").fetchall()
+            if (len(sessions) != 1 or sessions[0]["version"] != "017_session_public_id" or
+                    sessions[0]["checksum"] != hashlib.sha256(session_source).hexdigest() or
+                    not sessions[0]["applied_at"]):
+                raise RuntimeError("runtime sqlite 017 migration ledger mismatch")
             for name in ("kb_staging_packages", "kb_source_use_decisions",
                          "kb_source_review_events", "kb_source_write_audit_events"):
                 if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
                                     (name,)).fetchone():
                     raise RuntimeError("runtime sqlite required object missing")
+            from .h01_018 import verify_sqlite_018
+            source = (Path(__file__).resolve().parents[1] /
+                      "sqlite/018_h01_delivery.sql").read_bytes()
+            if not verify_sqlite_018(conn, source):
+                raise RuntimeError("runtime sqlite H01 018 storage invalid")
 
     def _initialize_postgres(self):
         migrations = self._postgres_migrations()
@@ -519,6 +543,12 @@ class Database:
                             raise RuntimeError("vocabulary identity migration requires empty decision tables")
                 if version == "016_g01_review_audit":
                     _apply_postgres_g01_review_audit(conn, source, checksum)
+                elif version == "017_session_public_id":
+                    from .session_017 import apply_postgres_017
+                    apply_postgres_017(conn, source, checksum)
+                elif version == "018_h01_delivery":
+                    from .h01_018 import apply_postgres_018
+                    apply_postgres_018(conn, source, checksum)
                 else:
                     script = "\n".join(line for line in source.decode().splitlines()
                                        if not line.lstrip().startswith("--"))
@@ -573,7 +603,8 @@ class Database:
         """Internal test provisioner; BE-01B will own login/session issuance."""
         with self.transaction() as conn:
             actor = conn.execute("SELECT auth_epoch FROM actors WHERE id=?", (actor_id,)).fetchone()
-            conn.execute("INSERT INTO sessions VALUES (?,?,?,?,0,?)",
+            conn.execute("INSERT INTO sessions(session_hash,actor_id,csrf_hash,expires_at,revoked,auth_epoch) "
+                         "VALUES (?,?,?,?,0,?)",
                          (hashlib.sha256(session_id.encode()).hexdigest(), actor_id,
                           hashlib.sha256(csrf_token.encode()).hexdigest(), expires_at,
                           actor["auth_epoch"]))

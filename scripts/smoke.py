@@ -45,7 +45,7 @@ assert status == 200 and json.loads(body)["status"] == "ok"
 status, headers, body = get("/api/v1/readiness")
 readiness = json.loads(body)
 assert status == 200 and readiness["storage"] == "postgresql"
-assert readiness["migration_state"] == "001-016_verified"
+assert readiness["migration_state"] == "001-018_verified"
 for path in ("/api/v1/me", "/api/v1/taxonomies", "/api/v1/concepts/car"):
     status, headers, body = get(path)
     assert status == 401, (path, status)

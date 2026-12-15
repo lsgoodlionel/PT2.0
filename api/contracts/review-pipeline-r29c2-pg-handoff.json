@@ -1,0 +1,37 @@
+{
+  "card": "R29-C2-PG",
+  "parent_commit": "b55a9165fc5e35c8f4cfd01078bfb70536678f58",
+  "scope": "isolated_test_only_default_closed",
+  "database": "PostgreSQL 16, disposable unnamed schema, runtime non-owner",
+  "schema_install": "install_candidate_schema + install_pipeline_schema + install_test_session_schema, test owner only; no numbered product migration",
+  "runtime": "CandidatePgDatabase verifies candidate tables without DDL; no owner fallback",
+  "app_registration": "create_pipeline_app is detached and is not registered by ptbe.app",
+  "routes": {
+    "base": "/api/v1/ops/review-pipeline",
+    "count": 9,
+    "contract": "review-pipeline-r29b2-openapi.json"
+  },
+  "test_auth": {
+    "session_cookie": "pt_session; HttpOnly, Secure, SameSite=Lax, path=/; server-side hash lookup",
+    "csrf_cookie": "pt_csrf; Secure, SameSite=Lax, path=/; JS readable",
+    "write_header": "X-CSRF-Token",
+    "origin": "exact same scheme and host; cross-site Fetch Metadata refused",
+    "actor_switch": "separate test session cookie jars for ten synthetic actors; no actor selector request header",
+    "revocation": "server-side revoked or auth_epoch mismatch denies next request"
+  },
+  "synthetic_seed": {
+    "actors": ["manager", "author", "submitter", "uploader", "stakeholder", "expert-a", "expert-b", "expert-c", "admin", "outsider"],
+    "domain": "engineering",
+    "models": ["model-a:online", "model-b:local", "model-c:local"],
+    "rights": "per-source per-model processing; online also transfer; synthetic only"
+  },
+  "security_boundary": [
+    "no real model call or external mail",
+    "no public knowledge write or publication",
+    "no actual source licence or staff authority",
+    "test session adapter is not a production auth provider",
+    "real product cookie resolver and same-origin guard must be injected by ENG before product registration"
+  ],
+  "verification_entry": "sh api/tests/r29-c2-pg-run.sh",
+  "verification_mode": "cached images, internal network, unique disposable volume, own project cleanup"
+}

@@ -7,6 +7,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from ci_isolation import is_ci_project
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--project", required=True)
@@ -15,7 +17,7 @@ args = parser.parse_args()
 compose = ["docker", "compose"]
 config = json.loads(subprocess.check_output(compose + ["config", "--format", "json"], text=True))
 assert args.project == config["name"] and (
-    args.project == "pt2_world_r9" or args.project.startswith("pt2_ci_")), "isolated project required"
+    args.project == "pt2_world_r9" or is_ci_project(config)), "isolated project required"
 assert args.base == "http://127.0.0.1:" + str(config["services"]["web"]["ports"][0]["published"])
 
 fixture = r'''

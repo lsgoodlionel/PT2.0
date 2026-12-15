@@ -28,11 +28,12 @@ jobs:
       WEB_PORT: '18081'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Check V2 tree and Python syntax
         run: |
           python3 scripts/check_v2_tree.py
-          python3 scripts/check_integration_inputs.py
-          python3 scripts/check_r16_linear_inputs.py
+          python3 scripts/check_k3_default_web.py
           python3 -m compileall -q api scripts
       - name: Select and verify image sources
         run: python3 scripts/prepare_images.py
@@ -66,9 +67,36 @@ jobs:
           python3 scripts/h02_export_isolated_pg.py
           docker compose exec -T -e PT2_W3_ISOLATED_PG=1 api python - < scripts/w3_source_use_smoke.py
           python3 scripts/w3_source_use_same_origin_smoke.py --base http://127.0.0.1:18081
+      - name: Package reviewed runtime source and image references
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: python3 scripts/k3_ci_source_artifact.py pack "$RUNNER_TEMP/pt2-e4-package" "$EXPECTED_SHA"
+      - name: Upload same-SHA source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pt2-e4-source-${{ github.sha }}
+          path: ${{ runner.temp }}/pt2-e4-package/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
       - name: Keep bounded diagnostics on failure
         if: failure()
         run: docker compose ps && docker compose logs --no-color --tail=80 api web db worker
       - name: Remove isolated CI data
         if: always()
         run: docker compose down -v --remove-orphans
+  verify-retrieval:
+    needs: isolated-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download same-SHA source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pt2-e4-source-${{ github.sha }}
+          path: ${{ runner.temp }}/pt2-e4-retrieved/
+      - name: Verify recovered source bytes and image references
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: python3 scripts/k3_ci_source_artifact.py verify "$RUNNER_TEMP/pt2-e4-retrieved" "$EXPECTED_SHA"

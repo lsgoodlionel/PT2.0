@@ -9,6 +9,8 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
+from ci_isolation import is_ci_project
+
 
 PROVISION = r'''
 import json, os, secrets
@@ -106,7 +108,7 @@ args = parser.parse_args()
 base = args.base.rstrip("/")
 compose = ["docker", "compose"] + (["--env-file", args.env_file] if args.env_file else [])
 config = json.loads(subprocess.check_output(compose + ["config", "--format", "json"], text=True))
-assert config["name"].startswith("pt2_ci_")
+assert is_ci_project(config)
 seed = json.loads(subprocess.run(compose + ["exec", "-T", "api", "python", "-"],
                                  input=PROVISION, text=True, capture_output=True, check=True).stdout)
 

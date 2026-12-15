@@ -18,3 +18,7 @@ docker compose up -d --build
 - `scripts/` 包含合成测试和集成校验。GitHub Actions 的 V2 CI 在独立 Compose 项目中测试 PostgreSQL 与同源 HTTP。
 - `candidates/` 包含独立运行的投递租约和会话管理候选。会话管理前端使用合成数据预览。当前应用保持现有路由。
 - [查看集成范围和候选验证方式](docs/v2-integration-status.md)。
+
+## E4 CI 恢复制品候选
+
+V2 CI 的业务检查通过后，工作流归档同提交的默认运行源文件、前端许可通知、已测镜像 ID、上游镜像摘要及 SHA-256。独立作业下载同 SHA 制品并对照 Git 对象核验。公开制品只含源码与引用，目标隔离环境的完整镜像、配置和备份另行准备。默认 Web 资产通过 `python3 scripts/check_k3_default_web.py` 核验。

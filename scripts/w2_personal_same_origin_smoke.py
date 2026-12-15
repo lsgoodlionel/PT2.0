@@ -9,13 +9,15 @@ import subprocess
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
+from ci_isolation import is_ci_project
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--base", default="http://127.0.0.1:20181")
 args = parser.parse_args()
 base = args.base.rstrip("/")
 config = json.loads(subprocess.check_output(["docker", "compose", "config", "--format", "json"], text=True))
-assert config["name"] in {"pt2_w2_r5", "pt2_r6_eng", "pt2_world_r7", "pt2_world_r8", "pt2_world_r9", "pt2_share_r10"} or config["name"].startswith("pt2_ci_")
+assert config["name"] in {"pt2_w2_r5", "pt2_r6_eng", "pt2_world_r7", "pt2_world_r8", "pt2_world_r9", "pt2_share_r10"} or is_ci_project(config)
 assert base == "http://127.0.0.1:" + str(config["services"]["web"]["ports"][0]["published"])
 
 suffix = secrets.token_hex(8)

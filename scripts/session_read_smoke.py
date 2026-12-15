@@ -10,6 +10,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from ci_isolation import is_ci_project
+
 
 PROVISION = r'''
 import json, os, secrets
@@ -56,7 +58,7 @@ args = parser.parse_args()
 base = args.base.rstrip("/")
 compose = ["docker", "compose"] + (["--env-file", args.env_file] if args.env_file else [])
 config = json.loads(subprocess.check_output(compose + ["config", "--format", "json"], text=True))
-if not (config["name"].startswith("pt2_ci_") or
+if not (is_ci_project(config) or
         config["name"] in {"pt2_pg_02_smoke", "pt2_qa"}):
     raise SystemExit("Refusing to seed public-read data outside a disposable Compose project")
 

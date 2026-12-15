@@ -1,0 +1,38 @@
+{
+  "card": "R29-9",
+  "decisions": ["D1", "D4"],
+  "baseline": "6eff07ae4f5854508ac9d582826609577a552268",
+  "status": "detached_synthetic_candidate",
+  "default": "not_registered_and_service_disabled",
+  "base_path": "/api/v1/ops/review-org",
+  "routes": {
+    "POST /grants": "grant or revoke a scoped and expiring qualification/professional/admin appointment with expected_revision and idempotency_key",
+    "POST /cases": "open a digest-bound internal review case",
+    "POST /cases/{case_id}/decisions": "professional decision followed by independent admin decision; same digest and expected_revision"
+  },
+  "identity": "server supplied resolve_subject callback; no default header, bearer, or public registration",
+  "write_guard": "server supplied same-origin and CSRF callback is mandatory; no default allow",
+  "authority": "replaceable may_manage(issuer_id,kind,domain) adapter; default denies all",
+  "states": ["pending_professional", "pending_admin", "approved_internal", "rejected"],
+  "conflict_declaration": "none required for each review decision",
+  "role_scope": {
+    "professional": "specific domain, valid term and current L3 qualification",
+    "admin": "global scope *, valid term, independent from author and professional",
+    "qualification": "specific domain, level 1-3, valid term"
+  },
+  "errors": {
+    "401": "missing trusted subject",
+    "403": "same-origin/CSRF or current authority/qualification rejected",
+    "404": "feature disabled or case unavailable",
+    "409": "revision or idempotency conflict",
+    "422": "invalid scope, term, digest, reason or conflict declaration",
+    "503": "trusted identity/guard adapter not configured"
+  },
+  "publication": "always zero; no public KB table mutation",
+  "limits": [
+    "synthetic local issuer is not a real business authorization",
+    "standalone candidate schema is unnumbered and has not been integrated into main startup",
+    "no real qualification material source or external authority binding",
+    "no PostgreSQL or cross-process race evidence for this card"
+  ]
+}

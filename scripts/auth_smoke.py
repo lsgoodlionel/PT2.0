@@ -10,6 +10,8 @@ import subprocess
 import urllib.error
 import urllib.request
 
+from ci_isolation import is_ci_project
+
 
 PROVISION = r'''
 import json, os, secrets
@@ -40,7 +42,7 @@ base = args.base.rstrip("/")
 compose = ["docker", "compose"] + (["--env-file", args.env_file] if args.env_file else [])
 config = json.loads(subprocess.check_output(compose + ["config", "--format", "json"], text=True))
 project = config["name"]
-if not (project.startswith("pt2_ci_") or project in {"pt2_auth_smoke", "pt2_pg_smoke", "pt2_qa"}):
+if not (is_ci_project(config) or project in {"pt2_auth_smoke", "pt2_pg_smoke", "pt2_qa"}):
     raise SystemExit("Refusing to create an account outside a disposable Compose project")
 
 result = subprocess.run(

@@ -1,0 +1,39 @@
+{
+  "card": "R29-B2-QA-GATE-FIX",
+  "parent_commit": "1e44c2c13b7f195003d69904eeef72096fadae77",
+  "scope": "isolated_synthetic_candidate_default_closed",
+  "base_path": "/api/v1/ops/review-pipeline",
+  "model_preprocessing": {
+    "required_count": 3,
+    "identity": "three distinct model IDs and injected adapter instances",
+    "modes": ["online", "local"],
+    "input": "all adapters receive identical case_id and digest_sha256",
+    "output": "only result digests retained; no vote or approval authority",
+    "test_adapter": "no-network synthetic only"
+  },
+  "case_binding": {
+    "domain": "exactly one primary domain per case; cross-domain material requires separate cases",
+    "trusted_registry": "server-side snapshot binds author, submitter, uploader, stakeholders, source IDs, source classifications, domain and digest; request omissions or later changes reject",
+    "source_model_permissions": "for every source and every model require unexpired processing decision bound to the case digest; online model additionally requires unexpired transfer decision before any adapter call",
+    "online_classification_gate": "restricted and personal sources cannot reach online adapters even if a synthetic transfer decision is returned",
+    "rights_projection": "only authority references and expiry stored in the isolated permission table; current rights rechecked at final"
+  },
+  "experts": {
+    "default_count": 3,
+    "allowed_count": [3, 4, 5],
+    "assignment": "3-5 different active actors in the single primary domain, with current professional role and L3 qualification; author, submitter, uploader, stakeholder and assigner excluded",
+    "opinion": "each assigned expert submits independently for the current round and digest; prior opinions hidden until all submit",
+    "admin": "independent from author, submitter, uploader, stakeholders and every expert, current administrator role; all current expert qualifications rechecked",
+    "final_reason": "nonempty for every approval, rejection or return"
+  },
+  "states": ["preprocessing", "assigning", "expert_review", "admin_review", "approved_internal", "rejected", "withdrawn"],
+  "return": "administrator return starts a new round in preprocessing with the same digest",
+  "version_change": "author change starts a new round and invalidates prior model runs, assignments and opinions",
+  "revocation": "current expert role or L3 qualification revocation blocks opinion/final; author may withdraw before internal approval",
+  "concurrency": "transactional revision CAS and scoped idempotency keys on all writes; immutable old-round evidence retained",
+  "visibility": "queue and detail require current actor authorization; unknown case and unauthorized detail use same 404; no-store",
+  "write_guards": "trusted server subject plus same-origin/CSRF callback must be injected; no default header or open route",
+  "error_status": {"401": "no trusted subject", "403": "current reviewer or write guard rejected", "404": "feature disabled, missing or hidden case", "409": "CAS or idempotency conflict", "422": "invalid request or state", "503": "authority or model adapter unavailable"},
+  "publication": "always zero; no public KB write or production approval",
+  "unverified": ["real source/identity registry and rights decision authority", "real model API endpoints and independent providers", "actual expert and admin identities", "PostgreSQL concurrency and minimum grants", "formal migration and product session integration", "publication gate"]
+}

@@ -10,6 +10,8 @@ import subprocess
 import urllib.error
 import urllib.request
 
+from ci_isolation import is_ci_project
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--env-file")
@@ -26,7 +28,7 @@ for entry in manifest["fe_page_allowlist"]:
         assert sha256(response.read()).hexdigest() == entry["sha256"]
 compose = ["docker", "compose"] + (["--env-file", args.env_file] if args.env_file else [])
 config = json.loads(subprocess.check_output(compose + ["config", "--format", "json"], text=True))
-if not config["name"].startswith("pt2_ci_"):
+if not is_ci_project(config):
     raise SystemExit("Refusing activation test outside a disposable Compose project")
 
 email = "h01-" + secrets.token_hex(8) + "@example.invalid"

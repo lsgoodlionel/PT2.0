@@ -3,6 +3,7 @@ import hmac
 import json
 import os
 import secrets
+import subprocess
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 from fastapi import Depends, FastAPI, Header, Request
@@ -75,15 +76,24 @@ def proposal_response(row):
             "published_revision_id": row["published_revision_id"]}
 
 
-def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path=None):
+def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path=None,
+               smtp_settings_factory=None):
     database = Database(database_path or os.environ.get("PTBE_DATABASE_URL") or
                         os.environ.get("PTBE_DATABASE", "./.local/ptbe.sqlite3"),
                         mode=os.environ.get("PTBE_DATABASE_MODE", "migrate"))
     app = FastAPI(title="PT2.0 BE W1 API", version="1.0.0", openapi_url="/api/v1/openapi.json")
     app.state.database = database
+    session_candidate_enabled = (os.environ.get("PTBE_R01B_SESSIONS_CANDIDATE") == "1" and
+                                 os.environ.get("APP_ENV", "").lower() != "production")
     capture_path = mail_capture_path or os.environ.get("PTBE_MAIL_CAPTURE")
     mail_sink = (CaptureMailSink(capture_path) if capture_path and
                  os.environ.get("APP_ENV", "").lower() != "production" else None)
+    h01_delivery_enabled = (os.environ.get("PTBE_H01_DELIVERY_CANDIDATE") == "1" and
+                            os.environ.get("APP_ENV", "").lower() in ("test", "development"))
+    if h01_delivery_enabled:
+        from .h01_delivery_candidate import LocalOaepEnvelope
+        h01_envelope = LocalOaepEnvelope(os.environ["PTBE_H01_PUBLIC_KEY"],
+                                         os.environ["PTBE_H01_PRIVATE_KEY"])
 
     @app.middleware("http")
     async def disable_api_cache(request: Request, call_next):
@@ -221,6 +231,16 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
     @app.post("/api/v1/auth/resend-activation", response_model=ResendActivationView, status_code=202)
     def resend(payload: ResendActivationRequest, request: Request):
         require_same_origin(request)
+        if h01_delivery_enabled:
+            from .h01_delivery_candidate import request_resend
+            try:
+                request_resend(database, payload.email, h01_envelope)
+            except ActivationRejected as exc:
+                if str(exc) != "invalid_email":
+                    raise ApiError(503, "MAIL_CAPTURE_UNAVAILABLE", "激活邮件暂不可用") from exc
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                raise ApiError(503, "MAIL_CAPTURE_UNAVAILABLE", "激活邮件暂不可用") from exc
+            return {"accepted": True}
         if mail_sink is None:
             raise ApiError(503, "MAIL_CAPTURE_UNAVAILABLE", "激活邮件暂不可用")
         try:
@@ -266,6 +286,9 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
         session_id, csrf_token = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
         expiry = (instant + timedelta(hours=12)).isoformat().replace("+00:00", "Z")
         with database.transaction() as conn:
+            if session_candidate_enabled:
+                from .session_candidate_storage import lock_actor_sessions
+                lock_actor_sessions(conn, database, account["id"])
             current = conn.execute("SELECT a.active,a.auth_epoch,ac.email_verified_at FROM actors a "
                                    "JOIN accounts ac ON ac.actor_id=a.id WHERE a.id=?",
                                    (account["id"],)).fetchone()
@@ -275,9 +298,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
             if previous:
                 conn.execute("UPDATE sessions SET revoked=1 WHERE session_hash=?",
                              (hashlib.sha256(previous.encode()).hexdigest(),))
-            conn.execute("INSERT INTO sessions VALUES (?,?,?,?,0,?)",
+            conn.execute("INSERT INTO sessions(session_hash,actor_id,csrf_hash,expires_at,revoked,"
+                         "auth_epoch,public_id,created_at) VALUES (?,?,?,?,0,?,?,?)",
                          (hashlib.sha256(session_id.encode()).hexdigest(), account["id"],
-                          hashlib.sha256(csrf_token.encode()).hexdigest(), expiry, current["auth_epoch"]))
+                          hashlib.sha256(csrf_token.encode()).hexdigest(), expiry,
+                          current["auth_epoch"], secrets.token_urlsafe(16), instant_text))
             conn.execute("DELETE FROM login_failures WHERE email=?", (email,))
             audit(conn, account["id"], "auth.login", account["id"], "success")
         secure = os.environ.get("APP_ENV", "").lower() == "production" or os.environ.get("PTBE_COOKIE_SECURE") == "1"
@@ -293,9 +318,13 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                csrf_token: str = Header(default="", alias="X-CSRF-Token"), subject=Depends(actor)):
         if subject["_auth_method"] != "cookie":
             raise ApiError(403, "ACCESS_DENIED", "需要会话登录")
+        require_same_origin(request)
         verify_csrf(request, subject)
         session_id = request.cookies.get("pt_session")
         with database.transaction() as conn:
+            if session_candidate_enabled:
+                from .session_candidate_storage import lock_actor_sessions
+                lock_actor_sessions(conn, database, subject["id"])
             conn.execute("UPDATE sessions SET revoked=1 WHERE session_hash=?",
                          (hashlib.sha256(session_id.encode()).hexdigest(),))
             audit(conn, subject["id"], "auth.logout", subject["id"], "success")
@@ -304,8 +333,27 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
         response.headers["Cache-Control"] = "no-store"
         return {"logged_out": True}
 
+    if session_candidate_enabled:
+        from .session_017 import verify_session_cutover
+        if not verify_session_cutover(database):
+            raise RuntimeError("R01b session cutover guard missing")
+        from .session_api_candidate import register_session_candidate_routes
+        register_session_candidate_routes(app, database, actor, verify_csrf,
+                                          require_same_origin, ApiError)
+
+    if h01_delivery_enabled and os.environ.get("PTBE_H01_INVITE_HTTP_CANDIDATE") == "1":
+        from .h01_invite_http_candidate import register_h01_invite_candidate
+        register_h01_invite_candidate(app, database, h01_envelope, actor, verify_csrf,
+                                      require_same_origin, ApiError)
+
     register_read_routes(app, database, actor, ApiError)
     register_ops_routes(app, database, actor, verify_csrf, require_same_origin, ApiError)
+    if (smtp_settings_factory is not None and
+            os.environ.get("PTBE_SMTP_SETTINGS_CANDIDATE") == "1" and
+            os.environ.get("APP_ENV", "").lower() in ("test", "development")):
+        from .smtp_settings_api_candidate import register_smtp_settings_routes
+        register_smtp_settings_routes(app, smtp_settings_factory(database), actor,
+                                      verify_csrf, require_same_origin, ApiError)
     if os.environ.get("PTBE_SOURCE_READ_CANDIDATE") == "1":
         register_source_use_read_routes(app, database, actor, ApiError)
     if (os.environ.get("PTBE_G01_WRITE_CANDIDATE") == "1" and

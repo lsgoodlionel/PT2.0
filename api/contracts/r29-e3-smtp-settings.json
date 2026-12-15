@@ -1,0 +1,78 @@
+{
+  "card": "R29-E3",
+  "base_commit": "047a1556049eb4a6125d579083da300c9ac730e6",
+  "scope": "isolated_candidate_default_closed",
+  "api_prefix": "/api/v1/ops/smtp-settings",
+  "frontend": {
+    "path": "/admin/mail-settings/",
+    "source_handoff_sha256": "8dcc5a720d547a559bd907761e0afa9ef13d987ca708de23f7e4abcc88211f0d",
+    "mode": "real_same_origin_http_adapter_isolated_service"
+  },
+  "activation": {
+    "app_factory_required": true,
+    "env": ["APP_ENV=test|development", "PTBE_SMTP_SETTINGS_CANDIDATE=1", "E3_PREVIEW_ENABLED=1"],
+    "synthetic_transport": "E3_TRANSPORT=synthetic and E3_SYNTHETIC_ONLY=1",
+    "real_163_transport": "E3_TRANSPORT=smtp163 and E3_LIVE_SEND_APPROVED=1 and private E3_LIVE_APPROVAL_FILE; PM/C1 only",
+    "production": "rejected"
+  },
+  "authentication": {
+    "read": "current verified-account pt_session cookie plus server-side mail_admin authority",
+    "write": "same plus explicit same Origin, Fetch Metadata, pt_csrf/X-CSRF-Token and Idempotency-Key",
+    "synthetic_bearer": "rejected",
+    "cache_control": "no-store",
+    "authority": "injected may_manage_mail(conn, actor_id), default deny; test preview uses current synthetic mail_admin role"
+  },
+  "routes": [
+    {
+      "method": "GET", "path": "/api/v1/ops/smtp-settings",
+      "response": ["revision", "enabled", "profile", "sender", "credential_ref_present", "allowlist_ref_present", "authorization_ref_present", "verification_state", "last_test_state", "reference_options"]
+    },
+    {
+      "method": "PUT", "path": "/api/v1/ops/smtp-settings",
+      "request": ["expected_revision", "enabled", "profile", "sender", "credential_ref_id", "allowlist_ref_id", "authorization_ref_id"],
+      "response": "same GET shape",
+      "reference_rule": "omitted/null retains current alias; nonempty opaque ID replaces; empty string or arbitrary path rejected; no clear operation in this card",
+      "effect": "revision increments, verification becomes unverified"
+    },
+    {
+      "method": "POST", "path": "/api/v1/ops/smtp-settings/verify",
+      "request": ["expected_revision"],
+      "response": ["revision", "state", "verification_state", "synthetic", "message"],
+      "effect": "SMTP authentication only, no DATA; verified state bound to revision"
+    },
+    {
+      "method": "POST", "path": "/api/v1/ops/smtp-settings/test",
+      "request": ["expected_revision", "recipient"],
+      "response": ["revision", "state", "synthetic", "message", "delivered_to_inbox"],
+      "effect": "exact allowlist match; one SMTP DATA only after current verified revision; no auto retry"
+    }
+  ],
+  "profiles": {
+    "163": "SMTP_SSL smtp.163.com:465, system CA and hostname validation, TLS >=1.2 when real transport explicitly injected",
+    "gmail": "settings only, verify/test 409 without connection",
+    "hotmail": "settings only, verify/test 409 without connection"
+  },
+  "states": ["unverified", "verified", "smtp_accepted", "rejected", "acceptance_unknown"],
+  "smtp_reply_classification": {
+    "SMTPRecipientsRefused": "rejected",
+    "SMTPDataError_5xx": "rejected",
+    "SMTPAuthenticationError_5xx": "rejected",
+    "SMTPDataError_4xx_or_transport_interruption_before_DATA_acceptance": "acceptance_unknown",
+    "single_recipient_DATA_accepted_even_if_QUIT_fails": "smtp_accepted",
+    "inbox_delivery": "never inferred from SMTP acceptance"
+  },
+  "errors": {
+    "shape": "{error:{code,message,request_id,details,retryable}}",
+    "401": "AUTH_REQUIRED",
+    "403": ["ACCESS_DENIED", "CSRF_REQUIRED"],
+    "404": "RESOURCE_NOT_FOUND",
+    "409": ["STATE_CONFLICT", "SMTP_NOT_READY"],
+    "422": "VALIDATION_FAILED",
+    "429": "RATE_LIMITED",
+    "503": "SMTP_UNAVAILABLE"
+  },
+  "action_budget": "default at most three identity checks and three test DATA submissions per settings revision; configurable positive integers; same-key replay does not send again",
+  "storage": "unnumbered r29_smtp_settings, r29_smtp_actions, r29_smtp_audit; opaque reference IDs only; no secrets, paths, recipient address or SMTP error body stored in audit",
+  "rights": "credentials, allowlist and authorization files are external 0600 regular files with server-side registered aliases; no arbitrary browser path",
+  "evidence_boundary": "synthetic SMTP success is not real 163 acceptance; real SMTP acceptance is not inbox delivery; no IMAP or webmail access"
+}

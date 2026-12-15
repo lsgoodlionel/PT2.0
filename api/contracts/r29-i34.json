@@ -1,0 +1,139 @@
+{
+  "schema": "r29.i34.isolated-api.v1",
+  "card": "R29-I3-I4",
+  "base_commit": "440d68bae7696a525fe116424b21d5f4303e4244",
+  "status": "isolated_pg_implemented_candidate_not_formal_publication",
+  "enablement": "I34_ENABLE=1 AND G23_ENABLE=1 AND APP_ENV=test|development, separate test HTTPS host; default and production closed",
+  "fixed_inputs": {
+    "h3_navigation_projection_sha256": "3ceb0cfb26eb0d25c2d0427ca39935dc777cb45463c1c7dc1c040098a12be51e",
+    "h3_navigation_delta_sha256": "f08e538239475da8c3e202d3c73aec2abc1d0f99d80d7298d07e5089b3957972",
+    "prior_draft_sha256": "16b40723bf3fee1244c06be304ca3423da92dc8595bf0d7cbfa08035e44b9624",
+    "h3_draft_sha256": "f64645a54a6cb2764067050ecb9b7672785796a0cebf104a525d0ff5286bcaf9",
+    "h3_fixture_sha256": "4215b19fa7f0cdf08d0647bf0750577c655a5d7fb616c89acb4fac679ca1cc3b",
+    "nist_version_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb",
+    "four_block_body_sha256": "dbea0d06cec0b7a669e829c1b972512690958a094f7b2403189cb0ddc2ccb8d9",
+    "four_block_manifest_sha256": "9eca5c16dbeae88360bac481e86bdd7725546db7f2dfaf26f46873d625efb9d6",
+    "i3_route_contract_sha256": "8b037ee7a8bafd7d35375b645846ce5212f1175cff3bcd86dea69a77ef119a5a"
+  },
+  "versions": [
+    {
+      "version_id": "v1",
+      "digest": "16b40723bf3fee1244c06be304ca3423da92dc8595bf0d7cbfa08035e44b9624",
+      "blocks": [
+        "R29-8-C1",
+        "R29-8-C2"
+      ],
+      "parent": null
+    },
+    {
+      "version_id": "v2",
+      "digest": "dbea0d06cec0b7a669e829c1b972512690958a094f7b2403189cb0ddc2ccb8d9",
+      "blocks": [
+        "R29-8-C1",
+        "R29-8-C2",
+        "R29-H3-C3",
+        "R29-H3-C4"
+      ],
+      "parent": "v1"
+    }
+  ],
+  "concept_id": "test.r29.g3.maintenance",
+  "review_rule": "v1 requires current G23 approved_internal exact original digest; v2 additionally requires separate current I34 case approved_internal exact fixed four-block body digest, 3 synthetic models, 3 distinct eligible experts and independent synthetic admin. Neither is formal publication.",
+  "navigation_rule": "Eight KB H3 candidate routes are persisted only in isolated PG using I3 synthetic IDs and exact H3 projection/delta/I3 route contract. I3 forbids candidate public product HTTP; /api/v1/i34/navigation is a separately enabled test-only preview for synthetic reader per PM decision, never /api/v1/concepts or public index. All candidate inverse labels remain hidden until domain decision; A08 generic inverse is not shown.",
+  "rights_rule": "read checks current reader grant, exact source versions, all selected blocks public_display/excerpt/link, source reference link; export additionally checks every selected block export and NIST export. adaptation is independent. C4 export revoke leaves reading and C3-only export; whole v2 denied. NIST version withdrawal hides every linked block and old ticket. Current rights rechecked on every request.",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/navigation",
+      "query": "cursor optional route_id, limit 1..8 default 8",
+      "response": "items[{route_id,entry_id,root_title,life_title,subject_title,forward_start,reverse_start,synthetic_internal_preview,published=false}],next_cursor"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/navigation/{route_id}",
+      "query": "direction=forward|reverse default forward",
+      "response": "route_id,entry_id,direction,steps[{code,title,kind}],relation{relation_id,type_code,label_candidate=null,source_code,source_locator,candidate_only,inverse_label_pending_review=true},synthetic_internal_preview,published=false"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/navigation/by-code/{code}",
+      "response": "items[{route_id,entry_id,directions}],next_cursor; authorization before filtering"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/concepts/{concept_id}",
+      "response": "concept_id,version_id,version_digest,title,visible_summary,body_segments[{block_id,text,paragraph_digest,source_refs,use_status}],synthetic_internal_preview,published=false; latest internally approved version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/concepts/{concept_id}/versions",
+      "response": "items[{version_id,digest,parent_version_id,block_count,processing_event}],next_cursor; only currently authorized approved internal versions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/concepts/{concept_id}/versions/{version_id}",
+      "response": "same safe concept projection for selected approved internal revision; current rights and source version rechecked"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/i34/exports",
+      "request": "JSON concept_id,version_id,expected_version_digest,format=json|markdown|csv,optional block_ids; Idempotency-Key, X-CSRF-Token, pt_csrf, same-origin Origin/Fetch Metadata",
+      "response": "export_id,download_path,version_id,format"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/i34/exports/{export_id}/download",
+      "response": "attachment JSON/Markdown/UTF-8 BOM CSV for selected currently authorized paragraphs with source locator, no NIST source body; no-store; old ticket rechecks review/reader/rights/source version"
+    }
+  ],
+  "internal_test_mutation": "manager-only same-origin CSRF, expected_revision/reason/idempotency; C3/C4 block right revoke and source version revoke; audit atomic; no formal rights API",
+  "errors": {
+    "anonymous": "401 AUTH_REQUIRED",
+    "hidden_or_unknown": "404 RESOURCE_NOT_FOUND same shape",
+    "write_guard": "403 ACCESS_DENIED",
+    "conflict": "409 STATE_CONFLICT",
+    "unavailable": "503 AUTHORITY_UNAVAILABLE"
+  },
+  "cache": "Cache-Control: no-store for all responses",
+  "non_goals": [
+    "no formal eight-entry publication",
+    "no real NIST use licence",
+    "no real models or SMTP",
+    "no public table/index writes",
+    "no stable formal concept code",
+    "no default product session integration"
+  ],
+  "projection_types": {
+    "body_segments[].use_status": {
+      "public_display": "allowed_test_only",
+      "export": "allowed_test_only|revoked_test_only"
+    },
+    "source_refs[].use_status": {
+      "link": "allowed_test_only",
+      "excerpt": "allowed_test_only",
+      "export": "allowed_test_only|revoked_test_only"
+    },
+    "source_refs[].locator": {
+      "fragment_sha256": "64 lowercase hex",
+      "source_sha256": "64 lowercase hex"
+    },
+    "navigation.steps[].kind": [
+      "category",
+      "concept",
+      "relation"
+    ],
+    "navigation.steps[].title": "string|null; relation title null until domain decision",
+    "navigation.relation.label_candidate": null,
+    "navigation.relation.inverse_label_pending_review": true,
+    "versions[].processing_event": [
+      "original_assembly",
+      "four_block_assembly"
+    ]
+  },
+  "download_media_types": {
+    "json": "application/json",
+    "markdown": "text/markdown; charset=utf-8",
+    "csv": "text/csv; charset=utf-8, UTF-8 BOM"
+  },
+  "revision_semantics": "v1 and v2 are immutable test-only rows in i34_versions; i34_head points to v2. v2 body bytes come from external read-only four-block artifact with exact manifest/body SHA, cross-checked against original two drafts. Version history is safe reader projection; no formal published head or dynamic editing endpoint."
+}

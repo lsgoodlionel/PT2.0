@@ -1,0 +1,302 @@
+{
+  "schema": "r29.i34.examples.v1",
+  "example_only": true,
+  "contains_real_body": false,
+  "success": {
+    "navigation_a08_reverse": {
+      "route_id": "test.r29.h3.a08",
+      "entry_id": "A08",
+      "direction": "reverse",
+      "steps": [
+        {
+          "code": "test.r29.i3.category.kb.s07.02",
+          "title": "<candidate-title>",
+          "kind": "category"
+        },
+        {
+          "code": "test.r29.i3.concept.c.registration.voucher",
+          "title": "<candidate-title>",
+          "kind": "concept"
+        },
+        {
+          "code": "test.r29.i3.relation.r.a08.outpatient.voucher",
+          "title": null,
+          "kind": "relation"
+        },
+        {
+          "code": "test.r29.i3.concept.c.outpatient.service",
+          "title": "<candidate-title>",
+          "kind": "concept"
+        },
+        {
+          "code": "test.r29.i3.category.kb.a08.01",
+          "title": "<candidate-title>",
+          "kind": "category"
+        },
+        {
+          "code": "test.r29.i3.category.kb.a08",
+          "title": "<candidate-title>",
+          "kind": "category"
+        }
+      ],
+      "relation": {
+        "relation_id": "test.r29.i3.relation.r.a08.outpatient.voucher",
+        "type_code": "USES_INPUT",
+        "label_candidate": null,
+        "source_code": "src.a08",
+        "source_locator": "<candidate-only>",
+        "candidate_only": true,
+        "inverse_label_pending_review": true
+      },
+      "synthetic_internal_preview": true,
+      "published": false
+    },
+    "concept_after_c4_export_revoke": {
+      "concept_id": "test.r29.g3.maintenance",
+      "version_id": "v2",
+      "version_digest": "dbea0d06cec0b7a669e829c1b972512690958a094f7b2403189cb0ddc2ccb8d9",
+      "title": "制造设备维护研究概述",
+      "visible_summary": "设备维护方式、成本和研究适用范围的内部测试稿。",
+      "body_segments": [
+        {
+          "block_id": "R29-8-C1",
+          "text": "<read-only-runtime-original-paragraph>",
+          "paragraph_digest": "550c7f38427d7ff890422ba2e6251e56fcd78045c191430fa79acc6f0ff1727b",
+          "source_refs": [
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "R28-87-M01",
+              "source_version": "NIST page created 2020-01-24, updated 2026-09-23; HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "9c916cc6ad58ec2f0f8041f5725c9c25c7879af563598373354174d09be7b067",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            },
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "R28-87-M02",
+              "source_version": "NIST page created 2020-01-24, updated 2026-09-23; HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "13fb291fc10e698f109c103e3858cbcd6326acc6e509db981bd96164aa57bc36",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            },
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "R28-87-M03",
+              "source_version": "NIST page created 2020-01-24, updated 2026-09-23; HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "29fedf891e76083a86efd6e5d2e1799ecbc10dcf94b36e7107f69c0f927816cd",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            }
+          ],
+          "use_status": {
+            "public_display": "allowed_test_only",
+            "export": "allowed_test_only"
+          }
+        },
+        {
+          "block_id": "R29-8-C2",
+          "text": "<read-only-runtime-original-paragraph>",
+          "paragraph_digest": "36402e44ee3d751cb111a75dd6bf0550a9bb77d6d2f7d3bc11df2ba4344277b7",
+          "source_refs": [
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "R28-82-P02",
+              "source_version": "NIST page created 2020-01-24, updated 2026-09-23; HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "1f2f0d6df39858ed9203c9de51d9c8ed92c2cc7274170a29664c0a00c8193129",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            }
+          ],
+          "use_status": {
+            "public_display": "allowed_test_only",
+            "export": "allowed_test_only"
+          }
+        },
+        {
+          "block_id": "R29-H3-C3",
+          "text": "<read-only-runtime-original-paragraph>",
+          "paragraph_digest": "b5144e16e2ce4a65fb3f1631761c29d12ba78f04ea2b1e403943dda56d835ad0",
+          "source_refs": [
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "H3-NIST-P04",
+              "source_version": "page created 2020-01-24; updated 2026-09-23; local HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "1f2f0d6df39858ed9203c9de51d9c8ed92c2cc7274170a29664c0a00c8193129",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            },
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "H3-NIST-P05",
+              "source_version": "page created 2020-01-24; updated 2026-09-23; local HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "e97547ca247c0c719bb098845d6798437e21b2ecc2425ab41e44e89e386016a0",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            },
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "H3-NIST-P06",
+              "source_version": "page created 2020-01-24; updated 2026-09-23; local HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "191414029f1bb5d1150f11acd8670aecef0d32f07842b61c103119b41e67f646",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "allowed_test_only"
+              }
+            }
+          ],
+          "use_status": {
+            "public_display": "allowed_test_only",
+            "export": "allowed_test_only"
+          }
+        },
+        {
+          "block_id": "R29-H3-C4",
+          "text": "<read-only-runtime-original-paragraph>",
+          "paragraph_digest": "840fdb2d26699f800bb429719a9e69a5a0746fa7c728ff394a20ffcf6c7b9c56",
+          "source_refs": [
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "H3-NIST-P04",
+              "source_version": "page created 2020-01-24; updated 2026-09-23; local HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "1f2f0d6df39858ed9203c9de51d9c8ed92c2cc7274170a29664c0a00c8193129",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "revoked_test_only"
+              }
+            },
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "H3-NIST-P08",
+              "source_version": "page created 2020-01-24; updated 2026-09-23; local HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "58249d0d8bff8497e8c9f31be0c8c0a8a67ca22cb878fb25a4b5a1966ff3e25a",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "revoked_test_only"
+              }
+            },
+            {
+              "source_id": "NIST-MANUFACTURING-MACHINERY-MAINTENANCE",
+              "label": "NIST 制造设备维护资料",
+              "fragment_id": "H3-NIST-P09",
+              "source_version": "page created 2020-01-24; updated 2026-09-23; local HTML fixed 2026-12-08",
+              "locator": {
+                "fragment_sha256": "1f0943dab63a9a277958076836ee3246d509621b853ce1808e796a95fbdc3eeb",
+                "source_sha256": "425519d22c73947806d377106523ec7b09a81afc9a0de6da1b164f4ee50caedb"
+              },
+              "url": "https://www.nist.gov/el/applied-economics-office/manufacturing/topics-manufacturing/manufacturing-machinery-maintenance",
+              "use_status": {
+                "link": "allowed_test_only",
+                "excerpt": "allowed_test_only",
+                "export": "revoked_test_only"
+              }
+            }
+          ],
+          "use_status": {
+            "public_display": "allowed_test_only",
+            "export": "revoked_test_only"
+          }
+        }
+      ],
+      "synthetic_internal_preview": true,
+      "published": false
+    },
+    "version_history": {
+      "items": [
+        {
+          "version_id": "v1",
+          "digest": "16b40723bf3fee1244c06be304ca3423da92dc8595bf0d7cbfa08035e44b9624",
+          "parent_version_id": null,
+          "block_count": 2,
+          "processing_event": "original_assembly"
+        },
+        {
+          "version_id": "v2",
+          "digest": "dbea0d06cec0b7a669e829c1b972512690958a094f7b2403189cb0ddc2ccb8d9",
+          "parent_version_id": "v1",
+          "block_count": 4,
+          "processing_event": "four_block_assembly"
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "hidden": {
+    "status": 404,
+    "body": {
+      "detail": "RESOURCE_NOT_FOUND"
+    },
+    "cache_control": "no-store"
+  },
+  "downloads": {
+    "json": "application/json",
+    "markdown": "text/markdown; charset=utf-8",
+    "csv": "text/csv; charset=utf-8 (UTF-8 BOM)"
+  },
+  "note": "Placeholder text and locator strings are never runtime content; exact original paragraphs remain external read-only mounts."
+}

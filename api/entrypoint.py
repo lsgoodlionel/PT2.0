@@ -24,6 +24,8 @@ MIGRATIONS = {
     "014_source_rights_entities": "014_source_rights_entities.sql",
     "015_account_recovery": "015_account_recovery.sql",
     "016_g01_review_audit": "016_g01_review_audit.sql",
+    "017_session_public_id": "017_session_public_id.sql",
+    "018_h01_delivery": "018_h01_delivery.sql",
 }
 MIGRATION_DIR = Path(__file__).resolve().parent / "postgres"
 
@@ -67,6 +69,8 @@ def postgres_business_store_ready():
                 connection.execute(f"SELECT 1 FROM {table} LIMIT 0")
             for table in ("kb_source_review_events", "kb_source_write_audit_events"):
                 connection.execute(f"SELECT 1 FROM {table} LIMIT 0")
+            connection.execute("SELECT delivery_id,actor_id,generation,ciphertext,state "
+                               "FROM h01_delivery LIMIT 0")
             connection.execute("SELECT created_by_actor_id FROM kb_relation_vocabulary_versions LIMIT 0")
             connection.execute("SELECT conflict_declaration FROM kb_relation_vocabulary_decisions LIMIT 0")
     except Exception:
@@ -82,7 +86,7 @@ def readiness():
         content={
             "status": "ready" if ready else "unavailable",
             "storage": "postgresql" if getattr(app.state.database, "postgres", False) else "sqlite",
-            "migration_state": "001-016_verified" if ready else "unverified",
+            "migration_state": "001-018_verified" if ready else "unverified",
         },
         headers={"Cache-Control": "no-store"},
     )
