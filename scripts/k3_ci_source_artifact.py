@@ -10,7 +10,12 @@ from k3_ci_artifact import SERVICES, checksum, command, image_info
 
 RUNTIME = ("api", "web", "compose.yaml", ".dockerignore", "docker/api.Dockerfile",
            "docker/nginx.conf", "docs/k3-default-web-assets.json", "docs/third-party-web",
-           "docs/e4-revocation-runbook.md")
+           "docs/e4-revocation-runbook.md", "docker/api.e4-alert.Dockerfile",
+           "docker/compose.e4-alert.yaml", "docker/nginx.e4-alert.conf",
+           "docs/e4-admin-alert-runbook.md", "docs/e4-admin-alert-inputs.json",
+           "docs/e4-alert-resource-gate.json", "handoff/e4-admin-alert-files.json",
+           "handoff/e4-admin-alert-transport-files.json", "handoff/e4-admin-alert.json",
+           "handoff/e4-admin-alert.md")
 UPSTREAM = {"python": "python:3.12-alpine", "nginx": "nginx:1.27-alpine",
             "postgres": "postgres:16-alpine"}
 

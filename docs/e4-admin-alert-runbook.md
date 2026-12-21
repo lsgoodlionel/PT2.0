@@ -21,3 +21,7 @@
 ## ALERT-RESOURCE-GATE 独立验收资源
 
 后继资源门禁只接受 `APP_ENV=test` 及 I1 的 `alerteng`、`alertqa`、`alertux` 项目名格式；实际项目 ID、网络和端口仍须由 I1 `registry.json` 与 `resources.py preflight/start` 核准，名称格式本身不授予项目使用权。QA 与 UX 分别使用其真实登记名，不伪装 ENG。Compose 必须从本组登记传入 `E4_ALERT_INTERNAL_SUBNET`、`E4_ALERT_INGRESS_SUBNET` 两段不同 /28，Web 回环端口在本组范围内；测试私有 `.env` 留在各自工作区，不能进仓。此后继仅修独立资源门禁，不修上节已停线的 ALERTENG Web 代理，也不提供同源页面通过结论。
+
+## 公开 CI 与回取
+
+`v2-ci.yml` 在原隔离烟测后追加告警 API、离线假 SMTP 和资源门禁用例。`k3_ci_source_artifact.py` 的同 SHA 归档同时包含现行 API/Web 源码及告警独占 Docker 配置、输入清单和本手册；制品只含公开仓库的 Git 文件，不含 I1 工作区、私有账本、收据、账号或邮件引用。CI 通过代表仓内离线及原有业务检查，不代替独立 QA 的 PG/Nginx 模拟收件链、HTTPS/生产代理或真实邮箱送达。只有 GitHub 对实际提交完成运行且回取校验成功，才能记录为该 SHA 的远端通过。
