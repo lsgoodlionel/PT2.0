@@ -1,0 +1,20 @@
+{
+  "card": "E4-ADMIN-ALERT",
+  "parent": "71bc93aaaec66abeed5b0d6bcae75aacb4de243a",
+  "activation": "APP_ENV=test|development, PTBE_E4_ADMIN_ALERT=1, create_app(alert_factory=...); default closed",
+  "page": "/admin/alerts/ (static web/admin-alerts/index.html + index.js, ENG mounts on same origin)",
+  "api": {
+    "GET /api/v1/ops/admin-alerts/settings": "revision,enabled,recipient",
+    "PUT /api/v1/ops/admin-alerts/settings": "expected_revision,enabled,recipient; Idempotency-Key; cookie+Origin+CSRF",
+    "GET /api/v1/ops/admin-alerts/events": "items up to 100, newest first",
+    "GET /api/v1/ops/admin-alerts/events/{id}": "event detail",
+    "POST /api/v1/ops/admin-alerts/events/{id}/ack": "cookie+Origin+CSRF; ack_by/ack_at audit"
+  },
+  "event_fields": ["id","service","opened_at","last_seen_at","recovered_at","ack_by","ack_at","failure_delivery","recovery_delivery"],
+  "delivery_states": ["pending","sending","accepted","rejected","unknown","not_due"],
+  "errors": {"403":"ACCESS_DENIED or CSRF_REQUIRED","404":"RESOURCE_NOT_FOUND","409":"STATE_CONFLICT","422":"VALIDATION_FAILED","503":"AUTHORITY_UNAVAILABLE"},
+  "worker": "separate process python -m api.e4_alert_worker --store <private ledger> --url http://<configured isolated host>:<port>/api/v1/readiness --service api --capture <private file>; APP_ENV=test, PTBE_E4_PROBE_HOST exact host",
+  "outcome_rules": "one open event per service; one failure attempt and one recovery attempt; accepted means transport/capture accepted, not inbox delivered; unknown never auto-retried; administrator acknowledgment independent",
+  "sender": "CurrentSmtpSnapshot reads E3 current enabled/verified 163 sender and private credential reference at dispatch; SmtpAlertTransport is explicit only, never default",
+  "limitations": "synthetic capture only tested; worker must be deployed independently of API; business DB outage prevents CurrentSmtpSnapshot, giving unknown rather than delivery; production transport and owner/PG gate pending"
+}

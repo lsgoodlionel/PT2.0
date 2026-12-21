@@ -77,7 +77,7 @@ def proposal_response(row):
 
 
 def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path=None,
-               smtp_settings_factory=None):
+               smtp_settings_factory=None, alert_factory=None):
     database = Database(database_path or os.environ.get("PTBE_DATABASE_URL") or
                         os.environ.get("PTBE_DATABASE", "./.local/ptbe.sqlite3"),
                         mode=os.environ.get("PTBE_DATABASE_MODE", "migrate"))
@@ -386,6 +386,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
         from .smtp_settings_api_candidate import register_smtp_settings_routes
         register_smtp_settings_routes(app, smtp_settings_factory(database), actor,
                                       verify_csrf, require_same_origin, ApiError)
+    if (alert_factory is not None and os.environ.get("PTBE_E4_ADMIN_ALERT") == "1" and
+            os.environ.get("APP_ENV", "").lower() in ("test", "development")):
+        from .e4_alert_api import register_alert_routes
+        register_alert_routes(app, alert_factory(database), actor, verify_csrf,
+                              require_same_origin, ApiError)
     if os.environ.get("PTBE_SOURCE_READ_CANDIDATE") == "1":
         register_source_use_read_routes(app, database, actor, ApiError)
     if (os.environ.get("PTBE_G01_WRITE_CANDIDATE") == "1" and

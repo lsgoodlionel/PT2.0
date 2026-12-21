@@ -1,0 +1,14 @@
+{
+  "files": {
+    "api/e4_alert_worker.py": "8416e229f286878b88c91d097d1fa3431ef41fefb77c20e6cd3abcc76b4ec493",
+    "api/ptbe/app.py": "8f564b7d82d406e7dc8bdf27aed8f18a39583ae78189bd4f21f916a3eb1db45a",
+    "api/ptbe/e4_admin_alert.py": "29760e9b2f7d07a9f827f20ccb471aa56e6d1ac175d5bf52e55de9efd9058c40",
+    "api/ptbe/e4_alert_api.py": "9dd9f44e8b44a23a28e5e862eb264a4a7ec68ff7e7d051123aa377e2024f42f9",
+    "api/tests/test_e4_admin_alert.py": "72cf150043d4ef67ad2c406101b6f2b24f06097a7def3bbff6df9b6815613e7e",
+    "handoff/e4-admin-alert.json": "506b81e9c514b4d98c002e42c5b5d3748b2ff0bd04074e41b390652805c364ef",
+    "handoff/e4-admin-alert.md": "0c3d353456c41e29d6a4ee594354593b5e95bbd269efbefe1b672532314b8917",
+    "web/admin-alerts/index.html": "71d65b5508fc50f1ac1e30cbc39ec44465dfb9814e8dea01e78b2d353e0a3a27",
+    "web/admin-alerts/index.js": "8629857fba7b38d6176540eae505d4ed3976e152be365f4da725241e8668be19"
+  },
+  "parent": "71bc93aaaec66abeed5b0d6bcae75aacb4de243a"
+}
