@@ -81,7 +81,7 @@ def request_recovery(database, email, capture_sink, *, moment=None,
 
 
 def complete_recovery(database, email, challenge, new_password, *, moment=None,
-                      policy=RecoveryPolicy(), fault_hook=None):
+                      policy=RecoveryPolicy(), fault_hook=None, revocation_ledger=None):
     """Consume one challenge and atomically revoke every existing session."""
     canonical = normalize_email(email)
     if not challenge or len(challenge) > 256:
@@ -114,6 +114,8 @@ def complete_recovery(database, email, challenge, new_password, *, moment=None,
                              "WHERE actor_id=?", (row["actor_id"],))
             invalid = True
         else:
+            if revocation_ledger is not None:
+                revocation_ledger.revoke_actor(row["actor_id"])
             changed = conn.execute("UPDATE account_recovery_challenges SET consumed_at=? "
                                    "WHERE actor_id=? AND consumed_at IS NULL AND "
                                    "request_generation=?",

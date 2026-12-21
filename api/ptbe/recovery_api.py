@@ -10,6 +10,7 @@ from typing import Literal
 
 from .email_activation import normalize_email
 from .recovery_service import RecoveryRejected, complete_recovery, request_recovery
+from .e4_revocation import RevocationUnavailable
 
 
 class RecoveryRequest(BaseModel):
@@ -43,7 +44,8 @@ def _positive_setting(name, default, maximum):
     return value
 
 
-def register_recovery_routes(app, database, mail_sink, require_same_origin, ApiError):
+def register_recovery_routes(app, database, mail_sink, require_same_origin, ApiError,
+                             revocation_ledger=None):
     secret = os.environ.get("PTBE_RECOVERY_RATE_KEY", "")
     if len(secret.encode()) < 32:
         raise RuntimeError("recovery rate key unavailable")
@@ -106,7 +108,10 @@ def register_recovery_routes(app, database, mail_sink, require_same_origin, ApiE
             raise ApiError(422, "VALIDATION_FAILED", "请求格式无效") from exc
         check_rate(request, email, "complete")
         try:
-            result = complete_recovery(database, email, payload.challenge, payload.new_password)
+            result = complete_recovery(database, email, payload.challenge, payload.new_password,
+                                       revocation_ledger=revocation_ledger)
+        except RevocationUnavailable as exc:
+            raise ApiError(503, "AUTHORITY_UNAVAILABLE", "撤权依据不可用") from exc
         except RecoveryRejected as exc:
             raise ApiError(401, "RECOVERY_INVALID", "找回凭证无效或已过期") from exc
         except ValueError as exc:

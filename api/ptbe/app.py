@@ -83,6 +83,13 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                         mode=os.environ.get("PTBE_DATABASE_MODE", "migrate"))
     app = FastAPI(title="PT2.0 BE W1 API", version="1.0.0", openapi_url="/api/v1/openapi.json")
     app.state.database = database
+    revocation_ledger = None
+    if os.environ.get("PTBE_E4_REVOCATION_LEDGER"):
+        from .e4_revocation import RevocationLedger
+        revocation_ledger = RevocationLedger(
+            os.environ["PTBE_E4_REVOCATION_LEDGER"],
+            os.environ.get("PTBE_E4_REVOCATION_REALM"),
+            int(os.environ.get("PTBE_E4_REVOCATION_MIN_REVISION", "-1")))
     session_candidate_enabled = (os.environ.get("PTBE_R01B_SESSIONS_CANDIDATE") == "1" and
                                  os.environ.get("APP_ENV", "").lower() != "production")
     capture_path = mail_capture_path or os.environ.get("PTBE_MAIL_CAPTURE")
@@ -131,6 +138,8 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                                    "AND (ac.actor_id IS NULL OR ac.email_verified_at IS NOT NULL)",
                                    (token_hash,)).fetchone()
                 if row:
+                    if revocation_ledger is not None:
+                        raise ApiError(503, "AUTHORITY_UNAVAILABLE", "此认证入口未纳入恢复校验")
                     return {**dict(row), "_auth_method": "synthetic_bearer"}
             session_id = request.cookies.get("pt_session")
             if session_id:
@@ -142,6 +151,13 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                                    "AND ac.email_verified_at IS NOT NULL",
                                    (session_hash,)).fetchone()
                 if row and valid_until(row["expires_at"]) and row["auth_epoch"] == row["session_epoch"]:
+                    if revocation_ledger is not None:
+                        try:
+                            allowed = revocation_ledger.allows(session_hash, row["id"])
+                        except Exception as exc:
+                            raise ApiError(503, "AUTHORITY_UNAVAILABLE", "撤权依据不可用") from exc
+                        if not allowed:
+                            raise ApiError(401, "AUTH_REQUIRED", "需要登录")
                     return {**dict(row), "_auth_method": "cookie"}
             if not row:
                 raise ApiError(401, "AUTH_REQUIRED", "需要登录")
@@ -217,7 +233,8 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
 
     if os.environ.get("PTBE_RECOVERY_CANDIDATE") == "1":
         from .recovery_api import register_recovery_routes
-        register_recovery_routes(app, database, mail_sink, require_same_origin, ApiError)
+        register_recovery_routes(app, database, mail_sink, require_same_origin, ApiError,
+                                 revocation_ledger)
 
     @app.post("/api/v1/auth/activate", response_model=ActivationView)
     def activate(payload: ActivateRequest, request: Request):
@@ -296,6 +313,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                 raise ApiError(401, "INVALID_CREDENTIALS", "账号或密码无效")
             previous = request.cookies.get("pt_session")
             if previous:
+                if revocation_ledger is not None:
+                    try:
+                        revocation_ledger.revoke(hashlib.sha256(previous.encode()).hexdigest())
+                    except Exception as exc:
+                        raise ApiError(503, "AUTHORITY_UNAVAILABLE", "撤权依据不可用") from exc
                 conn.execute("UPDATE sessions SET revoked=1 WHERE session_hash=?",
                              (hashlib.sha256(previous.encode()).hexdigest(),))
             conn.execute("INSERT INTO sessions(session_hash,actor_id,csrf_hash,expires_at,revoked,"
@@ -305,6 +327,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                           current["auth_epoch"], secrets.token_urlsafe(16), instant_text))
             conn.execute("DELETE FROM login_failures WHERE email=?", (email,))
             audit(conn, account["id"], "auth.login", account["id"], "success")
+        if revocation_ledger is not None:
+            try:
+                revocation_ledger.register(hashlib.sha256(session_id.encode()).hexdigest(), account["id"])
+            except Exception as exc:
+                raise ApiError(503, "AUTHORITY_UNAVAILABLE", "撤权依据不可用") from exc
         secure = os.environ.get("APP_ENV", "").lower() == "production" or os.environ.get("PTBE_COOKIE_SECURE") == "1"
         response.set_cookie("pt_session", session_id, max_age=43200, httponly=True,
                             secure=secure, samesite="lax", path="/")
@@ -321,6 +348,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
         require_same_origin(request)
         verify_csrf(request, subject)
         session_id = request.cookies.get("pt_session")
+        if revocation_ledger is not None:
+            try:
+                revocation_ledger.revoke(hashlib.sha256(session_id.encode()).hexdigest())
+            except Exception as exc:
+                raise ApiError(503, "AUTHORITY_UNAVAILABLE", "撤权依据不可用") from exc
         with database.transaction() as conn:
             if session_candidate_enabled:
                 from .session_candidate_storage import lock_actor_sessions
@@ -339,7 +371,7 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
             raise RuntimeError("R01b session cutover guard missing")
         from .session_api_candidate import register_session_candidate_routes
         register_session_candidate_routes(app, database, actor, verify_csrf,
-                                          require_same_origin, ApiError)
+                                          require_same_origin, ApiError, revocation_ledger)
 
     if h01_delivery_enabled and os.environ.get("PTBE_H01_INVITE_HTTP_CANDIDATE") == "1":
         from .h01_invite_http_candidate import register_h01_invite_candidate

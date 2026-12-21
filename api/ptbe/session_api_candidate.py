@@ -47,7 +47,7 @@ def _hash(value):
 
 
 def register_session_candidate_routes(app, database, actor, verify_csrf,
-                                      require_same_origin, ApiError):
+                                      require_same_origin, ApiError, revocation_ledger=None):
     verify_isolated_session_columns(database)
     secret = os.environ.get("PTBE_R01B_CURSOR_KEY", "")
     if len(secret) < 32:
@@ -56,6 +56,13 @@ def register_session_candidate_routes(app, database, actor, verify_csrf,
 
     def error(status, code, message):
         raise ApiError(status, code, message)
+
+    def revoke_external(session_hash):
+        if revocation_ledger is not None:
+            try:
+                revocation_ledger.revoke(session_hash)
+            except Exception as exc:
+                raise ApiError(503, "AUTHORITY_UNAVAILABLE", "撤权依据不可用") from exc
 
     def current_locked(conn, request, actor_id):
         cookie = request.cookies.get("pt_session", "")
@@ -182,10 +189,11 @@ def register_session_candidate_routes(app, database, actor, verify_csrf,
             previous = replay(conn, subject["id"], action, key, digest)
             if previous is not None:
                 return previous
-            targets = conn.execute("SELECT public_id FROM sessions WHERE actor_id=? AND session_hash<>? "
+            targets = conn.execute("SELECT public_id,session_hash FROM sessions WHERE actor_id=? AND session_hash<>? "
                                    "AND revoked=0 AND auth_epoch=? AND expires_at>?",
                                    (subject["id"], current["session_hash"], current["auth_epoch"], now())).fetchall()
             for target in targets:
+                revoke_external(target["session_hash"])
                 conn.execute("UPDATE sessions SET revoked=1 WHERE public_id=?", (target["public_id"],))
                 conn.execute("INSERT INTO audit(actor_id,action,target_id,result,at) VALUES (?,?,?,?,?)",
                              (subject["id"], action, target["public_id"], "success", now()))
@@ -201,7 +209,7 @@ def register_session_candidate_routes(app, database, actor, verify_csrf,
             lock_actor_sessions(conn, database, subject["id"])
             current = current_locked(conn, request, subject["id"])
             key = guard_write(request, current)
-            target_query = "SELECT public_id,revoked FROM sessions WHERE actor_id=? AND public_id=?"
+            target_query = "SELECT public_id,session_hash,revoked FROM sessions WHERE actor_id=? AND public_id=?"
             if database.postgres:
                 target_query += " FOR UPDATE"
             target = conn.execute(target_query, (subject["id"], session_id)).fetchone()
@@ -215,6 +223,7 @@ def register_session_candidate_routes(app, database, actor, verify_csrf,
             if previous is not None:
                 return previous
             if not target["revoked"]:
+                revoke_external(target["session_hash"])
                 conn.execute("UPDATE sessions SET revoked=1 WHERE public_id=?", (session_id,))
                 conn.execute("INSERT INTO audit(actor_id,action,target_id,result,at) VALUES (?,?,?,?,?)",
                              (subject["id"], action, session_id, "success", now()))

@@ -1,0 +1,16 @@
+{
+  "card": "E4-REVOCATION",
+  "files": {
+    "api/e4_revocation_admin.py": "22f61dd04634ef89dfb361d3755366f78b9cbc0ca0f203c957e727e448f79d18",
+    "api/ptbe/app.py": "9da1ab81d868f713fc430e72cd9ebfad4f81c68eb6a9d99dd978f9607c334010",
+    "api/ptbe/e4_revocation.py": "9bad2eb6fe0319a5e47c39575fd3a58b5e4ec8d5c1c720eadeb8106e39eeecb0",
+    "api/ptbe/recovery_api.py": "e7e9faa6677ad7f177fff728eeea7584f545c4281ed28c39bc3c5a8ef075b1a6",
+    "api/ptbe/recovery_service.py": "0da179a02d6e0c3551afc24ebc679b6073d22047e24d964808df5e0cf45426c7",
+    "api/ptbe/session_api_candidate.py": "92a8009ab0e3eb4ed6d4c25cbfd638523aae426b811e67916c1a3975aeb93d83",
+    "api/tests/test_e4_revocation_restore.py": "17e03ae65e3f9a7a572025d5232791ddd35dd55351dc5e5d56222cbeacf8ef5b",
+    "handoff/e4-revocation.md": "edf50486f2367d0b4ae70d71d950a8f2cb8250efa7f49cb34813e68ca2f6c8ee"
+  },
+  "parent": "7393db835e70f14931952f091dece84938a33046",
+  "scope": "isolated candidate; no target or production activation",
+  "verification": "7 disposable Python 3.12 tests pass; fresh PG/target/route cutover pending"
+}
