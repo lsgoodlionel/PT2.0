@@ -22,3 +22,7 @@ docker compose up -d --build
 ## E4 CI 恢复制品候选
 
 V2 CI 的业务检查通过后，工作流归档同提交的默认运行源文件、前端许可通知、已测镜像 ID、上游镜像摘要及 SHA-256。独立作业下载同 SHA 制品并对照 Git 对象核验。公开制品只含源码与引用，目标隔离环境的完整镜像、配置和备份另行准备。默认 Web 资产通过 `python3 scripts/check_k3_default_web.py` 核验。
+
+## E4 撤权恢复候选
+
+备份后撤权的独立权源、恢复时最低 revision 校验和受控回切步骤见 [运行手册](docs/e4-revocation-runbook.md)。该能力需显式配置；公开 CI 对合成 A/B 旧快照与撤权后的恢复行为运行隔离测试。目标 PostgreSQL、代理、权限及独立 QA 验收由新隔离环境另行执行。

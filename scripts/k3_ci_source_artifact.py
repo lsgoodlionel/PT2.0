@@ -9,7 +9,8 @@ import tarfile
 from k3_ci_artifact import SERVICES, checksum, command, image_info
 
 RUNTIME = ("api", "web", "compose.yaml", ".dockerignore", "docker/api.Dockerfile",
-           "docker/nginx.conf", "docs/k3-default-web-assets.json", "docs/third-party-web")
+           "docker/nginx.conf", "docs/k3-default-web-assets.json", "docs/third-party-web",
+           "docs/e4-revocation-runbook.md")
 UPSTREAM = {"python": "python:3.12-alpine", "nginx": "nginx:1.27-alpine",
             "postgres": "postgres:16-alpine"}
 
