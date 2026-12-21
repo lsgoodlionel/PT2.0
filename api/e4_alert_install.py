@@ -3,10 +3,11 @@ import os
 from pathlib import Path
 
 from ptbe.e4_admin_alert import AlertService
+from api.e4_alert_isolation import isolated_alert_project
 
 
 def main():
-    if os.environ.get("APP_ENV") != "test" or not os.environ.get("PT2_PROJECT_NAME", "").startswith("pt2_r29_i1_alerteng_"):
+    if not isolated_alert_project(os.environ.get("APP_ENV"), os.environ.get("PT2_PROJECT_NAME", "")):
         raise SystemExit("isolated alert install only")
     path = Path(os.environ["PTBE_E4_ALERT_LEDGER"])
     if path.exists():

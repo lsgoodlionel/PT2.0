@@ -82,10 +82,10 @@ networks:
   internal:
     name: ${COMPOSE_PROJECT_NAME}_internal
     internal: true
-    ipam: {config: [{subnet: 10.254.224.0/28}]}
+    ipam: {config: [{subnet: "${E4_ALERT_INTERNAL_SUBNET:?required}"}]}
   ingress:
     name: ${COMPOSE_PROJECT_NAME}_ingress
-    ipam: {config: [{subnet: 10.254.224.16/28}]}
+    ipam: {config: [{subnet: "${E4_ALERT_INGRESS_SUBNET:?required}"}]}
 
 volumes:
   alert_db: {name: "${COMPOSE_PROJECT_NAME}_alert_db"}

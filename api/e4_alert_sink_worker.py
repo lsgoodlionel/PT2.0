@@ -5,6 +5,7 @@ import time
 from email.message import EmailMessage
 
 from api.e4_alert_worker import probe_once
+from api.e4_alert_isolation import isolated_alert_project
 from ptbe.e4_admin_alert import AlertService
 
 
@@ -22,9 +23,9 @@ class SinkTransport:
 
 
 def main():
-    if (os.environ.get("APP_ENV") != "test" or
+    if (not isolated_alert_project(os.environ.get("APP_ENV"), os.environ.get("PT2_PROJECT_NAME", "")) or
             os.environ.get("PTBE_E4_SINK_HOST") != "sink" or
-            not os.environ.get("PT2_PROJECT_NAME", "").startswith("pt2_r29_i1_alerteng_")):
+            not os.environ.get("PTBE_E4_ALERT_LEDGER")):
         raise SystemExit("isolated sink worker only")
     alerts = AlertService(os.environ["PTBE_E4_ALERT_LEDGER"], authority=lambda actor: False,
                           transport=SinkTransport(),

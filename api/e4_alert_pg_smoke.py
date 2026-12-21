@@ -8,11 +8,11 @@ from datetime import datetime, timedelta, timezone
 
 from ptbe.db import Database
 from ptbe.domain import now
+from api.e4_alert_isolation import isolated_alert_project
 
 
 def main():
-    if (os.environ.get("APP_ENV") != "test" or
-            not os.environ.get("PT2_PROJECT_NAME", "").startswith("pt2_r29_i1_alerteng_")):
+    if not isolated_alert_project(os.environ.get("APP_ENV"), os.environ.get("PT2_PROJECT_NAME", "")):
         raise SystemExit("isolated smoke only")
     actor_id = "e4-alert-" + secrets.token_hex(8)
     email = actor_id + "@example.invalid"

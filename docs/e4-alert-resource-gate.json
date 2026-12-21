@@ -1,0 +1,14 @@
+{
+  "card": "ALERT-RESOURCE-GATE",
+  "parent": "128c038b6bfdb6083ebbe1a699af557e4498246e",
+  "scope": "test-only I1 project gate and subnets; no proxy repair",
+  "files": {
+    "api/e4_alert_install.py": "cc54290301532afa246ca86d4a1915cb4e0a27e9e398f46c2472e6e9c68b5867",
+    "api/e4_alert_isolation.py": "c3f70f0fd7c3331bb124a974b644abdd344f26f1061b145af507983415d73ac5",
+    "api/e4_alert_pg_smoke.py": "adfa79af49a80ed0ca2140bc730d51627e2a60a0b53f572f2fe8a1666e204bdb",
+    "api/e4_alert_sink_worker.py": "111ab8f7e44618467d7c3e389156361e14320f1589a6ca9f5f268955d2d229f4",
+    "api/tests/test_e4_alert_isolation.py": "373ea7fbcca7de2d4846986d215d81d607b6179ed5dc71f71c5c0e56330d7bf1",
+    "docker/compose.e4-alert.yaml": "5d1acd08ea2bbf1a232e2127a937bf2ef7dc07b8e6eca8be160ca3673f5ceb7b",
+    "docs/e4-admin-alert-runbook.md": "36071eab66231d85575c5afbcbfb4b80e6713530eb42bb1728908de265807239"
+  }
+}
