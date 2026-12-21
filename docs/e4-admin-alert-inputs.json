@@ -1,0 +1,25 @@
+{
+  "base": "71bc93aaaec66abeed5b0d6bcae75aacb4de243a",
+  "be_alert": "a69fb417a57f656ddb4138d8d25252df25f5aba9",
+  "be_transport": "8d8332ef0ac6bb51ae0bad96d49bf1330d43d5b2",
+  "be_manifest_sha256": "ba5558e6341cdf34bd47c8a00013661ed1076a288e5e416f29668e85c3152d52",
+  "files": {
+    "api/e4_alert_install.py": "65f375db3a4df2e9f7d3750cdf2a3b1321f667aee2296fb3b1f397bfa2660257",
+    "api/e4_alert_pg_smoke.py": "07311cbfe6bb0d5db5147098490e1c3da1ffb3582f4c0815b03b6d303ad9df52",
+    "api/e4_alert_sink.py": "98462f73772ed98f95b43d4ab365bdb4429d295ff7c7e242c3e5afb93e7f1122",
+    "api/e4_alert_sink_worker.py": "3733ab3c6724802dfb1cea3438204324de53506e53107a8ab2c7a147ef0ba4db",
+    "api/e4_alert_worker.py": "55c19170c973b6900eb6688c5d8f6b6f66ebec08a91ce2f8b9bd8c61401c0b9f",
+    "api/entrypoint.py": "681cb88961b857db3b92cf22a2feaeeec291f323f55a38a4e2076af617c04b20",
+    "api/ptbe/e4_admin_alert.py": "d8b1981888ef94c19a4bf193478cbf786f2b15346bb4f96958b7df4ba1d99072",
+    "api/tests/test_e4_alert_worker_transport.py": "20af3c93d1d3fbe7b2a96231d814f256ab771948afa909a3aacb42183dc38d8c",
+    "docker/api.e4-alert.Dockerfile": "0001012e83c2452ea45fde04fce690ad1522df7df970d42535e4296c76cee46c",
+    "docker/compose.e4-alert.yaml": "a153a0df6e346b5321ae177f57dfc26c3e7a8ed89d4353f6413fc6053f3ad985",
+    "docker/nginx.conf": "442aa4bc3fb8cd4e435433b38e97c03a8a40a60ec70030ce62bb9fae78f8ea07",
+    "docker/nginx.e4-alert.conf": "761b185963983a63a9e01c624c8c44dd44852b09dc3e5f20d82024b1e87db014",
+    "docs/e4-admin-alert-runbook.md": "bd6d3b0d3843ea8408d3a72c10df47c275fb00d1121a3259bea267b5311d41d3",
+    "handoff/e4-admin-alert-transport-files.json": "ba5558e6341cdf34bd47c8a00013661ed1076a288e5e416f29668e85c3152d52",
+    "handoff/e4-admin-alert.json": "9941b3e0bc9495d054885a1713bcca7ba20b6f363bde6b044aa2323fe76218b0",
+    "handoff/e4-admin-alert.md": "cd30495c46e647e6ccaac729e223f68dc0b0d5a46bad97ec14331dd870d959f7",
+    "web/admin-alerts/index.js": "92a3182ad01ceec5f9b24311e5a50952d989123ce4d250998e17985970ab68fd"
+  }
+}

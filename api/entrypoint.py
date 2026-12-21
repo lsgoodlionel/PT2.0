@@ -5,7 +5,29 @@ from pathlib import Path
 import os
 
 from fastapi.responses import JSONResponse
-from ptbe.app import app
+from ptbe.app import create_app
+
+
+def _alert_factory(database):
+    if os.environ.get("APP_ENV") not in ("test", "development"):
+        raise RuntimeError("E4 alert candidate is test-only")
+    from ptbe.domain import has_role
+    from ptbe.e4_admin_alert import AlertService
+    from api.e4_alert_worker import CaptureTransport
+
+    ledger = os.environ["PTBE_E4_ALERT_LEDGER"]
+    capture = os.environ["PTBE_E4_ALERT_CAPTURE"]
+
+    def authority(actor_id):
+        with database.connection() as conn:
+            return has_role(conn, actor_id, "mail_admin", "*")
+
+    return AlertService(ledger, authority=authority,
+                        transport=CaptureTransport(capture),
+                        smtp_snapshot=lambda: "synthetic-sender@example.invalid")
+
+
+app = create_app(alert_factory=_alert_factory if os.environ.get("PTBE_E4_ADMIN_ALERT") == "1" else None)
 
 MIGRATIONS = {
     "001_initial": "schema_v1.sql",

@@ -8,7 +8,8 @@ from email.message import EmailMessage
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
-from .smtp_settings_candidate import _address, SettingsRejected, AcceptanceUnknown, Smtp163Transport
+from .smtp_settings_candidate import (_address, SettingsRejected, AcceptanceUnknown,
+                                      Smtp163Transport, SmtpSettingsService)
 
 
 def stamp():
@@ -22,7 +23,8 @@ class AlertRejected(ValueError):
 class SmtpAlertTransport:
     """Explicit adapter reusing E3 TLS/auth and refusal classification; never default."""
     def send_alert(self, smtp_identity, recipient, phase, service, event_id):
-        sender, credential_file = smtp_identity
+        sender, credential_file, allowlist_file = smtp_identity
+        SmtpSettingsService._recipient(None, recipient, allowlist_file)
         message = EmailMessage()
         message['From'], message['To'] = sender, recipient
         message['Subject'] = 'PT2.0 系统故障告警' if phase == 'failure' else 'PT2.0 系统恢复通知'
@@ -52,11 +54,12 @@ class CurrentSmtpSnapshot:
     def __call__(self):
         with self.database.connection() as conn:
             row = conn.execute("SELECT revision,enabled,profile,sender,credential_ref_id,"
-                               "verified_revision FROM r29_smtp_settings WHERE id=1").fetchone()
+                               "allowlist_ref_id,authorization_ref_id,verified_revision "
+                               "FROM r29_smtp_settings WHERE id=1").fetchone()
         if (not row or not row['enabled'] or row['profile'] != '163' or
                 row['verified_revision'] != row['revision']):
             return None
-        return row['sender'], self.references.resolve('credentials', row['credential_ref_id'])
+        return SmtpSettingsService(self.database, references=self.references)._configured(row)
 
 
 class AlertService:

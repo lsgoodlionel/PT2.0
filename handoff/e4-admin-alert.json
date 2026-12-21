@@ -10,11 +10,34 @@
     "GET /api/v1/ops/admin-alerts/events/{id}": "event detail",
     "POST /api/v1/ops/admin-alerts/events/{id}/ack": "cookie+Origin+CSRF; ack_by/ack_at audit"
   },
-  "event_fields": ["id","service","opened_at","last_seen_at","recovered_at","ack_by","ack_at","failure_delivery","recovery_delivery"],
-  "delivery_states": ["pending","sending","accepted","rejected","unknown","not_due"],
-  "errors": {"403":"ACCESS_DENIED or CSRF_REQUIRED","404":"RESOURCE_NOT_FOUND","409":"STATE_CONFLICT","422":"VALIDATION_FAILED","503":"AUTHORITY_UNAVAILABLE"},
-  "worker": "separate process python -m api.e4_alert_worker --store <private ledger> --url http://<configured isolated host>:<port>/api/v1/readiness --service api --capture <private file>; APP_ENV=test, PTBE_E4_PROBE_HOST exact host",
+  "event_fields": [
+    "id",
+    "service",
+    "opened_at",
+    "last_seen_at",
+    "recovered_at",
+    "ack_by",
+    "ack_at",
+    "failure_delivery",
+    "recovery_delivery"
+  ],
+  "delivery_states": [
+    "pending",
+    "sending",
+    "accepted",
+    "rejected",
+    "unknown",
+    "not_due"
+  ],
+  "errors": {
+    "403": "ACCESS_DENIED or CSRF_REQUIRED",
+    "404": "RESOURCE_NOT_FOUND",
+    "409": "STATE_CONFLICT",
+    "422": "VALIDATION_FAILED",
+    "503": "AUTHORITY_UNAVAILABLE"
+  },
+  "worker": "explicit --transport capture|smtp; capture requires --capture; smtp requires PTBE_E4_SMTP_ENABLE=1, --database and private --catalog; APP_ENV=test|development; separate process with exact configured probe host",
   "outcome_rules": "one open event per service; one failure attempt and one recovery attempt; accepted means transport/capture accepted, not inbox delivered; unknown never auto-retried; administrator acknowledgment independent",
-  "sender": "CurrentSmtpSnapshot reads E3 current enabled/verified 163 sender and private credential reference at dispatch; SmtpAlertTransport is explicit only, never default",
+  "sender": "CurrentSmtpSnapshot reads current E3 enabled/verified 163 revision and resolves credential/allowlist/authorization refs; SmtpAlertTransport validates recipient against allowlist before SMTP; no real SMTP tested",
   "limitations": "synthetic capture only tested; worker must be deployed independently of API; business DB outage prevents CurrentSmtpSnapshot, giving unknown rather than delivery; production transport and owner/PG gate pending"
 }

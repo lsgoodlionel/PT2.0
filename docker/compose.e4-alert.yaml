@@ -1,0 +1,92 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pt2
+      POSTGRES_USER: pt2
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pt2 -d pt2"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    volumes: [alert_db:/var/lib/postgresql/data]
+    networks: [internal]
+
+  alert_init:
+    image: ${E4_ALERT_API_IMAGE:?required}
+    command: ["python", "-m", "api.e4_alert_install"]
+    environment:
+      APP_ENV: test
+      PT2_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:?required}
+      PTBE_E4_ALERT_LEDGER: /data/alerts.sqlite3
+    volumes: [alert_private:/data]
+    networks: [internal]
+
+  api:
+    image: ${E4_ALERT_API_IMAGE:?required}
+    command: ["python", "-m", "uvicorn", "api.entrypoint:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      APP_ENV: test
+      PT2_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:?required}
+      PTBE_E4_ADMIN_ALERT: "1"
+      PTBE_DATABASE_URL: postgresql://pt2:${DB_PASSWORD:?required}@db:5432/pt2
+      PTBE_E4_ALERT_LEDGER: /data/alerts.sqlite3
+      PTBE_E4_ALERT_CAPTURE: /data/capture.ndjson
+    volumes: [alert_private:/data]
+    depends_on:
+      db: {condition: service_healthy}
+      alert_init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-m", "api.healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks: [internal, ingress]
+
+  alert_worker:
+    image: ${E4_ALERT_API_IMAGE:?required}
+    command: ["python", "-m", "api.e4_alert_sink_worker"]
+    environment:
+      APP_ENV: test
+      PT2_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:?required}
+      PTBE_E4_SINK_HOST: sink
+      PTBE_E4_ALERT_LEDGER: /data/alerts.sqlite3
+    volumes: [alert_private:/data]
+    depends_on:
+      alert_init: {condition: service_completed_successfully}
+      sink: {condition: service_started}
+    networks: [internal]
+
+  sink:
+    image: ${E4_ALERT_API_IMAGE:?required}
+    command: ["python", "-m", "api.e4_alert_sink"]
+    environment:
+      APP_ENV: test
+      PTBE_E4_SINK_HOST: sink
+      PTBE_E4_SINK_RECEIPTS: /data/receipts.ndjson
+    volumes: [alert_private:/data]
+    networks: [internal]
+
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - ${PT2_SOURCE_ROOT:?required}/web:/usr/share/nginx/html:ro
+      - ${PT2_SOURCE_ROOT:?required}/docker/nginx.e4-alert.conf:/etc/nginx/conf.d/default.conf:ro
+    ports: ["127.0.0.1:${E4_ALERT_WEB_PORT:?required}:80"]
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [ingress]
+
+networks:
+  internal:
+    name: ${COMPOSE_PROJECT_NAME}_internal
+    internal: true
+    ipam: {config: [{subnet: 10.254.224.0/28}]}
+  ingress:
+    name: ${COMPOSE_PROJECT_NAME}_ingress
+    ipam: {config: [{subnet: 10.254.224.16/28}]}
+
+volumes:
+  alert_db: {name: "${COMPOSE_PROJECT_NAME}_alert_db"}
+  alert_private: {name: "${COMPOSE_PROJECT_NAME}_alert_private"}
