@@ -25,6 +25,12 @@ class TreeNode(Strict):
     canvas_y: Optional[float] = None
 
 
+class TreeSummary(Strict):
+    tree_id: str
+    title: str
+    revision: int
+
+
 class TreeCreate(Strict):
     title: str = Field(min_length=1, max_length=200)
 
@@ -208,6 +214,15 @@ def register_personal_tree_routes(app, database, actor, verify_csrf, ApiError):
         return {"schema_version": 1, "tree_id": tree["id"], "root_node_id": tree["root_node_id"],
                 "version": tree["current_version"], "title": tree["title"],
                 "nodes": project_nodes(conn, document, subject)}
+
+    @app.get("/api/v1/personal-trees", response_model=list[TreeSummary])
+    def list_owned(subject=Depends(actor)):
+        with database.connection() as conn:
+            rows = conn.execute(
+                "SELECT id AS tree_id, title, current_version AS revision FROM personal_trees "
+                "WHERE owner_id=? ORDER BY updated_at DESC, id", (subject["id"],)
+            ).fetchall()
+            return [dict(row) for row in rows]
 
     @app.post("/api/v1/personal-trees", response_model=TreeView, status_code=201)
     def create(payload: TreeCreate, credentials=Depends(write_actor)):

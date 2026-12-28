@@ -2196,6 +2196,81 @@
             "SessionCookie": []
           }
         ]
+      },
+      "get": {
+        "summary": "List Owned",
+        "operationId": "list_owned_api_v1_personal_trees_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TreeSummary"
+                  },
+                  "title": "Response List Owned Api V1 Personal Trees Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "统一错误体",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "统一错误体",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "统一错误体",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "统一错误体",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "统一错误体",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ]
       }
     },
     "/api/v1/personal-trees/{tree_id}": {
@@ -7232,6 +7307,30 @@
             }
           }
         }
+      },
+      "TreeSummary": {
+        "properties": {
+          "tree_id": {
+            "type": "string",
+            "title": "Tree Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tree_id",
+          "title",
+          "revision"
+        ],
+        "title": "TreeSummary"
       }
     },
     "securitySchemes": {

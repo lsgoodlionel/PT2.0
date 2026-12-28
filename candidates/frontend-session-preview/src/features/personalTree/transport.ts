@@ -4,6 +4,8 @@ import type { Scenario } from '../../api/types'
 import { createMockTree, getMockTree, listMockTrees, listMockVersions, restoreMockVersion, saveMockTree } from './mockStore'
 import { toServerDocument, type PersonalTree, type TreeNode } from './model'
 
+export type TreeSummary = Pick<PersonalTree, 'tree_id' | 'title' | 'revision'>
+
 interface ServerNode {
   id: string; parent_id: string | null; title: string; note: string; sort_key: number
   concept_id: string | null; canvas_x: number | null; canvas_y: number | null
@@ -24,7 +26,7 @@ function fromServer(value: ServerTree): PersonalTree {
 }
 
 export const personalTrees = {
-  list: (scenario: Scenario) => isMock ? listMockTrees(scenario) : Promise.resolve([] as PersonalTree[]),
+  list: (scenario: Scenario) => isMock ? listMockTrees(scenario) : get<TreeSummary[]>('/api/v1/personal-trees', scenario),
   create: async (title: string, scenario: Scenario, key: string) => isMock ? createMockTree(title, scenario) : fromServer(await write<ServerTree>('/api/v1/personal-trees', 'POST', { title }, key)),
   get: async (id: string, scenario: Scenario) => isMock ? getMockTree(id, scenario) : fromServer(await get<ServerTree>(`/api/v1/personal-trees/${encodeURIComponent(id)}`, scenario)),
   save: async (draft: PersonalTree, expectedVersion: number, scenario: Scenario, key: string) => isMock ? saveMockTree(draft, expectedVersion, scenario, key) : fromServer(await write<ServerTree>(`/api/v1/personal-trees/${encodeURIComponent(draft.tree_id)}`, 'PUT', toServerDocument(draft, expectedVersion), key)),

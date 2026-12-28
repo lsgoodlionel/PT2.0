@@ -1,11 +1,11 @@
 {
   "files": {
-    "web/index.html": "002c3456f4e4f4c31b456518a70e485860c15f9806da6973866523dc9623e615",
-    "web/assets/index-BSN2W_gO.js": "adb285b0665754f9e9775d79d3d6d864b4a58143becf84c577641a18f01cd913",
+    "web/index.html": "9c71e1402f39c0ecc8f37531f2551e6f1afa4b9344fa9f72d09d00479dff95b2",
+    "web/assets/index-BgiTotM4.js": "975e9819a1ab69509a5655fc022659dd55e86cff585658f36b820eb4116f4a88",
     "web/assets/index-Dcq2XI-7.css": "c36bf99b27409cbd56e06b3033f3af0803563fb7840a022d78b31541450e7857"
   },
   "html_references": [
-    "/assets/index-BSN2W_gO.js",
+    "/assets/index-BgiTotM4.js",
     "/assets/index-Dcq2XI-7.css"
   ]
 }

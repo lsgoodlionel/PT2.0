@@ -4,7 +4,7 @@ import { ApiError, api, get } from '../../api/client'
 import { isMock } from '../../api/mode'
 import type { Concept, Scenario } from '../../api/types'
 import { useScenario } from '../account/ScenarioContext'
-import { personalTrees, treeErrorMessage } from './transport'
+import { personalTrees, treeErrorMessage, type TreeSummary } from './transport'
 import { childNodes, isDescendant, type PersonalTree, type TreeNode } from './model'
 import { TreeHistory } from './TreeHistory'
 import { localTimeLabel } from '../share/timeLabel'
@@ -14,11 +14,21 @@ export function PersonalTreeList() {
   const navigate = useNavigate()
   const [routeParams] = useSearchParams()
   const linkConceptId = routeParams.get('link_concept')
-  const [trees, setTrees] = useState<PersonalTree[]>([])
+  const [trees, setTrees] = useState<TreeSummary[]>([])
+  const [listState, setListState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [attempt, setAttempt] = useState(0)
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
   const [createKey, setCreateKey] = useState<string | null>(null)
-  useEffect(() => { personalTrees.list(scenario).then(setTrees).catch(() => setTrees([])) }, [scenario])
+  useEffect(() => {
+    let active = true
+    setTrees([])
+    setListState('loading')
+    personalTrees.list(scenario).then(items => {
+      if (active) { setTrees(items); setListState('ready') }
+    }).catch(() => { if (active) setListState('error') })
+    return () => { active = false }
+  }, [scenario, attempt])
   async function create(event: FormEvent) {
     event.preventDefault(); setError('')
     const key = createKey ?? crypto.randomUUID()
@@ -30,7 +40,7 @@ export function PersonalTreeList() {
     }
     catch (failure) { setError(treeErrorMessage(failure)) }
   }
-  return <div className="simple-page personal-tree"><div className="eyebrow">MY KNOWLEDGE / {isMock ? 'SYNTHETIC' : 'PRIVATE'}</div><h1>我的知识库</h1><p>{isMock ? '合成个人树样机。数据只保存在当前浏览器的演示命名空间，不代表服务端保存或真实授权。' : '个人树由当前登录会话保存。当前 BE v1 尚未提供树列表，创建后请保留此树的站内地址以便重开。'}</p>{linkConceptId && <p className="export-boundary">已从公共概念进入。新建树后请在根节点确认关联并保存；概念身份与权限会重新核对。</p>}<p><Link className="button" to="/app/share-receive-code">生成分享领取码</Link></p><form className="tree-create" onSubmit={create}><label>新树名称 <input value={title} onChange={(event) => { setTitle(event.target.value); setCreateKey(null) }} required maxLength={80} placeholder="例如：我的汽车知识" /></label><button className="button primary">新建树</button></form>{error && <p role="alert">{error}</p>}<div className="section-title"><h2>我的树</h2><span>{isMock ? `${trees.length} 棵合成树` : '列表接口待交付'}</span></div>{trees.length ? <div className="ops-list">{trees.map((tree) => <Link className="ops-card" key={tree.tree_id} to={`/app/my-trees/${tree.tree_id}`}><strong>{tree.title}</strong><small>修订 {tree.revision} · {tree.nodes.length} 个节点 · 打开编辑</small></Link>)}</div> : <div className="empty">{isMock ? '还没有个人树。新建后可在大纲和画布中编辑同一份结构。' : '当前版本不能列出既有个人树；可从已保存的站内地址重开。'}</div>}</div>
+  return <div className="simple-page personal-tree"><div className="eyebrow">MY KNOWLEDGE / {isMock ? 'SYNTHETIC' : 'PRIVATE'}</div><h1>我的知识库</h1><p>{isMock ? '合成个人树样机。数据只保存在当前浏览器的演示命名空间，不代表服务端保存或真实授权。' : '打开已保存的个人树，或创建一棵新树。'}</p>{linkConceptId && <p className="export-boundary">已从公共概念进入。新建树后请在根节点确认关联并保存；概念身份与权限会重新核对。</p>}<p><Link className="button" to="/app/share-receive-code">生成分享领取码</Link></p><form className="tree-create" onSubmit={create}><label>新树名称 <input value={title} onChange={(event) => { setTitle(event.target.value); setCreateKey(null) }} required maxLength={80} placeholder="例如：我的汽车知识" /></label><button className="button primary">新建树</button></form>{error && <p role="alert">{error}</p>}<div className="section-title"><h2>我的树</h2><span>{listState === 'ready' && `${trees.length} 棵`}</span></div>{listState === 'loading' ? <p role="status">正在读取我的树…</p> : listState === 'error' ? <div role="alert">未能读取个人树列表。<button onClick={() => setAttempt(value => value + 1)}>重新读取</button></div> : trees.length ? <div className="ops-list">{trees.map((tree) => <Link className="ops-card" key={tree.tree_id} to={`/app/my-trees/${tree.tree_id}`}><strong>{tree.title}</strong><small>修订 {tree.revision} · 打开编辑</small></Link>)}</div> : <div className="empty">当前账号还没有个人树。新建后可在这里重开。</div>}</div>
 }
 
 function PublicReference({ id, scenario, returnTo }: { id: string; scenario: Scenario; returnTo: string }) {
