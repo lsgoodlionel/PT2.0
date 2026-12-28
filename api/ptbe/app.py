@@ -529,6 +529,10 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
     def publish(proposal_id: str, payload: Transition, subject=Depends(actor), idem=Depends(key)):
         action, digest = "proposal.publish", request_hash({"proposal_id": proposal_id, **payload.model_dump()})
         with database.transaction() as conn:
+            if database.postgres:
+                # A simultaneous retry must see the first transaction's recorded response.
+                conn.execute("SELECT pg_advisory_xact_lock(20261228, hashtext(?))",
+                             (json.dumps([subject["id"], action, idem]),))
             duplicate = check_idempotency(conn, subject["id"], action, idem, digest)
             if duplicate:
                 return duplicate
@@ -546,7 +550,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
                 raise ApiError(403, "REVIEWER_INELIGIBLE", "专业资质已失效")
             if row["content_hash"] != row["professional_hash"] or row["content_hash"] != row["admin_hash"]:
                 raise ApiError(409, "REVIEW_INCOMPLETE", "批准内容已改变")
-            concept = conn.execute("SELECT * FROM concepts WHERE id=?", (row["concept_id"],)).fetchone()
+            # Serialize publishers at the public head before checking their reviewed base.
+            head_query = "SELECT published_revision_id FROM concepts WHERE id=?"
+            if database.postgres:
+                head_query += " FOR NO KEY UPDATE"
+            concept = conn.execute(head_query, (row["concept_id"],)).fetchone()
             if concept["published_revision_id"] != row["base_revision_id"]:
                 raise ApiError(409, "BASE_CONFLICT", "公共修订已更新", concept["published_revision_id"])
             revision_id = new_id()
