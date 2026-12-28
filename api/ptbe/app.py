@@ -180,8 +180,11 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
         verify_csrf(request, subject)
         return value
 
-    def load_proposal(conn, proposal_id):
-        row = conn.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone()
+    def load_proposal(conn, proposal_id, *, for_decision=False):
+        query = "SELECT * FROM proposals WHERE id=?"
+        if for_decision and database.postgres:
+            query += " FOR NO KEY UPDATE"
+        row = conn.execute(query, (proposal_id,)).fetchone()
         if not row:
             raise ApiError(404, "RESOURCE_NOT_FOUND", "资源不存在")
         return row
@@ -474,10 +477,10 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
     def professional_review(proposal_id: str, payload: Decision, subject=Depends(actor), idem=Depends(key)):
         action, digest = "proposal.professional_review", request_hash({"proposal_id": proposal_id, **payload.model_dump()})
         with database.transaction() as conn:
+            row = load_proposal(conn, proposal_id, for_decision=True)
             duplicate = check_idempotency(conn, subject["id"], action, idem, digest)
             if duplicate:
                 return duplicate
-            row = load_proposal(conn, proposal_id)
             current(row, payload.expected_revision_id)
             if row["state"] != "pending_professional":
                 raise ApiError(409, "PROPOSAL_STATE_INVALID", "提案状态不允许专业审查")
@@ -504,10 +507,10 @@ def create_app(database_path=None, allow_synthetic_auth=False, mail_capture_path
     def admin_decision(proposal_id: str, payload: Decision, subject=Depends(actor), idem=Depends(key)):
         action, digest = "proposal.admin_decision", request_hash({"proposal_id": proposal_id, **payload.model_dump()})
         with database.transaction() as conn:
+            row = load_proposal(conn, proposal_id, for_decision=True)
             duplicate = check_idempotency(conn, subject["id"], action, idem, digest)
             if duplicate:
                 return duplicate
-            row = load_proposal(conn, proposal_id)
             current(row, payload.expected_revision_id)
             if row["state"] != "pending_admin" or not row["professional_hash"]:
                 raise ApiError(409, "REVIEW_INCOMPLETE", "专业审查尚未完成")
