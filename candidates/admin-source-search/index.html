@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理员检索 · 文档字符串</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#243e38;font:16px/1.75 system-ui}main,header div{max-width:880px;margin:auto;padding:18px 24px}header{background:#e8eee4;border-bottom:1px solid #bdcabf}header div{display:flex;justify-content:space-between;gap:15px}small{color:#516757}h1,h2{font-family:Georgia,'Songti SC',serif}h1{font-size:clamp(34px,7vw,56px);line-height:1.15;margin:18px 0}h2{font-size:1.4rem}section{padding:10px 0 22px;border-bottom:1px solid #c5cfc1}a,summary{color:#205842}summary,button{cursor:pointer}button{font:inherit;border-radius:6px;border:1px solid #6d8571;background:#fff;padding:6px 12px;margin:5px 6px 5px 0}blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid #63826a;background:#edf0e5;white-space:pre-wrap}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}article{margin:14px 0}li{padding:5px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae7837}nav{display:flex;gap:20px;flex-wrap:wrap}details{margin:12px 0}button:disabled{opacity:.55}
+input{font:inherit;padding:7px 10px;border:1px solid #789287;border-radius:5px;width:min(62%,28em)}.item{padding:10px 0}.links{display:flex;gap:15px;flex-wrap:wrap}#note{color:#205842}blockquote{font-size:.92rem}
+</style><header><div><strong>世界树 · 来源加工台</strong><small>管理员检索 / 隔离试用</small></div></header><main>
+<p>Python Enhancement Proposals</p><h1>检索与选材</h1>
+<form id="form"><label for="query">查找 Python 官方提案</label><br><input id="query" value="docstring" maxlength="120"><button>检索</button></form><small id="index"></small><div id="hits"></div>
+<section id="original"><h2>已选材料 · PEP 257</h2><div id="originalBody"></div></section>
+<section id="result"><h2>加工结果</h2><div id="cards"></div><p id="basis"></p></section>
+<section id="review"><h2>审核与恢复记录</h2><p id="status"></p><ol id="events"></ol></section><section><h2>试用操作</h2><div id="controls"></div><p id="note" role="status"></p></section></main>
+<script>
+const el=id=>document.getElementById(id),n=(t,v)=>Object.assign(document.createElement(t),{textContent:v}),a=(v,h)=>Object.assign(n('a',v),{href:h});
+const states={new:'待选材',selected:'已锁定来源',failed:'加工中断，可恢复',professional:'待专业复核',admin:'待独立复核',approved:'试用双审已通过',returned:'已退回'};
+const labels={editor:'试用检索管理员',professional:'程序设计试用审核员',admin:'独立试用管理员'};
+let user='reader';
+async function api(path,data){const r=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});if(!r.ok)throw Error('操作未完成（'+r.status+'）');return r.json()}
+function button(label,fn){const b=n('button',label);b.type='button';b.onclick=async()=>{b.disabled=true;try{const note=await fn();await refresh();el('note').textContent=note||'操作已记录。'}catch(e){el('note').textContent=e.message}finally{b.disabled=false}};return b}
+let seq=0;
+async function search(){
+ const q=el('query').value.trim(),v=++seq,data=await api('/search?q='+encodeURIComponent(q));if(v!==seq)return;
+ el('index').textContent='Python 官方 PEP 索引快照 · '+data.count+' 项 · '+data.at.slice(0,10);
+ el('hits').replaceChildren(...data.rows.map(r=>{
+ const d=n('div','');d.className='item';
+ d.append(n('strong','PEP '+r.number+' · '+r.title));const links=n('div','');links.className='links';links.append(a('官方页面',r.url));
+ if(r.number===257){
+ links.append(a('原始来源','#original'),a('加工结果','#result'),a('审核记录','#review'));
+ if(user==='editor')links.append(button('选取此来源',async()=>{const x=await api('/command',{action:'select',q,number:r.number});return x.inserted?'已选定一个来源版本。':'同一来源与版本已选取，新增 0 项。'}))
+ }d.append(links);return d}));
+ if(!data.rows.length)el('hits').append(n('p','未找到匹配的提案。'))
+}
+async function original(){const d=await api('/original');const root=el('originalBody');root.append(n('p','David Goodger、Guido van Rossum · Docstring Conventions'),a('打开固定版本原件',d.frozen),n('p','本版 Copyright 节声明全文进入公有领域。本批用途为限段摘录、中文整理与隔离展示。'),a('查看作者许可声明',d.rights));
+ const detail=n('details','');detail.append(n('summary','核对版本与原文'),n('code','Git '+d.revision+' · SHA-256 '+d.hash));
+ for(const r of d.parts)detail.append(a('固定原文 '+r.span,r.href),n('blockquote',r.raw));root.append(detail)}
+async function refresh(){
+ const s=await api('/record');user=s.role;await search();
+ el('cards').replaceChildren(...s.cards.map(c=>{const d=n('article','');d.append(n('strong',c.title),n('p',c.text),a('出处 '+c.span,c.href));return d}));
+ el('basis').textContent=s.cards.length?'系统审核依据：第 46–48 行支持定义位置及 __doc__ 的语义，第 128–132 行支持多行排版建议。排版建议属于文档约定。':'选定并加工后显示带出处的中文整理。';
+ el('status').textContent=states[s.state];el('events').replaceChildren(...s.events.map(e=>n('li',e.action+' · '+e.actor+' · '+e.at+' UTC — '+e.detail)));
+ const ctl=el('controls');ctl.replaceChildren(n('p','当前身份：'+s.actor));
+ const role=({professional:'professional',admin:'admin'})[s.state]||'editor';
+ if(user!==role)ctl.append(button('进入'+labels[role]+'视图',()=>api('/role/'+role,{}).then(()=>'')));
+ else for(const [label,action] of ({selected:[['生成加工结果','process'],['演练工作副本损坏','fault']],failed:[['从检查点恢复','resume']],professional:[['认可加工结论','approve'],['退回','reject']],admin:[['认可用途与出处','approve'],['退回','reject']]}[s.state]||[])){
+ ctl.append(button(label,()=>api('/command',{action,digest:s.digest||''}).then(()=>'')))}
+}
+el('form').onsubmit=e=>{e.preventDefault();search().catch(e=>el('note').textContent=e.message)};
+(async()=>{await original();await refresh()})().catch(e=>el('note').textContent=e.message)
+</script></html>

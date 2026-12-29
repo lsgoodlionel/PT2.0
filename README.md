@@ -96,3 +96,5 @@ L09 整来源验收视图见 candidates/maintenance-source-review。连读四段
 L10 首件书籍加工台位于 candidates/book-processing。按固定来源和许可摘要生成行号可追溯的中文知识卡，支持检查点恢复及试用双审。
 
 L10 外部导入首件见 candidates/structured-import。固定 CLDR 中文显示格式数据与 Unicode License v3，保留原始 JSON 路径，支持去重、检查点恢复和试用复核。
+
+L10 管理员检索试用台见 candidates/admin-source-search。从 PEP 官方目录快照检索并选定许可明确的 PEP 257，按固定原件加工并保留恢复和试用复核记录。
