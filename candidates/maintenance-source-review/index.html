@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设备维护 · 世界树试用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#203d36;font:17px/1.75 system-ui,sans-serif}header{border-bottom:1px solid #b9c8bb;background:#eff2e9}header div,main{max-width:840px;margin:auto;padding:14px 24px}header div{display:flex;justify-content:space-between;align-items:center}main{padding-top:34px}nav,small{font-size:.89rem;color:#4d665b}h1,h2{font-family:Georgia,'Songti SC',serif}h1{font-size:clamp(32px,6vw,52px);line-height:1.2;margin:22px 0}h2{font-size:1.3rem}a,summary{color:#205641}button,.open{font:inherit;border:1px solid #55705c;border-radius:5px;padding:7px 14px;background:#fff;color:#214b38;cursor:pointer}.open{background:#285540;color:white;text-decoration:none;display:inline-block}article{border-left:4px solid #527761;padding:5px 22px;background:#edf1e7;font-size:1.15rem}section,details{border-bottom:1px solid #cbd3c8;padding:16px 0}summary{cursor:pointer;font-weight:600}li{margin:10px 0}code{overflow-wrap:anywhere}footer{margin:22px 0 50px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #af7528}
+</style><header><div><strong>世界树</strong><small>隔离试用 · 读者视图</small></div></header><main><nav>世界树 › 学科知识 › 工程与制造 › 机械</nav><div id="view" aria-live="polite"></div>
+<details><summary>为什么保留段落边界？</summary><p>四段可以在一页读完。第一段解释维护方式，第二段界定比较范围，第三段区分支出和损失，第四段说明样本关联。每段各自绑定出处、版本和展示权限，便于核对某个判断或单独修订。四段共用同一版本来源，因此撤回整来源会同时影响四段。</p></details>
+<details><summary>L09 主线复判</summary><p>本主题的隔离阅读、按段撤权及整来源撤权已覆盖，可以推进 L10 的来源加工与人工复核。L09 正式签收仍待内容与权利负责人确认实际展示用途、完成具名审核。</p></details></main>
+<script>
+const view=document.querySelector('#view');
+const key=new URLSearchParams(location.search).get('block');
+const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const link=(label,href)=>Object.assign(node('a',label),{href});
+const button=(label,fn)=>Object.assign(node('button',label),{onclick:fn});
+let epoch=0;
+function clear(){epoch++;view.replaceChildren()}
+async function json(url,method='GET'){
+ const r=await fetch(url,{method,cache:'no-store'});
+ if(!r.ok)throw new Error(String(r.status));return r.json()
+}
+function section(record){
+ const {draft:d,body}=record,el=node('section','');el.dataset.block=d.block;
+ el.append(node('h2',d.title),node('p',body));
+ const sources=node('details','');sources.append(node('summary','查看本段出处'));
+ const ref=link('NIST · Manufacturing Machinery Maintenance',d.source_url);ref.target='_blank';ref.rel='noopener noreferrer';
+ sources.append(ref,node('p',d.source_version));
+ for(const s of d.sources)sources.append(node('p',s.term+' · '+s.id+' · '+s.locator));
+ el.append(sources);
+ if(!key)el.append(link('本段独立链接','?block='+encodeURIComponent(d.block)));return el
+}
+async function render(){
+ clear();const run=epoch;
+ try{
+ await json('/reader','POST');
+ const ids=key?[key]:(await json('/catalog')).map(i=>i.id);
+ const records=await Promise.all(ids.map(id=>json('/block/'+encodeURIComponent(id))));
+ if(run!==epoch)return;
+ view.append(node('h1','制造设备维护'),node('small','世界树 · 机械目录'));
+ if(!records.length){view.append(node('p','当前没有可展示的正文。'));return}
+ const article=node('article','');article.append(...records.map(section));view.append(article);
+ if(key){view.append(link('返回知识树目录','/'));return}
+ const manage=node('details','');manage.append(node('summary','隔离演练：来源权限'));
+ const msg=node('p','此操作会撤回本试用环境所有读者对这个 NIST 来源版本的展示权限。');
+ const confirm=button('确认撤回整来源',async()=>{try{await json('/withdraw/source','POST');await render()}catch{msg.textContent='撤回未确认，请重新打开目录核对。'}});
+ confirm.hidden=true;
+ const change=button('切换到试用来源管理员',async()=>{try{await json('/trial/source-reviewer','POST');confirm.hidden=false;change.hidden=true}catch{msg.textContent='角色切换失败。'}});
+ manage.append(msg,change,confirm);view.append(manage)
+ }catch(e){if(run===epoch){clear();view.append(node('h1',e.message==='404'?'当前无法查看正文':'读取暂时不可用'),link('返回知识树目录','/'))}}
+}
+render();window.addEventListener('pagehide',clear);
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+document.addEventListener('visibilitychange',()=>document.hidden?clear():render());
+</script></html>

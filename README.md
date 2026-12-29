@@ -90,3 +90,5 @@ L09 双段目录见 candidates/maintenance-two-blocks，按当前读者的段级
 L09 三段目录见 candidates/maintenance-three-blocks。第三段展示权单独撤回，前两段保持可读。
 
 L09 四段目录见 candidates/maintenance-four-blocks。第四段说明维护策略与三项指标的样本关联，可独立撤回展示权限。
+
+L09 整来源验收视图见 candidates/maintenance-source-review。连读四段，逐段查看证据；同一来源版本撤回后，目录与原有段落链接重新核权。
