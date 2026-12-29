@@ -44,6 +44,11 @@ async function showTreePosition() {
     const line = element('p','关联知识　'), a = element('a',label+' · '+nodes[id===from?to:from].name);
     a.href = base+'?node='+(id===from?to:from); line.append(a);panel.append(line);
   }
+  if (id === 'c.hot.rolling' && location.port === '43006') {
+    const upstream=element('p','上游输入　'), slab=element('a','连铸板坯');
+    slab.href='http://localhost:43007/?node=c.slab';
+    upstream.append(slab); panel.append(upstream);
+  }
   if (params.has('tree')) {
     document.querySelector('main').replaceChildren(element('nav','世界树 / 结构浏览'),element('h1',current.name),element('small',id),element('p',current.summary||''),panel);
     document.title=current.name+' · 世界树';
