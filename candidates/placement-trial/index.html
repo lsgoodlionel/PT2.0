@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>热轧 · 概念安放审核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#173b31;font:16px/1.65 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:32px 20px}header{border-bottom:2px solid #27634c}h1{font-size:clamp(30px,6vw,44px);margin:.15em 0}h2{font-size:22px;margin:0 0 12px}section{padding:20px 0;border-bottom:1px solid #c4d3ca}label{display:block;margin:12px 0}select,textarea,button{font:inherit;border:1px solid #779789;border-radius:6px;padding:8px 12px}select,textarea{display:block;width:100%;margin-top:4px}button{background:white;color:#204f3d;cursor:pointer;margin:4px}button.primary{background:#215840;color:white}button:disabled{opacity:.6}strong.path{display:block;color:#185c40;font-size:1.35em}summary{cursor:pointer}small{color:#4f645a}ol{padding-left:23px}p{overflow-wrap:anywhere} [hidden]{display:none!important}
+</style><main><header><small>世界树 · L08 隔离试用</small><h1>热轧的目录安放</h1><p>概念编码 <code>c.hot.rolling</code>　候选包 v0.3</p></header>
+<section id="featured" hidden><h2>审核后的完整路径</h2><strong class="path" id="verified"></strong><p id="verifiedReason"></p><small>隔离站内部审核记录，正式世界树仍待发布审批。</small></section>
+<section><h2>试用身份</h2><p id="identity">尚未进入试用身份</p><div id="roles"></div></section>
+<section id="editor" hidden><h2>提交目录安放申请</h2><form id="propose"><label>候选目录<select id="directory" required><option value="">请选择目录</option></select></label><label>安放理由<textarea id="reason" required maxlength="1500" rows="2"></textarea></label><button class="primary">提交安放申请</button></form></section>
+<section id="record" hidden><h2>本次安放申请</h2><strong id="phase"></strong><p id="candidate"></p><p id="explain"></p><strong class="path" id="path"></strong><ol id="votes"></ol>
+<form id="review" hidden><label>审核意见<textarea id="note" required maxlength="1500" rows="2"></textarea></label><button class="primary" value="approve">审核通过</button><button value="reject">退回申请</button></form></section><p role="status" id="message"></p></main>
+<script>
+const el=id=>document.getElementById(id);
+const labels={editor:'编辑',engineering:'工程专家',materials:'材料专家',admin:'独立管理员'};
+const states={pending_professional:'等待专业审核',pending_admin:'等待独立管理员复核',approved_internal:'已通过内部复核',rejected:'已退回'};
+let pid=new URLSearchParams(location.search).get('case'), account, snapshot, domain;
+let submission=crypto.randomUUID();
+const base='/api/v1/ops/placement-trial';
+async function api(url,data){
+ const csrf=document.cookie.split('; ').find(s=>s.startsWith('pt_csrf='))?.slice(8)||'';
+ const r=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(data)}:{cache:'no-store'});
+ if(!r.ok){let msg=await r.json().catch(()=>({}));throw Error(msg.error?.message||'请求失败 '+r.status)}return r.json();
+}
+function text(id,value){el(id).textContent=value}
+function problem(err){text('message',err.message)}
+for(const [role,name] of Object.entries(labels)){
+ const b=document.createElement('button');b.textContent='以'+name+'身份进入';el('roles').append(b);
+ b.onclick=async()=>{try{await api('/trial/enter/'+role,{});location.reload()}catch(e){problem(e)}}
+}
+async function load(){
+ const example=await api('/trial/verified');
+ if(example.path){text('verified',example.path.join(' › '));text('verifiedReason','安放理由：'+example.reason);el('featured').hidden=false}
+ const me=await fetch('/api/v1/me',{cache:'no-store'});if(me.status===401)return;
+ if(!me.ok)throw Error('读取身份失败');account=(await me.json()).account;text('identity','当前身份：'+account.id);
+ if(account.capabilities.includes('kb_candidate_edit')){
+  const catalog=await api(base+'/catalog');
+  for(const [code,path] of Object.entries(catalog.paths)){el('directory').add(new Option(path.join(' › '),code))}
+  el('editor').hidden=false;
+ }
+ if(!pid)pid=example.id;
+ if(!pid)return;
+ const detail=await api(base+'/proposals/'+pid);
+ snapshot=await api('/api/v1/ops/kb/packages/'+pid);
+ el('record').hidden=false;text('phase',states[snapshot.state]);text('candidate','候选目录：'+detail.directory_path.join(' › '));text('explain','提交理由：'+detail.reason);
+ text('path',detail.approved_path?'完整路径：'+detail.approved_path.join(' › '):'');
+ for(const v of snapshot.decisions){const li=document.createElement('li');li.textContent=v.actor_id+' · '+(v.decision==='approve'?'通过':'退回');el('votes').append(li)}
+ domain=account.domain_qualifications.map(q=>q.split(':')[0]).find(d=>snapshot.domains.includes(d)&&!snapshot.decisions.some(v=>v.domain_code===d));
+ el('review').hidden=!(snapshot.state==='pending_professional'&&domain&&account.capabilities.includes('professional_review')||snapshot.state==='pending_admin'&&account.capabilities.includes('admin_review'));
+}
+el('propose').onsubmit=async e=>{e.preventDefault();try{
+ const r=await api(base+'/proposals',{request_id:submission,directory:el('directory').value,reason:el('reason').value});location.search=new URLSearchParams({case:r.package_id});
+}catch(err){problem(err)}};
+el('review').onsubmit=async e=>{e.preventDefault();try{
+ const pro=snapshot.state==='pending_professional';
+ const body={expected_digest:snapshot.digest_sha256,decision:e.submitter.value,reason:el('note').value,evidence_refs:['placement:'+pid]};
+ if(pro)body.domain_code=domain;
+ await api('/api/v1/ops/kb/packages/'+pid+'/'+(pro?'professional-decisions':'admin-decision'),body);
+ location.reload();
+}catch(err){problem(err)}};
+load().catch(problem);
+</script></html>

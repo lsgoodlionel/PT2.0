@@ -75,30 +75,34 @@ def _result(conn, package_id):
 
 def begin_review(database, package_id, author_id, expected_digest=None):
     with database.transaction() as conn:
-        package = conn.execute("SELECT digest_sha256 FROM kb_staging_packages WHERE package_id=?",
-                               (package_id,)).fetchone()
-        if not package:
-            raise ReviewRejected("staged_package_missing")
-        _expected(package["digest_sha256"], expected_digest)
-        author = _actor(conn, author_id)
-        if not author or not author["active"] or not has_role(conn, author_id, "knowledge_editor", "*"):
-            raise ReviewRejected("author_ineligible")
-        domains = sorted({domain for row in conn.execute(
-            "SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind='concepts'", (package_id,))
-            for domain in json.loads(row["payload_json"])["domain_codes"]})
-        if not domains:
-            raise ReviewRejected("package_domains_missing")
-        prior = conn.execute("SELECT * FROM kb_package_review_sessions WHERE package_id=?", (package_id,)).fetchone()
-        if prior:
-            if (prior["digest_sha256"] != package["digest_sha256"] or prior["author_id"] != author_id or
-                    json.loads(prior["domains_json"]) != domains):
-                raise ReviewRejected("review_session_conflict")
-            return _result(conn, package_id)
-        conn.execute("INSERT INTO kb_package_review_sessions VALUES (?,?,?,?,?,?)",
-                     (package_id, package["digest_sha256"], author_id, _json(domains),
-                      "pending_professional", now()))
-        _audit(conn, author_id, "kb.review.begin", package_id, "pending_professional")
+        return begin_staged_review(conn, package_id, author_id, expected_digest)
+
+
+def begin_staged_review(conn, package_id, author_id, expected_digest):
+    package = conn.execute("SELECT digest_sha256 FROM kb_staging_packages WHERE package_id=?",
+                           (package_id,)).fetchone()
+    if not package:
+        raise ReviewRejected("staged_package_missing")
+    _expected(package["digest_sha256"], expected_digest)
+    author = _actor(conn, author_id)
+    if not author or not author["active"] or not has_role(conn, author_id, "knowledge_editor", "*"):
+        raise ReviewRejected("author_ineligible")
+    domains = sorted({domain for row in conn.execute(
+        "SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind='concepts'", (package_id,))
+        for domain in json.loads(row["payload_json"])["domain_codes"]})
+    if not domains:
+        raise ReviewRejected("package_domains_missing")
+    prior = conn.execute("SELECT * FROM kb_package_review_sessions WHERE package_id=?", (package_id,)).fetchone()
+    if prior:
+        if (prior["digest_sha256"] != package["digest_sha256"] or prior["author_id"] != author_id or
+                json.loads(prior["domains_json"]) != domains):
+            raise ReviewRejected("review_session_conflict")
         return _result(conn, package_id)
+    conn.execute("INSERT INTO kb_package_review_sessions VALUES (?,?,?,?,?,?)",
+                 (package_id, package["digest_sha256"], author_id, _json(domains),
+                  "pending_professional", now()))
+    _audit(conn, author_id, "kb.review.begin", package_id, "pending_professional")
+    return _result(conn, package_id)
 
 
 def _request_hash(package_id, digest, stage, domain, actor_id, decision, reason, evidence_refs):

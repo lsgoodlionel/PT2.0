@@ -1,5 +1,7 @@
 """Operational candidate review endpoints; no publication route."""
 import json
+import os
+from pathlib import Path
 from typing import Literal, Optional
 
 from fastapi import Depends, Header, Request
@@ -152,6 +154,12 @@ def register_ops_routes(app, database, actor, verify_csrf, require_same_origin, 
             if not visible(conn, subject, domains, review):
                 raise ApiError(404, "RESOURCE_NOT_FOUND", "资源不存在")
             return row, domains, review
+
+    catalog_file = os.environ.get("PTBE_PLACEMENT_TRIAL_CATALOG")
+    if os.environ.get("APP_ENV") == "test" and catalog_file:
+        from .kb_placement_trial import register
+        register(app, database, json.loads(Path(catalog_file).read_text()), session_actor,
+                 write_actor, load_visible, ApiError)
 
     def project(row, domains, review):
         if review:
