@@ -110,6 +110,18 @@ def _request_hash(package_id, digest, stage, domain, actor_id, decision, reason,
                                   decision, reason, evidence_refs]).encode()).hexdigest()
 
 
+def _check_scope_evidence(conn, package_id, stage, decision, refs):
+    if decision != "approve":
+        return
+    row = conn.execute("SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind='scope_proposal'",
+                       (package_id,)).fetchone()
+    if row:
+        draft = json.loads(row["payload_json"])
+        checks = draft.get("review_checks", {}).get(stage)
+        if checks and not set(checks + draft["locators"]).issubset(refs):
+            raise ReviewRejected("decision_payload_invalid")
+
+
 def professional_decision(database, package_id, domain_code, actor_id, decision, reason, evidence_refs,
                           expected_digest=None):
     if decision not in ("approve", "reject") or not reason.strip() or not evidence_refs:
@@ -120,6 +132,7 @@ def professional_decision(database, package_id, domain_code, actor_id, decision,
         domains = json.loads(session["domains_json"])
         if domain_code not in domains:
             raise ReviewRejected("domain_not_in_package")
+        _check_scope_evidence(conn, package_id, "professional", decision, evidence_refs)
         digest = _request_hash(package_id, session["digest_sha256"], "professional", domain_code,
                                actor_id, decision, reason, evidence_refs)
         prior = _decision(conn, package_id, "professional", domain_code)
@@ -152,6 +165,7 @@ def admin_decision(database, package_id, actor_id, decision, reason, evidence_re
     with database.transaction() as conn:
         session = _session(conn, package_id, lock=database.postgres)
         _expected(session["digest_sha256"], expected_digest)
+        _check_scope_evidence(conn, package_id, "admin", decision, evidence_refs)
         digest = _request_hash(package_id, session["digest_sha256"], "admin", "*", actor_id,
                                decision, reason, evidence_refs)
         prior = _decision(conn, package_id, "admin", "*")
