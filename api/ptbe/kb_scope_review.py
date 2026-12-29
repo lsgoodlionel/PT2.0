@@ -86,10 +86,12 @@ def generate(queue, matrix, key, outline, evidence=None):
             "pool_size": len(pool), "source_sha256": hashlib.sha256(outline.encode()).hexdigest()}
 
 
-def stage(db, draft, editor):
+def stage(db, draft, editor, *, kind="scope_proposal"):
+    if kind not in {"scope_proposal", "edge_proposal"}:
+        raise ValueError("未知审核对象")
     body = json.dumps(draft, ensure_ascii=False, sort_keys=True)
     digest = hashlib.sha256(body.encode()).hexdigest()
-    pid = "scope-" + draft["key"]
+    pid = ("edge-" if kind == "edge_proposal" else "scope-") + draft["key"]
     if draft.get("revision"):
         pid += "-" + draft["revision"]
     with db.transaction() as conn:
@@ -98,6 +100,6 @@ def stage(db, draft, editor):
                                "candidate_unreviewed", now()))
         if result.rowcount:
             conn.execute("INSERT INTO kb_staging_records VALUES (?,?,?,?,?)",
-                         (pid, "scope_proposal", 1, draft["key"], body))
+                         (pid, kind, 1, draft["key"], body))
         begin_staged_review(conn, pid, editor, digest)
     return pid

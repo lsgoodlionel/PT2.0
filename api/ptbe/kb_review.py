@@ -88,7 +88,7 @@ def begin_staged_review(conn, package_id, author_id, expected_digest):
     if not author or not author["active"] or not has_role(conn, author_id, "knowledge_editor", "*"):
         raise ReviewRejected("author_ineligible")
     domains = sorted({domain for row in conn.execute(
-        "SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind IN ('concepts','scope_proposal')", (package_id,))
+        "SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind IN ('concepts','scope_proposal','edge_proposal')", (package_id,))
         for domain in json.loads(row["payload_json"])["domain_codes"]})
     if not domains:
         raise ReviewRejected("package_domains_missing")
@@ -113,7 +113,7 @@ def _request_hash(package_id, digest, stage, domain, actor_id, decision, reason,
 def _check_scope_evidence(conn, package_id, stage, decision, refs):
     if decision != "approve":
         return
-    row = conn.execute("SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind='scope_proposal'",
+    row = conn.execute("SELECT payload_json FROM kb_staging_records WHERE package_id=? AND kind IN ('scope_proposal','edge_proposal')",
                        (package_id,)).fetchone()
     if row:
         draft = json.loads(row["payload_json"])
