@@ -14,7 +14,7 @@ def one(rows, field, value):
     return matches[0]
 
 
-def generate(queue, matrix, key, outline):
+def generate(queue, matrix, key, outline, evidence=None):
     pool = [row for row in queue if row["partition"] == "12_uncoded_philosophy_proposals"]
     row = one(pool, "proposal_key_not_stable_code", key)
     item = one(matrix, "proposal_key", key)
@@ -31,7 +31,9 @@ def generate(queue, matrix, key, outline):
         if not span:
             raise ValueError("无法核验行定位")
         start, end = map(int, span.groups())
-        if not 1 <= start <= end <= len(lines) or item["title"] not in "\n".join(lines[start-1:end]):
+        anchors = evidence["anchors"] if evidence else [item["title"]]
+        if not 1 <= start <= end <= len(lines) or not anchors or not all(
+                anchor and anchor in "\n".join(lines[start-1:end]) for anchor in anchors):
             raise ValueError("定位未命中条目")
     reasons = []
     if all(s["role"] == "local_unverified_outline" for s in sources):
@@ -45,6 +47,24 @@ def generate(queue, matrix, key, outline):
         parent_item = one(matrix, "row_id", parent)
         if not parent_item["stable_code"]:
             reasons.append(f'拟归属的“{parent_item["title"]}”也没有稳定码，父子关系尚待审定。')
+    if evidence:
+        if (evidence["key"] != key or evidence["parent"] != parent or
+                evidence["page_type"] != item["page_type"] or not evidence["relations"]):
+            raise ValueError("对象身份、页面类型或思想关系与证据不符")
+        references = evidence["references"]
+        for relation in evidence["relations"]:
+            if not relation["text"] or not references.get(relation["ref"], {}).get("url", "").startswith("https://"):
+                raise ValueError("每条关系需要可追溯的学术来源")
+        parent_title = one(matrix, "row_id", parent)["title"]
+        return {"key": key, "title": item["title"], "revision": "lineage-1",
+                "recommendation": "纳入本版试用结构", "reasons": [
+                    f'大纲中能定位到“{item["title"]}”，条目边界明确，可作为{evidence["kind"]}独立阅读。',
+                    f'候选父项为“{parent_title}”。下列学术资料支持其思想归属及相关主题。',
+                    "本次采用原创概述与来源定位。正式编码、原文复用和对外发布仍需单独审定。"],
+                "question": "请核对条目边界、思想关系及每条关系的来源。",
+                "relations": evidence["relations"], "references": references,
+                "locators": [s["locator"] for s in sources], "domain_codes": ["S01"],
+                "pool_size": len(pool), "source_sha256": hashlib.sha256(outline.encode()).hexdigest()}
     if not reasons or row["current_recommendation"] != "next_version_uncoded_identity_and_parent_review":
         raise ValueError("证据与既定裁定条件不足，需另行审题")
     return {"key": key, "title": item["title"], "recommendation": "本版暂不纳入",
@@ -57,6 +77,8 @@ def stage(db, draft, editor):
     body = json.dumps(draft, ensure_ascii=False, sort_keys=True)
     digest = hashlib.sha256(body.encode()).hexdigest()
     pid = "scope-" + draft["key"]
+    if draft.get("revision"):
+        pid += "-" + draft["revision"]
     with db.transaction() as conn:
         result = conn.execute("INSERT INTO kb_staging_packages VALUES (?,?,?,?,?) ON CONFLICT(package_id) DO NOTHING",
                               (pid, digest, json.dumps({"package_version": "scope-trial", "digest_sha256": digest}),

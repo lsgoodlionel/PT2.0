@@ -4,6 +4,7 @@
 </style><main><nav><span>世界树 / L08 / 哲学条目复核</span><a href="http://localhost:42991/">结构覆盖页</a></nav>
 <h1 id="title">条目复核</h1><p id="count"></p>
 <div class="decision"><small>系统建议</small><br><strong id="recommend"></strong><p id="phase" role="status"></p></div>
+<section id="lineage" hidden><h2>思想归属与上下游</h2><ul id="connections"></ul><p><a id="related"></a></p></section>
 <section><h2>判断依据</h2><ul id="reasons"></ul><p><b>来源定位　</b><span id="sources"></span></p></section>
 <section><h2>审核范围</h2><p id="domains"></p><p id="question"></p></section>
 <section><h2>复核记录</h2><ol id="history"></ol><p id="empty">等待首条复核意见。</p>
@@ -19,11 +20,21 @@ async function api(url,body){
 }
 function list(id,values){by(id).replaceChildren(...values.map(value=>{const li=document.createElement('li');li.textContent=value;return li}))}
 async function load(){
- state=await api('/trial/scope');const d=state.draft;
+ state=await api('/trial/scope'+location.search);const d=state.draft;
  by('title').textContent=d.title;by('recommend').textContent=d.recommendation;
  const done=state.state==='approved_internal';
  by('count').textContent='本批无码哲学条目 '+d.pool_size+' 项 · '+(done?'本项已复核':'本项待复核');
- by('phase').textContent=({pending_professional:'等待哲学领域复核',pending_admin:'专业复核已通过，等待独立管理员',approved_internal:'试用复核已通过 · 保留下版候选',rejected:'建议已退回，等待重新审题'})[state.state];
+ by('phase').textContent=({pending_professional:'等待哲学领域复核',pending_admin:'专业复核已通过，等待独立管理员',approved_internal:d.revision?'试用复核已通过 · 已纳入本版试用结构':'试用复核已通过 · 保留下版候选',rejected:'建议已退回，等待重新审题'})[state.state];
+ if(d.relations){
+  by('lineage').hidden=false;
+  by('connections').replaceChildren(...d.relations.map(r=>{
+   const li=document.createElement('li'),label=document.createElement('b'),link=document.createElement('a');
+   label.textContent=r.type+'　';link.href=d.references[r.ref].url;link.textContent=d.references[r.ref].title;
+   li.append(label,r.text+' ',link);return li
+  }));
+  by('related').href=state.related.url;by('related').textContent=state.related.title;
+  by('count').textContent+=' · 尚待首次复核 '+state.remaining+' 项';
+ }
  list('reasons',d.reasons);by('sources').textContent=d.locators.join('、');by('domains').textContent='哲学与方法论（'+d.domain_codes.join('、')+'） → 独立管理员';by('question').textContent=d.question;
  list('history',state.history.map(v=>v.actor_id+' · '+v.reason+' · '+new Date(v.created_at).toLocaleString('zh-CN')));
  by('empty').hidden=state.history.length>0;by('actions').hidden=true;by('login').open=!done&&state.state!=='rejected';
