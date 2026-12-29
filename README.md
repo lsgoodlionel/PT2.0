@@ -104,3 +104,5 @@ L10 第四类来源见 candidates/ai-maintenance。PEP 257 固定版本的两段
 L11 设备维护第一段的隔离授权导出见 candidates/maintenance-block-export。运行时只读提供已固定的 draft.json、body.txt 与分段权利测试 fixture.json，APP_ENV=test。点击知识树进入段落，可下载含三处 NIST 定位的 JSON；同一试用读者撤回导出后仍可阅读，旧链接和新导出请求分别返回 404、403。
 
 L11 两段组合导出见 candidates/maintenance-pair-export。运行时读取固定 c1/c2 的 .json、.txt 及分段权利 fixture.json；同一读者生成和兑换票据时均逐段核对版本与用途。
+
+L11 三段组合导出见 candidates/maintenance-triple-export。第三段另核 H3 权利测试夹具和来源片段清单。撤第三段导出后仍可阅读三段，前两段可重新组合下载。
