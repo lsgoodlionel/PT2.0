@@ -43,7 +43,7 @@ async function showTreePosition() {
         ['上游炉料','铁水','?node=c.hot.metal'],
         ['本路线产品','粗钢','http://localhost:43010/?node=c.crude.steel']
       ] : [
-        ['上游来源','高炉炼铁','?tree=c.blast.furnace'],
+        ['上游来源','高炉炼铁','http://localhost:43012/?node=c.blast.furnace'],
         ['下游用途','转炉炼钢','?node=c.bof']
       ];
       for(const [label,name,href] of links) {
