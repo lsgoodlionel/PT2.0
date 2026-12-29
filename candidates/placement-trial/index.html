@@ -4,7 +4,7 @@
 </style><main><header><small>世界树 · L08 隔离试用</small><h1>热轧的目录安放</h1><p>概念编码 <code>c.hot.rolling</code>　候选包 v0.3</p></header>
 <section id="featured" hidden><h2>审核后的完整路径</h2><strong class="path" id="verified"></strong><p id="verifiedReason"></p><small>隔离站内部审核记录，正式世界树仍待发布审批。</small></section>
 <section><h2>试用身份</h2><p id="identity">尚未进入试用身份</p><div id="roles"></div></section>
-<p id="coverage-return" hidden><a id="coverage-link">返回结构覆盖页查看热轧</a></p><section id="editor" hidden><h2>提交目录安放申请</h2><form id="propose"><label>候选目录<select id="directory" required><option value="">请选择目录</option></select></label><label>安放理由<textarea id="reason" required maxlength="1500" rows="2"></textarea></label><button class="primary">提交安放申请</button></form></section>
+<p id="coverage-return" hidden><a id="coverage-link">返回结构覆盖页查看热轧</a></p><section id="editor" hidden><h2>提交目录安放申请</h2><form id="propose"><label>候选目录<select id="directory" required><option value="">请选择目录</option></select></label><div id="rulePanel" hidden><p id="ruleText"></p><label><input type="checkbox" id="identityChecked"> 已核对概念边界和来源定位</label></div><label>安放理由<textarea id="reason" required maxlength="1500" rows="2"></textarea></label><button class="primary">提交安放申请</button></form></section>
 <section id="record" hidden><h2>本次安放申请</h2><strong id="phase"></strong><p id="candidate"></p><p id="explain"></p><strong class="path" id="path"></strong><ol id="votes"></ol>
 <form id="review" hidden><label>审核意见<textarea id="note" required maxlength="1500" rows="2"></textarea></label><button class="primary" value="approve">审核通过</button><button value="reject">退回申请</button></form></section><p role="status" id="message"></p></main>
 <script>
@@ -38,6 +38,12 @@ async function load(){
  if(account.capabilities.includes('kb_candidate_edit')){
   const catalog=await api(base+'/catalog');
   for(const [code,path] of Object.entries(catalog.paths)){el('directory').add(new Option(path.join(' › '),code))}
+  const rule=catalog.workflow;
+  if(rule){
+   el('directory').value=rule.directory;
+   text('ruleText','待裁依据：'+rule.identity_check+'。来源：'+rule.references.map(r=>r.source+' · '+r.locator).join('、')+'。审核领域：'+rule.domains.join('、'));
+   el('rulePanel').hidden=false;el('identityChecked').required=true;
+  }
   el('editor').hidden=false;
  }
  if(!pid)pid=example.id;
@@ -51,7 +57,7 @@ async function load(){
  el('review').hidden=!(snapshot.state==='pending_professional'&&domain&&account.capabilities.includes('professional_review')||snapshot.state==='pending_admin'&&account.capabilities.includes('admin_review'));
 }
 el('propose').onsubmit=async e=>{e.preventDefault();try{
- const r=await api(base+'/proposals',{request_id:submission,directory:el('directory').value,reason:el('reason').value});location.search=new URLSearchParams({case:r.package_id});
+ const r=await api(base+'/proposals',{identity_checked:el('identityChecked').checked,request_id:submission,directory:el('directory').value,reason:el('reason').value});location.search=new URLSearchParams({case:r.package_id});
 }catch(err){problem(err)}};
 el('review').onsubmit=async e=>{e.preventDefault();try{
  const pro=snapshot.state==='pending_professional';
