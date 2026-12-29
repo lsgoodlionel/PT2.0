@@ -43,7 +43,7 @@ async function showTreePosition() {
         ['上游生产工艺','高炉炼铁','?node=c.blast.furnace'],
         ['下游用途','转炉炼钢','http://localhost:43011/?node=c.bof']
       ] : [
-        ['上游原料','铁矿石','?tree=c.iron.ore'],
+        ['上游原料','铁矿石','http://localhost:43013/?node=c.iron.ore'],
         ['熔融产物','铁水','?node=c.hot.metal']
       ];
       for(const [label,name,href] of links) {
