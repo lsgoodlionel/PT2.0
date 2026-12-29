@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文档字符串 · AI 辅助维护</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#243e38;font:16px/1.75 system-ui}main,header div{max-width:880px;margin:auto;padding:18px 24px}header{background:#e8eee4;border-bottom:1px solid #bdcabf}header div{display:flex;justify-content:space-between;gap:15px}small{color:#516757}h1,h2{font-family:Georgia,'Songti SC',serif}h1{font-size:clamp(34px,7vw,56px);line-height:1.15;margin:18px 0}h2{font-size:1.4rem}section{padding:10px 0 22px;border-bottom:1px solid #c5cfc1}a,summary{color:#205842}summary,button{cursor:pointer}button{font:inherit;border-radius:6px;border:1px solid #6d8571;background:#fff;padding:6px 12px;margin:5px 6px 5px 0}blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid #63826a;background:#edf0e5;white-space:pre-wrap}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}article{margin:14px 0}li{padding:5px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae7837}nav{display:flex;gap:20px;flex-wrap:wrap}details{margin:12px 0}button:disabled{opacity:.55}
+nav{margin:12px 0}article{border-left:3px solid #789682;padding-left:16px}#identity:empty,#controls:empty{display:none}
+</style><header><div><strong>世界树 · 来源加工台</strong><small>AI 辅助维护 / 隔离试用</small></div></header><main>
+<p>Python · PEP 257</p><h1>文档字符串的写法</h1><nav><a href="#original">定位原文</a><a href="#result">查看候选稿</a><a href="#history">查看审核记录</a></nav>
+<section id="original"><h2>本次送入模型的原文</h2><div id="parts"></div><details><summary>输入许可、模型与提示词</summary><div id="policy"></div></details></section>
+<section id="result"><h2>模型候选稿</h2><div id="cards"></div></section><section id="history"><h2>试用审核与恢复记录</h2><p id="state"></p><ol id="events"></ol></section>
+<details open><summary>L10 主线复判</summary><p id="verdict">正在读取本批次记录…</p></details>
+<div id="controls"></div><p id="message" role="status"></p></main>
+<script>
+const el=id=>document.getElementById(id),n=(t,v)=>Object.assign(document.createElement(t),{textContent:v}),a=(v,h)=>Object.assign(n('a',v),{href:h});
+const staff=location.port==='43030';
+const stages={hidden:'暂无可展示的候选稿',failed:'输出校验失败，可从检查点恢复',professional:'待专业复核',admin:'待独立复核',approved:'试用双审已通过',returned:'已退回'};
+async function api(path,data){const r=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
+function btn(label,act){const b=n('button',label);b.onclick=async()=>{b.disabled=true;try{const out=await act();await refresh();el('message').textContent=out.inserted===0?'同版候选已存在，新增 0 份。':'操作已记录。'}catch(e){el('message').textContent=e.message}finally{b.disabled=false}};return b}
+const label={'L46-L48':'哪些字符串算作文档字符串？','L128-L132':'多行文档字符串如何组织？'};
+async function original(){const s=await api('/original');for(const p of s.parts){const d=n('article','');d.id='src-'+p.span;d.append(n('strong',label[p.span]),n('blockquote',p.raw),a('打开固定原文 '+p.span,p.href),document.createTextNode('　'),a('本段候选','#out-'+p.span),document.createTextNode('　'),a('审核记录','#history'));el('parts').append(d)}
+el('policy').append(a('作者公有领域声明',s.rights),n('p',s.prompt.purpose),n('p','来源版本 '+s.revision),n('p','模拟模型 '+s.model+' · 提示词 '+s.prompt.version),n('blockquote',s.prompt.instruction),n('p','本次模型只接收上列两个原文片段。'))}
+async function refresh(){const s=await api('/record');
+el('cards').replaceChildren(...s.cards.map(c=>{const d=n('article','');d.id='out-'+c.span;d.append(n('strong',label[c.span]),n('p',c.excerpt),n('small',c.basis),n('p',''),a('回看原文 '+c.span,'#src-'+c.span),document.createTextNode('　'),a('查看复核结论','#history'));return d}));
+el('verdict').textContent=s.state==='approved'?'第四类来源已从原检查点恢复并完成试用双审。四类来源的隔离试用流程已走通，可推进 L11 授权导出。正式签收仍需具名人员复核材料与用途。':'本批次仍在加工或复核中。';el('state').textContent=stages[s.state];el('events').replaceChildren(...s.events.map(e=>n('li',e.action+' · '+e.actor+' · '+e.at+' UTC — '+e.detail)));
+for(const l of document.querySelectorAll('#parts a[href^="#out-"]'))l.hidden=!s.cards.length;
+const ctl=el('controls');ctl.replaceChildren();if(!staff)return;
+const roles={editor:'维护试用编辑',professional:'程序设计试用审核员',admin:'独立试用管理员'};
+for(const [key,title] of Object.entries(roles))if(key!==s.role)ctl.append(btn('进入'+title+'视图',()=>api('/role/'+key,{})));
+const actions=s.role==='editor'?(s.state==='failed'?[['从检查点恢复','resume']]:s.state==='hidden'?[['生成候选','generate'],['演练模型响应截断','fault']]:[['重复加工','generate']]):s.role===s.state?[['认可结论','approve'],['退回','reject']]:[];
+for(const [text,action] of actions)ctl.append(btn(text,()=>api('/command',{action,digest:s.digest||""})))}
+(async()=>{await original();await refresh()})().catch(e=>el('message').textContent=e.message)
+</script></html>

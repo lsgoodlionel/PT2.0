@@ -98,3 +98,5 @@ L10 首件书籍加工台位于 candidates/book-processing。按固定来源和�
 L10 外部导入首件见 candidates/structured-import。固定 CLDR 中文显示格式数据与 Unicode License v3，保留原始 JSON 路径，支持去重、检查点恢复和试用复核。
 
 L10 管理员检索试用台见 candidates/admin-source-search。从 PEP 官方目录快照检索并选定许可明确的 PEP 257，按固定原件加工并保留恢复和试用复核记录。
+
+L10 第四类来源见 candidates/ai-maintenance。PEP 257 固定版本的两段原文由离线模型摘录；检查点恢复、同版去重、双审前读者隔离及逐段出处链接已在隔离站通过浏览器验证。
