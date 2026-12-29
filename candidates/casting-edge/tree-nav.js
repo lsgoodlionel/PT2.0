@@ -53,7 +53,7 @@ async function showTreePosition() {
       flow.append(element('h2','连铸板坯工艺路线'));
       if (id==='c.casting') {
         const line=element('p','上游输入　'), input=element('a','液态钢 · 工艺说明');
-        input.href='?node=c.casting#model'; line.append(input);flow.append(line);
+        input.href='http://localhost:43009/?node=c.casting#model'; line.append(input);flow.append(line);
       }
       for (const [offset,label] of [[-1,'上游'],[1,'下游']]) {
         const next = route[at+offset];
