@@ -18,14 +18,24 @@ def _actor(conn, actor_id):
                         "JOIN accounts ON accounts.actor_id=actors.id WHERE actors.id=?", (actor_id,)).fetchone()
 
 
-def _session(conn, package_id):
+def _session(conn, package_id, *, lock=False):
     row = conn.execute("SELECT r.*,p.digest_sha256 AS current_digest FROM kb_package_review_sessions r "
-                       "JOIN kb_staging_packages p ON p.package_id=r.package_id WHERE r.package_id=?",
-                       (package_id,)).fetchone()
+                       "JOIN kb_staging_packages p ON p.package_id=r.package_id WHERE r.package_id=?"
+                       + (" FOR NO KEY UPDATE OF r" if lock else ""), (package_id,)).fetchone()
     if not row:
         raise ReviewRejected("review_session_missing")
     if row["digest_sha256"] != row["current_digest"]:
         raise ReviewRejected("package_digest_changed_reviews_invalid")
+    if row["state"] in ("pending_professional", "pending_admin"):
+        # Older overlapping transactions could leave the stored phase behind the votes.
+        votes = conn.execute("SELECT domain_code,decision FROM kb_package_review_decisions "
+                             "WHERE package_id=? AND digest_sha256=? AND stage='professional'",
+                             (package_id, row["digest_sha256"])).fetchall()
+        if any(vote["decision"] == "reject" for vote in votes):
+            return {**dict(row), "state": "rejected"}
+        approvals = {vote["domain_code"] for vote in votes if vote["decision"] == "approve"}
+        if approvals == set(json.loads(row["domains_json"])):
+            return {**dict(row), "state": "pending_admin"}
     return row
 
 
@@ -101,7 +111,7 @@ def professional_decision(database, package_id, domain_code, actor_id, decision,
     if decision not in ("approve", "reject") or not reason.strip() or not evidence_refs:
         raise ReviewRejected("decision_payload_invalid")
     with database.transaction() as conn:
-        session = _session(conn, package_id)
+        session = _session(conn, package_id, lock=database.postgres)
         _expected(session["digest_sha256"], expected_digest)
         domains = json.loads(session["domains_json"])
         if domain_code not in domains:
@@ -136,7 +146,7 @@ def admin_decision(database, package_id, actor_id, decision, reason, evidence_re
     if decision not in ("approve", "reject") or not reason.strip() or not evidence_refs:
         raise ReviewRejected("decision_payload_invalid")
     with database.transaction() as conn:
-        session = _session(conn, package_id)
+        session = _session(conn, package_id, lock=database.postgres)
         _expected(session["digest_sha256"], expected_digest)
         digest = _request_hash(package_id, session["digest_sha256"], "admin", "*", actor_id,
                                decision, reason, evidence_refs)
