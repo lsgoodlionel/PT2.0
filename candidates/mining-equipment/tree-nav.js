@@ -41,6 +41,7 @@ async function showTreePosition() {
       flow.append(element('h2','工艺上下游'));
       const links=id==='c.iron.mining' ? [
         ['关联设备类别','采掘机械','?node=c.mining.equipment'],
+        ['候选参与岗位','矿山设备操作人员','http://localhost:43016/?node=c.mining.operator'],
         ['下游采出物','铁矿石','http://localhost:43014/?node=c.iron.ore']
       ] : [
         ['应用场景待核','铁矿开采','?node=c.iron.mining'],
