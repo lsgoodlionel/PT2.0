@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设备维护 · 世界树试用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#203d36;font:17px/1.75 system-ui,sans-serif}header{border-bottom:1px solid #b9c8bb;background:#eff2e9}header div,main{max-width:840px;margin:auto;padding:14px 24px}header div{display:flex;justify-content:space-between;align-items:center}main{padding-top:34px}nav,small{font-size:.89rem;color:#4d665b}h1,h2{font-family:Georgia,'Songti SC',serif}h1{font-size:clamp(32px,6vw,52px);line-height:1.2;margin:22px 0}h2{font-size:1.3rem}a,summary{color:#205641}button,.open{font:inherit;border:1px solid #55705c;border-radius:5px;padding:7px 14px;background:#fff;color:#214b38;cursor:pointer}.open{background:#285540;color:white;text-decoration:none;display:inline-block}article{border-left:4px solid #527761;padding:5px 22px;background:#edf1e7;font-size:1.15rem}section,details{border-bottom:1px solid #cbd3c8;padding:16px 0}summary{cursor:pointer;font-weight:600}li{margin:10px 0}code{overflow-wrap:anywhere}footer{margin:22px 0 50px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #af7528}
+</style><header><div><strong>世界树</strong><small>隔离试用 · 读者视图</small></div></header><main><nav>世界树 › 学科知识 › 工程与制造 › 机械</nav><div id="view" aria-live="polite"></div></main>
+<script>
+const view=document.querySelector('#view'),key=new URLSearchParams(location.search).get('block'),url='?block='+encodeURIComponent(key);
+const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+function action(text,fn){const b=node('button',text);b.onclick=fn;return b}
+function link(text,href){const a=node('a',text);a.href=href;return a}
+function details(label,...children){const el=node('details','');el.append(node('summary',label),...children);return el}
+const ordinal={'R29-8-C1':'第一段','R29-8-C2':'第二段','R29-H3-C3':'第三段'};
+async function tree(){
+ clear();const version=epoch;
+ try{
+ const session=await fetch('/reader',{method:'POST'});if(!session.ok)throw Error();
+ const response=await fetch('/catalog',{cache:'no-store'});if(!response.ok)throw Error();
+ const items=await response.json();if(version!==epoch)return;
+ view.append(node('h1','设备维护'),node('p','制造设备维护研究概述 · 可读正文'));
+ for(const item of items){
+ const section=node('section','');section.append(node('small',ordinal[item.id]),node('h2',item.title));
+ const open=link('阅读'+(ordinal[item.id]),'?block='+encodeURIComponent(item.id));
+ open.className='open';section.append(open);view.append(section)}
+ if(!items.length)view.append(node('p','当前没有可读正文。'))
+ }catch{if(version===epoch)view.append(node('p','目录暂时无法加载，请重新打开。'))}
+}
+let epoch=0;
+function clear(){epoch++;view.replaceChildren()}
+async function read(){
+ clear();const version=epoch;
+ try{
+ const r=await fetch('/block/'+encodeURIComponent(key),{cache:'no-store'});if(version!==epoch)return;
+ if(!r.ok){view.append(node('h1',r.status===404?'当前无法查看此段正文':'正文暂时不可用'),link('返回机械目录','/'));return}
+ const {draft:d,body,history}=await r.json();if(version!==epoch)return;
+ const article=node('article','');article.append(node('p',body));
+ view.append(node('small',d.block+' · 原创试稿 '+d.version),node('h1',d.title),article);
+ const list=node('ol','');
+ for(const s of d.sources){const item=node('li','');item.append(node('strong',s.term+' · '+s.id),node('p',s.locator));list.append(item)}
+ const ref=link('打开 NIST 设备维护原始出处',d.source_url);ref.target='_blank';ref.rel='noopener noreferrer';
+ view.append(details('查看出处（'+d.sources.length+' 处）',ref,node('p',d.source_version),list));
+ const log=node('ul','');for(const h of history)log.append(node('li',h.actor_id+' · '+h.reason));
+ view.append(details('版本、展示用途与试用审核',node('p',d.use),node('p',d.reason),node('code',d.body_hash),log));
+ const foot=node('footer','');const withdraw=action('仅撤回第三段展示权限',async()=>{try{const rr=await fetch('/withdraw/c3',{method:'POST'});if(!rr.ok)throw Error();await read()}catch{clear();view.append(node('p','撤权结果待确认，请重新打开。'),link('重新打开正文',url))}});
+ foot.append(link('返回机械目录','/'));if(key==='R29-H3-C3')foot.append(document.createTextNode('　'),withdraw);view.append(foot)
+ }catch{if(version===epoch){clear();view.append(node('p','读取失败，请稍后重开。'),link('返回机械目录','/'))}}
+}
+const render=key?read:tree;
+render();window.addEventListener('pagehide',clear);
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+document.addEventListener('visibilitychange',()=>document.hidden?clear():render());
+</script></html>

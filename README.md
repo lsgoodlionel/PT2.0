@@ -86,3 +86,5 @@ G13 隔离关系页 candidates/textile-care 展示标签规范的适用对象；
 L09 设备维护首段读者视图见 candidates/maintenance-first-block。正文与来源材料由隔离服务在核权后提供。
 
 L09 双段目录见 candidates/maintenance-two-blocks，按当前读者的段级展示授权列出正文并分别定位出处。
+
+L09 三段目录见 candidates/maintenance-three-blocks。第三段展示权单独撤回，前两段保持可读。
