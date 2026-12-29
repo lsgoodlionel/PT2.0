@@ -27,13 +27,20 @@ def generate(queue, matrix, key, outline, evidence=None):
         raise ValueError("来源登记不一致")
     lines = outline.splitlines()
     for source in sources:
-        span = re.fullmatch(r"哲学\.md (\d+)[–-](\d+) 行", source["locator"])
+        span = re.fullmatch(r"哲学\.md (\d+[–-]\d+(?:,\s*\d+[–-]\d+)*) 行", source["locator"])
         if not span:
             raise ValueError("无法核验行定位")
-        start, end = map(int, span.groups())
         anchors = evidence["anchors"] if evidence else [item["title"]]
-        if not 1 <= start <= end <= len(lines) or not anchors or not all(
-                anchor and anchor in "\n".join(lines[start-1:end]) for anchor in anchors):
+        passages = []
+        for first, last in re.findall(r"(\d+)[–-](\d+)", span[1]):
+            start, end = int(first), int(last)
+            if not 1 <= start <= end <= len(lines):
+                raise ValueError("定位超出大纲范围")
+            passage = "\n".join(lines[start-1:end])
+            if not any(anchor and anchor in passage for anchor in anchors):
+                raise ValueError("所列段落未命中条目")
+            passages.append(passage)
+        if not all(anchor and any(anchor in part for part in passages) for anchor in anchors):
             raise ValueError("定位未命中条目")
     reasons = []
     if all(s["role"] == "local_unverified_outline" for s in sources):

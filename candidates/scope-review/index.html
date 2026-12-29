@@ -28,6 +28,9 @@ function branch(ids,graph){const links=tag('div','','branch');links.append(...id
 async function load(){
  const graph=await api('/trial/navigation');
  const params=new URLSearchParams(location.search),node=params.get('node'),item=params.get('item')||'luwang';
+ if(node && Object.hasOwn(graph.targets,node) && !Object.hasOwn(graph.nodes,node)){
+  location.replace("?"+new URLSearchParams({item:node}));return
+ }
  if(node){
   if(!Object.hasOwn(graph.nodes,node))throw Error('未找到关联条目');
   const [title,summary]=graph.nodes[node];
