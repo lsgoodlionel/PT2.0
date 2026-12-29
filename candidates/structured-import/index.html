@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中文显示格式 · 外部导入</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#243e38;font:16px/1.75 system-ui}main,header div{max-width:880px;margin:auto;padding:18px 24px}header{background:#e8eee4;border-bottom:1px solid #bdcabf}header div{display:flex;justify-content:space-between;gap:15px}small{color:#516757}h1,h2{font-family:Georgia,'Songti SC',serif}h1{font-size:clamp(34px,7vw,56px);line-height:1.15;margin:18px 0}h2{font-size:1.4rem}section{padding:10px 0 22px;border-bottom:1px solid #c5cfc1}a,summary{color:#205842}summary,button{cursor:pointer}button{font:inherit;border-radius:6px;border:1px solid #6d8571;background:#fff;padding:6px 12px;margin:5px 6px 5px 0}blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid #63826a;background:#edf0e5;white-space:pre-wrap}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}article{margin:14px 0}li{padding:5px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae7837}nav{display:flex;gap:20px;flex-wrap:wrap}details{margin:12px 0}button:disabled{opacity:.55}
+</style><header><div><strong>世界树 · 来源加工台</strong><small>外部导入 / 隔离试用</small></div></header><main>
+<p>Unicode CLDR · 中文本地化数据</p><h1>中文显示格式</h1>
+<nav><a href="#source">原始来源</a><a href="#result">加工结果</a><a href="#log">审核与恢复记录</a></nav>
+<section id="source"><h2>原始来源</h2><div id="meta"></div><div id="fragments"></div><details><summary>版本与使用许可</summary><div id="rights"></div></details></section>
+<section id="result"><h2>加工结果</h2><div id="cards"></div><p id="basis"></p></section>
+<section id="log"><h2>审核与恢复记录</h2><p id="status"></p><ol id="events"></ol></section><section><h2>试用操作</h2><div id="controls"></div><p id="repeat" role="status"></p><p id="message" role="status"></p></section></main>
+<script>
+const el=id=>document.getElementById(id),n=(t,v)=>Object.assign(document.createElement(t),{textContent:v}),a=(v,h)=>Object.assign(n('a',v),{href:h});
+const job=new URLSearchParams(location.search).get('job')||'sample';
+const states={new:'待加工',failed:'加工中断，可恢复',professional:'待专业复核',admin:'待独立管理员复核',approved:'试用复核已通过',returned:'已退回'};
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});if(!r.ok)throw Error('操作未完成（'+r.status+'）');return r.json()}
+function button(label,act){const b=n('button',label);b.onclick=async()=>{b.disabled=true;try{await act();await refresh();el('message').textContent='操作已记录。'}catch(e){el('message').textContent=e.message}finally{b.disabled=false}};return b}
+async function source(){
+ const s=await api('/source');
+ el('meta').append(a('打开固定版 JSON 文件',s.href),n('p','本次从中文语言环境数据中选取三种显示格式，用示例值展开模板。'));
+ for(const p of s.parts){
+ const item=n('article','');item.id='source-'+p.span;
+ item.append(n('strong',p.span),n('pre',p.raw),n('code',p.pointer),n('p',''));
+ const jump=a('查看加工结果','#card-'+p.span);jump.dataset.jump=p.span;item.append(jump);
+ el('fragments').append(item)}
+ el('rights').append(n('p','Unicode License v3 · 本批用途：结构化导入、格式展开与隔离展示。示例参数由加工台提供。'),n('code','Git '+s.revision+' · SHA-256 '+s.hash),n('p','固定时间 '+s.synced),n('pre',s.license),a('查看原版许可',s.licenseHref))}
+async function refresh(){const s=await api('/job/'+job);
+el('cards').replaceChildren(...s.cards.map(c=>{const d=n('article','');d.id='card-'+c.span;
+ d.append(n('strong',c.label),n('p',c.args.join(' ＋ ')+' → '+c.summary),a('核对原始条目','#source-'+c.span),document.createTextNode('　'),a('查看本批审核记录','#log'));return d}));
+ for(const jump of document.querySelectorAll('[data-jump]'))jump.hidden=!s.cards.some(c=>c.span===jump.dataset.jump);
+ el('basis').textContent=s.cards.length?'系统审核依据：固定 zh 数据的 JSON 路径，按原顺序替换两个占位符，并保留全角标点。三个示例共享本批版本与许可。':'预检并导入后可查看逐条结果。';
+el('status').textContent=states[s.state];el('events').replaceChildren(...s.events.map(e=>n('li',e.action+' · '+e.actor+' · '+e.at+' UTC — '+e.detail)));
+const ctl=el('controls');ctl.replaceChildren(a('用此材料新建试用批次','?job='+crypto.randomUUID().replaceAll('-','')));
+if(s.state==='approved'){
+ const replay=button('重复导入同一数据包',async()=>{await api('/role/editor',{});const res=await api('/job/'+job,{action:'process'});el('repeat').textContent='匹配 '+res.matched+' 条，新增 '+res.inserted+' 条。'});
+ ctl.append(replay);return}
+if(s.state==='returned')return;
+const role=({new:'editor',failed:'editor',professional:'professional',admin:'admin'})[s.state];
+if(role!==s.role){const title={editor:'试用编辑',professional:'本地化试用审核员',admin:'独立试用管理员'}[role];ctl.append(n('p','当前身份：'+s.actor),button('进入'+title+'视图',()=>api('/role/'+role,{})));return}
+const actions={new:[['预检固定数据包','preflight'],['导入并生成示例','process'],['演练转换阶段缺文件','interrupt']],failed:[['从检查点恢复','resume']],professional:[['认可加工结论','approve'],['退回','reject']],admin:[['认可用途与出处','approve'],['退回','reject']]};
+for(const [label,action] of actions[s.state])ctl.append(button(label,async()=>{const r=await api('/job/'+job,{action,digest:s.digest||''});if(action==='preflight')el('repeat').textContent='预检通过，识别 '+r.count+' 个唯一条目。'}))}
+(async()=>{await source();await refresh()})().catch(e=>el('message').textContent=e.message)
+</script></html>

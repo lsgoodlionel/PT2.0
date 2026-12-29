@@ -94,3 +94,5 @@ L09 四段目录见 candidates/maintenance-four-blocks。第四段说明维护�
 L09 整来源验收视图见 candidates/maintenance-source-review。连读四段，逐段查看证据；同一来源版本撤回后，目录与原有段落链接重新核权。
 
 L10 首件书籍加工台位于 candidates/book-processing。按固定来源和许可摘要生成行号可追溯的中文知识卡，支持检查点恢复及试用双审。
+
+L10 外部导入首件见 candidates/structured-import。固定 CLDR 中文显示格式数据与 Unicode License v3，保留原始 JSON 路径，支持去重、检查点恢复和试用复核。
