@@ -44,6 +44,10 @@ async function showTreePosition() {
     before.append(input); after.append(output,'（连铸路线的半成品示例）');
     panel.append(before,after);
     if(id==='c.crude.steel') panel.append(element('p','粗钢是产品阶段的术语。上方按连铸路线展示凝固前后的位置；其他炼钢、铸造路线另行核证。'));
+    if(id==='c.crude.steel') {
+      const line=element('p','上游生产路线　'), route=element('a','转炉炼钢 · G06');
+      route.href='http://localhost:43010/?node=c.bof';line.append(route);panel.append(line);
+    }
     if(params.has('tree')) {
       const open=element('a','查看本节点的 G05 辨析与复核记录');
       open.href='?node='+id;panel.append(open);
