@@ -32,5 +32,5 @@ function guard(fn){return async e=>{try{await fn(e)}catch(err){el('msg').textCon
 for(const b of document.querySelectorAll('[data-role]'))b.onclick=guard(async()=>{await api('/trial/enter/'+b.dataset.role,{});location.reload()});
 el('review').onsubmit=guard(async e=>{e.preventDefault();const decision=e.submitter.value,note=el('note').value.trim();if(decision==='reject'&&!note)throw Error('请指出需要修改的结论。');
 const body={decision,expected_digest:data.digest,reason:note||'已逐项核对并认可本次限定范围。',evidence_refs:[...data.draft.locators,...Array.from(el('checks').querySelectorAll(':checked'),c=>c.value)]};if(pro)body.domain_code=domain;await api('/api/v1/ops/kb/packages/'+data.pid+'/'+(pro?'professional-decisions':'admin-decision'),body);await load()});
-guard(load)();
-</script></html>
+if(!new URLSearchParams(location.search).has('tree')) guard(load)();
+</script><script src="/tree-nav.js"></script></html>
