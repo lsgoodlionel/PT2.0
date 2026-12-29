@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哲学条目复核 · 世界树</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203f38;background:#f6f6f0;font:16px/1.65 system-ui,sans-serif}main{max-width:780px;margin:0 auto;padding:30px 24px 70px}nav{display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid #a6b5a9;color:#496255;font-size:14px}a{color:#20583e}h1{font:600 clamp(38px,7vw,64px)/1.2 Georgia,serif;margin:.5em 0 .25em}h2{font-size:21px;margin:0 0 .5em}section{padding:20px 0;border-bottom:1px solid #c4cfc4}.decision{background:#e4ecdf;padding:18px 20px;border-left:4px solid #476d4e;margin-top:20px}.decision strong{font-size:24px}p{margin:.45em 0}ul,ol{padding-left:1.4em}li{margin:.5em 0}button{font:inherit;cursor:pointer;background:white;border:1px solid #708578;border-radius:5px;padding:7px 14px;margin:5px 8px 3px 0}button:focus-visible,a:focus-visible{outline:3px solid #bd7923}.primary{background:#234d3c;color:white}small{color:#456553}[hidden]{display:none!important}
+</style><main><nav><span>世界树 / L08 / 哲学条目复核</span><a href="http://localhost:42991/">结构覆盖页</a></nav>
+<h1 id="title">条目复核</h1><p id="count"></p>
+<div class="decision"><small>系统建议</small><br><strong id="recommend"></strong><p id="phase" role="status"></p></div>
+<section><h2>判断依据</h2><ul id="reasons"></ul><p><b>来源定位　</b><span id="sources"></span></p></section>
+<section><h2>审核范围</h2><p id="domains"></p><p id="question"></p></section>
+<section><h2>复核记录</h2><ol id="history"></ol><p id="empty">等待首条复核意见。</p>
+<div id="actions" hidden><button class="primary" id="agree">认可系统建议</button><button id="return">退回建议</button></div></section>
+<details id="login"><summary>切换试用审核身份</summary><button data-role="philosophy">以哲学领域试用专家进入</button><button data-role="admin">以独立管理员进入</button><p id="actor"></p></details><p id="message" role="alert"></p></main>
+<script>
+const by=id=>document.getElementById(id);
+let state,professional;
+async function api(url,body){
+ const options={cache:'no-store'};
+ if(body){Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':document.cookie.split('; ').find(c=>c.startsWith('pt_csrf='))?.slice(8)||''},body:JSON.stringify(body)})}
+ const r=await fetch(url,options);if(!r.ok)throw Error('请求未完成（'+r.status+'），请刷新后重试。');return r.json()
+}
+function list(id,values){by(id).replaceChildren(...values.map(value=>{const li=document.createElement('li');li.textContent=value;return li}))}
+async function load(){
+ state=await api('/trial/scope');const d=state.draft;
+ by('title').textContent=d.title;by('recommend').textContent=d.recommendation;
+ const done=state.state==='approved_internal';
+ by('count').textContent='本批无码哲学条目 '+d.pool_size+' 项 · '+(done?'本项已复核':'本项待复核');
+ by('phase').textContent=({pending_professional:'等待哲学领域复核',pending_admin:'专业复核已通过，等待独立管理员',approved_internal:'试用复核已通过 · 保留下版候选',rejected:'建议已退回，等待重新审题'})[state.state];
+ list('reasons',d.reasons);by('sources').textContent=d.locators.join('、');by('domains').textContent='哲学与方法论（'+d.domain_codes.join('、')+'） → 独立管理员';by('question').textContent=d.question;
+ list('history',state.history.map(v=>v.actor_id+' · '+v.reason+' · '+new Date(v.created_at).toLocaleString('zh-CN')));
+ by('empty').hidden=state.history.length>0;by('actions').hidden=true;by('login').open=!done&&state.state!=='rejected';
+ const me=await fetch('/api/v1/me',{cache:'no-store'});if(!me.ok)return;
+ const a=(await me.json()).account;by('actor').textContent='当前身份：'+a.id;
+ professional=state.state==='pending_professional';
+ by('actions').hidden=!(professional&&a.capabilities.includes('professional_review')&&a.domain_qualifications.some(q=>d.domain_codes.includes(q.split(':')[0]))||state.state==='pending_admin'&&a.capabilities.includes('admin_review'))
+}
+function guarded(fn){return async()=>{try{await fn()}catch(e){by('message').textContent=e.message}}}
+for(const b of document.querySelectorAll('[data-role]'))b.onclick=guarded(async()=>{await api('/trial/enter/'+b.dataset.role,{});location.reload()});
+for(const [id,decision] of [['agree','approve'],['return','reject']])by(id).onclick=guarded(async()=>{
+ const body={expected_digest:state.digest,decision,reason:decision==='approve'?'已复核依据，认可“'+state.draft.recommendation+'”':'建议退回重新审题',evidence_refs:state.draft.locators};
+ if(professional)body.domain_code=state.draft.domain_codes[0];
+ await api('/api/v1/ops/kb/packages/'+state.pid+'/'+(professional?'professional-decisions':'admin-decision'),body);await load()
+});
+guarded(load)();
+</script></html>

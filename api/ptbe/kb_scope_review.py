@@ -1,0 +1,68 @@
+"""Build a single internal version-scope recommendation from the review queue."""
+import hashlib
+import json
+import re
+
+from .domain import now
+from .kb_review import begin_staged_review
+
+
+def one(rows, field, value):
+    matches = [row for row in rows if row.get(field) == value]
+    if len(matches) != 1:
+        raise ValueError("缺少唯一的待裁项或来源矩阵记录")
+    return matches[0]
+
+
+def generate(queue, matrix, key, outline):
+    pool = [row for row in queue if row["partition"] == "12_uncoded_philosophy_proposals"]
+    row = one(pool, "proposal_key_not_stable_code", key)
+    item = one(matrix, "proposal_key", key)
+    if row["stable_code"] or item["stable_code"] or row["included_in_locked_denominator"]:
+        raise ValueError("仅接收尚未编码、未计入覆盖的提案")
+    if row["professional_group"] != "philosophy_humanities":
+        raise ValueError("缺少专业审核领域映射")
+    sources = row["evidence_locator_or_gap"]
+    if not sources or sources != item["source_locators"]:
+        raise ValueError("来源登记不一致")
+    lines = outline.splitlines()
+    for source in sources:
+        span = re.fullmatch(r"哲学\.md (\d+)[–-](\d+) 行", source["locator"])
+        if not span:
+            raise ValueError("无法核验行定位")
+        start, end = map(int, span.groups())
+        if not 1 <= start <= end <= len(lines) or item["title"] not in "\n".join(lines[start-1:end]):
+            raise ValueError("定位未命中条目")
+    reasons = []
+    if all(s["role"] == "local_unverified_outline" for s in sources):
+        reasons.append("现有证据只证明本地提纲列有这个条目，尚缺独立来源支持其作为本版节点。")
+    if row["rights_status"] == "local_S1_author_version_and_reuse_unconfirmed":
+        reasons.append("提纲的作者、版本和复用权尚待核实。")
+    parent = row["parent_or_endpoint"]
+    if parent != item["parent_ref"]:
+        raise ValueError("父项记录不一致")
+    if parent.startswith("proposal:"):
+        parent_item = one(matrix, "row_id", parent)
+        if not parent_item["stable_code"]:
+            reasons.append(f'拟归属的“{parent_item["title"]}”也没有稳定码，父子关系尚待审定。')
+    if not reasons or row["current_recommendation"] != "next_version_uncoded_identity_and_parent_review":
+        raise ValueError("证据与既定裁定条件不足，需另行审题")
+    return {"key": key, "title": item["title"], "recommendation": "本版暂不纳入",
+            "reasons": reasons, "question": row["minimal_named_question"],
+            "locators": [s["locator"] for s in sources], "domain_codes": ["S01"],
+            "pool_size": len(pool), "source_sha256": hashlib.sha256(outline.encode()).hexdigest()}
+
+
+def stage(db, draft, editor):
+    body = json.dumps(draft, ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256(body.encode()).hexdigest()
+    pid = "scope-" + draft["key"]
+    with db.transaction() as conn:
+        result = conn.execute("INSERT INTO kb_staging_packages VALUES (?,?,?,?,?) ON CONFLICT(package_id) DO NOTHING",
+                              (pid, digest, json.dumps({"package_version": "scope-trial", "digest_sha256": digest}),
+                               "candidate_unreviewed", now()))
+        if result.rowcount:
+            conn.execute("INSERT INTO kb_staging_records VALUES (?,?,?,?,?)",
+                         (pid, "scope_proposal", 1, draft["key"], body))
+        begin_staged_review(conn, pid, editor, digest)
+    return pid
