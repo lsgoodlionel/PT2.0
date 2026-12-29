@@ -27,13 +27,19 @@ def generate(queue, matrix, key, outline, evidence=None):
         raise ValueError("来源登记不一致")
     lines = outline.splitlines()
     for source in sources:
-        span = re.fullmatch(r"哲学\.md (\d+[–-]\d+(?:,\s*\d+[–-]\d+)*) 行", source["locator"])
+        if source.get("role") == "independent_narrow_fact_check_not_primary_text":
+            refs = evidence.get("references", {}) if evidence else {}
+            if not any(ref.get("url", "").startswith("https://") and ref["url"] == source.get("url")
+                       and ref.get("locator") == source["locator"] for ref in refs.values()):
+                raise ValueError("未核对外部来源与章节")
+            continue
+        span = re.fullmatch(r"哲学\.md (\d+(?:[–-]\d+)?(?:,\s*\d+(?:[–-]\d+)?)*) 行", source["locator"])
         if not span:
             raise ValueError("无法核验行定位")
         anchors = evidence["anchors"] if evidence else [item["title"]]
         passages = []
-        for first, last in re.findall(r"(\d+)[–-](\d+)", span[1]):
-            start, end = int(first), int(last)
+        for first, last in re.findall(r"(\d+)(?:[–-](\d+))?", span[1]):
+            start, end = int(first), int(last or first)
             if not 1 <= start <= end <= len(lines):
                 raise ValueError("定位超出大纲范围")
             passage = "\n".join(lines[start-1:end])
