@@ -92,3 +92,5 @@ L09 三段目录见 candidates/maintenance-three-blocks。第三段展示权单�
 L09 四段目录见 candidates/maintenance-four-blocks。第四段说明维护策略与三项指标的样本关联，可独立撤回展示权限。
 
 L09 整来源验收视图见 candidates/maintenance-source-review。连读四段，逐段查看证据；同一来源版本撤回后，目录与原有段落链接重新核权。
+
+L10 首件书籍加工台位于 candidates/book-processing。按固定来源和许可摘要生成行号可追溯的中文知识卡，支持检查点恢复及试用双审。

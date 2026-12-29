@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>变量与可变性 · 书籍加工台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#243e38;font:16px/1.75 system-ui}main,header div{max-width:880px;margin:auto;padding:18px 24px}header{background:#e8eee4;border-bottom:1px solid #bdcabf}header div{display:flex;justify-content:space-between;gap:15px}small{color:#516757}h1,h2{font-family:Georgia,'Songti SC',serif}h1{font-size:clamp(34px,7vw,56px);line-height:1.15;margin:18px 0}h2{font-size:1.4rem}section{padding:10px 0 22px;border-bottom:1px solid #c5cfc1}a,summary{color:#205842}summary,button{cursor:pointer}button{font:inherit;border-radius:6px;border:1px solid #6d8571;background:#fff;padding:6px 12px;margin:5px 6px 5px 0}blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid #63826a;background:#edf0e5;white-space:pre-wrap}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}article{margin:14px 0}li{padding:5px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae7837}nav{display:flex;gap:20px;flex-wrap:wrap}details{margin:12px 0}button:disabled{opacity:.55}
+</style><header><div><strong>世界树 · 来源加工台</strong><small>书籍及用户文件 / 隔离试用</small></div></header><main>
+<p>The Rust Programming Language · 第 3 章第 1 节</p><h1>变量与可变性</h1>
+<nav><a href="#source">原始来源</a><a href="#result">加工结果</a><a href="#log">审核与恢复记录</a></nav>
+<section id="source"><h2>原始来源</h2><div id="meta"></div><div id="fragments"></div><details><summary>版本与使用许可</summary><div id="rights"></div></details></section>
+<section id="result"><h2>加工结果</h2><div id="cards"></div><p id="basis"></p></section>
+<section id="log"><h2>审核与恢复记录</h2><p id="status"></p><ol id="events"></ol></section><section><h2>试用操作</h2><div id="controls"></div><p id="message" role="status"></p></section></main>
+<script>
+const el=id=>document.getElementById(id),n=(t,v)=>Object.assign(document.createElement(t),{textContent:v}),a=(v,h)=>Object.assign(n('a',v),{href:h});
+const job=new URLSearchParams(location.search).get('job')||'sample';
+const states={new:'待加工',failed:'加工中断，可恢复',professional:'待专业复核',admin:'待独立管理员复核',approved:'试用复核已通过',returned:'已退回'};
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});if(!r.ok)throw Error('操作未完成（'+r.status+'）');return r.json()}
+function button(label,act){const b=n('button',label);b.onclick=async()=>{b.disabled=true;try{await act();await refresh();el('message').textContent='操作已记录。'}catch(e){el('message').textContent=e.message}finally{b.disabled=false}};return b}
+async function source(){const s=await api('/source');el('meta').append(a('打开本版原始 Markdown',s.href),n('p','作者署名：The Rust Project Developers。本次按固定章节抽取两处原文，生成中文知识卡。'));
+for(const p of s.parts){const d=n('details','');d.id=p.span;d.append(n('summary','原文 '+p.span),n('blockquote',p.raw),a('查看固定版行号',p.href));el('fragments').append(d)}
+el('rights').append(n('p','选用 MIT 许可。本批用途：原文抽取、结构化整理、中文释义及隔离试用展示。'),n('code','Git '+s.revision+' · SHA-256 '+s.hash),n('p','版权与许可原文'),n('pre',s.license),a('核对本版许可证',s.licenseHref))}
+async function refresh(){const s=await api('/job/'+job);
+el('cards').replaceChildren(...s.cards.map(c=>{const d=n('article','');const back=a('核对原文 '+c.span,'#'+c.span);back.onclick=()=>el(c.span).open=true;d.append(n('strong',c.label),n('p',c.summary),back);return d}));
+el('basis').textContent=s.cards.length?'系统依据：逐段匹配不可变绑定和 mut 声明的原文，保留精确行号；结果摘要绑定输入版本与加工规则 book-rules-v1。':'完成转换后，此处显示知识卡及逐项出处。';
+el('status').textContent=states[s.state];el('events').replaceChildren(...s.events.map(e=>n('li',e.action+' · '+e.actor+' · '+e.at+' UTC — '+e.detail)));
+const ctl=el('controls');ctl.replaceChildren(a('用此材料新建试用批次','?job='+crypto.randomUUID().replaceAll('-','')));
+if(s.state==='approved'||s.state==='returned')return;
+const role=({new:'editor',failed:'editor',professional:'professional',admin:'admin'})[s.state];
+if(role!==s.role){const title={editor:'试用编辑',professional:'程序设计试用审核员',admin:'独立试用管理员'}[role];ctl.append(n('p','当前身份：'+s.actor),button('进入'+title+'视图',()=>api('/role/'+role,{})));return}
+const actions={new:[['生成加工结果','process'],['演练转换输入缺失','interrupt']],failed:[['从检查点恢复','resume']],professional:[['认可加工结论','approve'],['退回','reject']],admin:[['认可用途与出处','approve'],['退回','reject']]};
+for(const [label,action] of actions[s.state])ctl.append(button(label,()=>api('/job/'+job,{action,digest:s.digest||''})))}
+(async()=>{await source();await refresh()})().catch(e=>el('message').textContent=e.message)
+</script></html>
