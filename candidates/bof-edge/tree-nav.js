@@ -40,7 +40,7 @@ async function showTreePosition() {
       const flow=element('div','');
       flow.append(element('h2','工艺上下游'));
       const links=id==='c.bof' ? [
-        ['上游炉料','铁水','?tree=c.hot.metal'],
+        ['上游炉料','铁水','http://localhost:43011/?node=c.hot.metal'],
         ['本路线产品','粗钢','?node=c.crude.steel']
       ] : [
         ['上游生产路线','转炉炼钢','?node=c.bof'],
