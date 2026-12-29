@@ -55,10 +55,11 @@ async function showTreePosition() {
         const next = route[at+offset];
         if (!next) continue;
         const line=element('p',label+'　'), a=link(next);
+        if (next==='c.casting') a.href='http://localhost:43008/?node=c.casting';
         if (next==='c.steel.sheet') a.href='http://localhost:43006/?node=c.steel.sheet';
         if (next==='c.slab'||next==='c.hot.rolling') a.href='?node='+next;
         line.append(a);flow.append(line);
-        if(next==='c.casting') line.append('（连铸板坯的成形工序，见已审安放记录）');
+        if(next==='c.casting') line.append('（查看连铸板坯的生产工艺与复核记录）');
       }
       panel.append(flow);
     }
