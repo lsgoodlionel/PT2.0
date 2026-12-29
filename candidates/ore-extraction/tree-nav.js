@@ -45,6 +45,7 @@ async function showTreePosition() {
       ] : [
         ['上游资源','矿体与原矿','?node=c.iron.mining#body'],
         ['采出物','铁矿石','?node=c.iron.ore'],
+        ['候选设备关联','采掘机械','http://localhost:43015/?node=c.mining.equipment'],
         ['后续加工','选矿与精矿','?node=c.iron.mining#model']
       ];
       for(const [label,name,href] of links) {
