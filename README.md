@@ -100,3 +100,5 @@ L10 外部导入首件见 candidates/structured-import。固定 CLDR 中文显�
 L10 管理员检索试用台见 candidates/admin-source-search。从 PEP 官方目录快照检索并选定许可明确的 PEP 257，按固定原件加工并保留恢复和试用复核记录。
 
 L10 第四类来源见 candidates/ai-maintenance。PEP 257 固定版本的两段原文由离线模型摘录；检查点恢复、同版去重、双审前读者隔离及逐段出处链接已在隔离站通过浏览器验证。
+
+L11 设备维护第一段的隔离授权导出见 candidates/maintenance-block-export。运行时只读提供已固定的 draft.json、body.txt 与分段权利测试 fixture.json，APP_ENV=test。点击知识树进入段落，可下载含三处 NIST 定位的 JSON；同一试用读者撤回导出后仍可阅读，旧链接和新导出请求分别返回 404、403。

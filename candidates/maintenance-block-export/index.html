@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>设备维护 · 单段授权导出</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#253e37;font:17px/1.8 system-ui}header{background:#e7ede3;border-bottom:1px solid #bdc9bb}header div,main{max-width:800px;margin:auto;padding:18px 24px}header div{display:flex;justify-content:space-between;gap:12px}main{padding-block:36px}small,.meta{font-size:14px;color:#52685e}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.35}h1{margin:12px 0 24px;font-size:clamp(30px,6vw,48px)}h2{font-size:22px}section{padding:16px 0;border-top:1px solid #bdc9bb}a{color:#215c46;text-underline-offset:4px}button{font:inherit;cursor:pointer;border:1px solid #456652;padding:7px 15px;border-radius:5px;color:#fff;background:#325740;margin:4px 8px 4px 0}button.secondary{background:transparent;color:#35533e}button:disabled{opacity:.5;cursor:default}#body{font-size:20px}#old{display:block}a[hidden]{display:none!important}[role=status]{color:#4b654d}
+</style><header><div><strong>世界树</strong><small>L11 · 隔离试用站</small></div></header><main>
+<div id="tree"><small>知识树 / 工程技术 / 机械</small><h1>设备维护</h1><section><h2>原创正文</h2><p><a href="/tree/maintenance/c1">三种维护方式的启动时机</a></p><p class="meta">打开本段可查看出处和当前读者的导出权限。</p></section></div>
+<article id="article" hidden><a href="/">返回设备维护目录</a><h1 id="title"></h1><p class="meta" id="version"></p><p id="body"></p>
+<section><h2>本段出处</h2><a id="source">NIST · 制造设备维护</a><p id="fragments" class="meta"></p></section>
+<section><h2>本段权限</h2><p id="rights"></p><button id="issue">生成下载链接</button><a id="old" hidden>下载带出处的 JSON 文件</a><p><button id="withdraw" class="secondary">仅撤回本段导出权限</button></p></section></article><p role="status" id="msg"></p></main>
+<script>
+const get=id=>document.getElementById(id);
+async function api(path,method='GET'){
+ const res=await fetch(path,{method,cache:'no-store'});if(!res.ok)throw Error('请求未完成（'+res.status+'）');return res.json()
+}
+async function show(){
+ const d=await api('/block'); get('tree').hidden=true;get('article').hidden=false;
+ for(const [id,value] of Object.entries({title:d.title,body:d.body,version:'项目原创 · '+d.version,fragments:d.fragments.join(' · '),rights:'展示：允许　／　导出：'+(d.export?'允许':'已撤回')}))get(id).textContent=value;
+ get('source').href=d.source;get('issue').disabled=!d.export;get('withdraw').disabled=!d.export;
+ const old=sessionStorage.getItem('c1-ticket');get('old').hidden=!old;
+ if(old){get('old').href=old;get('old').textContent=d.export?'下载带出处的 JSON 文件':'查看旧下载链接（已失效）'}
+}
+get('issue').onclick=async()=>{try{const r=await api('/export','POST');sessionStorage.setItem('c1-ticket',r.url);await show();get('old').focus()}catch(e){get('msg').textContent=e.message}};
+get('withdraw').onclick=async()=>{try{await api('/withdraw','POST');await show();get('msg').textContent='已撤回本段导出权限，仍可阅读正文。'}catch(e){get('msg').textContent=e.message}};
+if(location.pathname!=='/'){(async()=>{await api('/enter','POST');await show()})().catch(e=>get('msg').textContent=e.message)}
+</script></html>
