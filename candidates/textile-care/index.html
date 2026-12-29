@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>维护标签与纺织品 · 世界树</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f0;color:#203d35;font:16px/1.65 system-ui}main{max-width:840px;margin:auto;padding:30px 22px 64px}nav{border-bottom:1px solid #bfcabf;padding-bottom:12px;font-size:.9rem;color:#526659}h1{font:600 clamp(38px,7vw,62px)/1.15 Georgia,serif;margin:22px 0 8px}h2{font-size:1.3rem}section{padding:12px 0 20px;border-bottom:1px solid #c8d3c7}p{margin:.4em 0}a{color:#19553c}.edge{background:#e1ebdd;border-left:4px solid #456d50;padding:15px 18px;margin-top:20px}.edge strong{display:block;font-size:1.25rem}.edge a{display:inline-block;margin-top:7px;font-weight:650}dl{display:grid;grid-template-columns:6em 1fr;gap:10px}dt{font-weight:650}dd{margin:0}small{color:#4e6556}li{margin:.6em 0}button,textarea{font:inherit}button{padding:7px 12px;border:1px solid #77927a;background:white;border-radius:5px;cursor:pointer;margin:5px 4px 4px 0}button:disabled{opacity:.5}label{display:block;margin:6px 0}textarea{width:100%}details{margin-top:1em}code{font-size:.84em}a:focus-visible,button:focus-visible{outline:3px solid #ad7028}[hidden]{display:none!important}@media(max-width:430px){dl{display:block}dd{margin-bottom:12px}}
+</style><main><nav>世界树 / 跨域关系 / G13 · 隔离试用</nav><h1 id="title">维护标签适用关系</h1><small id="code"></small>
+<div class="edge"><small id="phase" role="status"></small><strong id="direction"></strong><a id="target" hidden></a></div>
+<section><h2>适用范围</h2><dl><dt>适用对象</dt><dd id="body"></dd><dt>国际说明</dt><dd id="model" tabindex="-1"></dd><dt>证据边界</dt><dd id="material"></dd></dl></section>
+<section><h2>系统建议与依据</h2><b id="rec"></b><p id="reason"></p><ul id="sources"></ul></section>
+<section><h2>审核记录</h2><p id="domains"></p><ol id="history"></ol><small>隔离站试用身份复核；正式发布与原文复用需另行授权。</small></section>
+<section><h2>里程碑判断</h2><p>G13 是本轮六条已有候选关系中最后一条可直接审题的关系。G14–G16 尚缺终点或关系类型，宜成组补证，逐条制作页面已非开发主线卡点。</p><p>L08 正式验收仍待覆盖分母锁定和具名裁定。下一主线可推进 L09：选定首段正文、版本和展示用途，交专业与权利审核，再验证授权阅读。</p></section><details id="roles"><summary>试用审核身份</summary><button data-role="materials">纺织材料与标准 · 材料专家</button><button data-role="admin">独立管理员</button><p id="identity"></p></details>
+<form id="review" hidden><fieldset><legend>复核系统结论</legend><div id="checks"></div></fieldset><label>补充意见（退回时必填）<textarea id="note" rows="2" maxlength="1200"></textarea></label><button id="approve" value="approve">认可限定范围</button><button value="reject">退回修改</button></form><p id="msg" role="alert"></p></main>
+<script>
+const el=id=>document.getElementById(id),tag=(name,text)=>Object.assign(document.createElement(name),{textContent:text});
+let data,domain,pro;
+async function api(url,body){const opt={cache:'no-store'};if(body)Object.assign(opt,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':document.cookie.split('; ').find(x=>x.startsWith('pt_csrf='))?.slice(8)||''},body:JSON.stringify(body)});const r=await fetch(url,opt);if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
+const names={'c.care.symbols':'纺织品维护标签符号法','c.textiles':'纺织品'},fields={S05:'纺织材料与标准'};
+async function load(){data=await api('/trial/edge');const d=data.draft,[from,to]=d.endpoints,node=new URLSearchParams(location.search).get('node')||from;
+const forward=node===from,next=forward?to:from,done=data.state==='approved_internal';
+document.title=names[node]+' · 世界树维护标签适用关系';el('title').textContent=names[node];el('code').textContent=node+'　/　'+d.key;
+el('phase').textContent=({approved_internal:'候选范围已通过内部复核',pending_professional:'等待专业复核',pending_admin:'等待独立管理员复核',rejected:'已退回'})[data.state];
+el('direction').textContent=forward?'维护标签符号法 → 适用于 → 纺织品':'纺织品 → 可查维护标签规范 → 维护标签符号法';el('target').hidden=!done;el('target').href='?node='+next;el('target').textContent='查看'+names[next]+'的关联页 →';
+for(const k of ['body','model','material','reason'])el(k).textContent=d[k];el('rec').textContent=d.recommendation;
+el('sources').replaceChildren(...d.sources.map(s=>{const li=tag('li',''),a=tag('a',s.title);a.href=s.url;li.append(tag('b',s.role+'　'),a,tag('p',s.id+' · '+s.locator));return li}));
+el('domains').textContent=d.domain_codes.map(x=>fields[x]+'（'+x+'）').join('、')+' → 独立管理员';
+el('history').replaceChildren(...data.history.map(v=>{const li=tag('li','');li.append(tag('b',(fields[v.domain_code]||'独立复核')+' · '+v.actor_id+' · '+(v.decision==='approve'?'认可':'退回')),tag('p',v.reason),tag('small',new Date(v.at).toLocaleString('zh-CN')));return li}));
+el('review').hidden=true;el('roles').open=!done;
+const me=await fetch('/api/v1/me',{cache:'no-store'});if(!me.ok)return;const a=(await me.json()).account;el('identity').textContent='当前身份：'+a.id;
+pro=data.state==='pending_professional';domain=a.domain_qualifications.map(q=>q.split(':')[0]).find(x=>d.domain_codes.includes(x)&&!data.history.some(v=>v.domain_code===x));
+if(!(pro&&domain&&a.capabilities.includes('professional_review')||data.state==='pending_admin'&&a.capabilities.includes('admin_review')))return;
+el('review').hidden=false;el('approve').disabled=true;
+el('checks').replaceChildren(...d.review_checks[pro?'professional':'admin'].map(v=>{const l=tag('label',''),c=document.createElement('input');c.type='checkbox';c.value=v;c.onchange=()=>el('approve').disabled=!!el('checks').querySelector('input:not(:checked)');l.append(c,' '+v);return l}));
+}
+function guard(fn){return async e=>{try{await fn(e)}catch(err){el('msg').textContent=err.message}}}
+for(const b of document.querySelectorAll('[data-role]'))b.onclick=guard(async()=>{await api('/trial/enter/'+b.dataset.role,{});location.reload()});
+el('review').onsubmit=guard(async e=>{e.preventDefault();const decision=e.submitter.value,note=el('note').value.trim();if(decision==='reject'&&!note)throw Error('请指出需要修改的结论。');
+const body={decision,expected_digest:data.digest,reason:note||'已逐项核对并认可本次限定范围。',evidence_refs:[...data.draft.locators,...Array.from(el('checks').querySelectorAll(':checked'),c=>c.value)]};if(pro)body.domain_code=domain;await api('/api/v1/ops/kb/packages/'+data.pid+'/'+(pro?'professional-decisions':'admin-decision'),body);await load()});
+if(!new URLSearchParams(location.search).has('tree')) guard(load)();
+</script><script src="/tree-nav.js"></script></html>
