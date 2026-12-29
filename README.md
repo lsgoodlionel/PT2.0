@@ -108,3 +108,5 @@ L11 两段组合导出见 candidates/maintenance-pair-export。运行时读取�
 L11 三段组合导出见 candidates/maintenance-triple-export。第三段另核 H3 权利测试夹具和来源片段清单。撤第三段导出后仍可阅读三段，前两段可重新组合下载。
 
 L11 四段组合导出见 candidates/maintenance-four-export。第四段展示和导出分别核权。撤回第四段导出后，前三段仍可组合下载，第四段及四段整包旧票和新导出均被拒绝。
+
+L11 设备维护整来源撤权见 candidates/maintenance-source-export。隔离管理员撤回固定 NIST 版本后，目录、签票与下载逐段核查同一来源记录。浏览器验证四种单段及三种组合旧票、新请求全部拒绝。
