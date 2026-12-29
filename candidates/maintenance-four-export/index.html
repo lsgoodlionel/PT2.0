@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设备维护 · 四段组合导出</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#253e37;font:17px/1.8 system-ui}header{background:#e7ede3;border-bottom:1px solid #bdc9bb}header div,main{max-width:800px;margin:auto;padding:18px 24px}header div{display:flex;justify-content:space-between;gap:12px}main{padding-block:36px}small,.meta{font-size:14px;color:#52685e}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.35}h1{margin:12px 0 24px;font-size:clamp(30px,6vw,48px)}h2{font-size:22px}section{padding:16px 0;border-top:1px solid #bdc9bb}a{color:#215c46;text-underline-offset:4px}button{font:inherit;cursor:pointer;border:1px solid #456652;padding:7px 15px;border-radius:5px;color:#fff;background:#325740;margin:4px 8px 4px 0}button.secondary{background:transparent;color:#35533e}button:disabled{opacity:.5;cursor:default}#body{font-size:20px}#old{display:block}a[hidden]{display:none!important}[role=status]{color:#4b654d}
+ article{margin-bottom:24px} .links a{display:block} h2{margin-bottom:8px}</style><header><div><strong>世界树</strong><small>L11 · 隔离试用站</small></div></header><main>
+<div id="tree"><small>知识树 / 工程技术 / 机械</small><h1>设备维护</h1><section><a href="/tree/maintenance">阅读四段并导出</a></section></div>
+<div id="view" hidden><a href="/">返回设备维护目录</a><h1>设备维护</h1><div id="blocks"></div><section><h2>组合导出</h2><p class="meta">JSON 文件保留每段正文、原创版本和对应的 NIST 来源定位。</p><div id="pair"></div><div id="triple"></div><div id="all"></div></section><section><button id="withdraw" class="secondary">仅撤回第四段导出权限</button></section></div><p id="msg" role="status"></p></main>
+<script>
+const el=id=>document.getElementById(id),node=(tag,t)=>Object.assign(document.createElement(tag),{textContent:t});
+async function api(path,method='GET'){const r=await fetch(path,{method,cache:'no-store'});if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
+const names={first:'第一段',second:'第二段',third:'第三段',pair:'前两段组合',triple:'前三段组合',fourth:'第四段',all:'四段整包'};
+function controls(group,allowed){
+ const box=node('div',''),btn=node('button','生成'+names[group]+'下载链接');btn.disabled=!allowed;box.append(btn);
+ btn.onclick=async()=>{try{const r=await api('/export/'+group,'POST');sessionStorage.setItem('pair-'+group,r.url);await render();el('link-'+group).focus()}catch(e){el('msg').textContent=e.message}};
+ const url=sessionStorage.getItem('pair-'+group);if(url){const link=node('a',allowed?'下载'+names[group]+' JSON':'查看'+names[group]+'旧链接（已失效）');link.href=url;link.id='link-'+group;box.append(link)}return box
+}
+async function render(){const data=await api('/blocks');el('view').hidden=false;el('tree').hidden=true;el('blocks').replaceChildren();
+ for(const [i,code] of ['c1','c2','c3','c4'].entries()){const {article:a,export:allowed}=data[code],s=node('section','');s.id=code;
+ const src=node('a','NIST · '+a.出处.定位.map(v=>v.term).join('、'));src.href=a.出处.网址;
+ s.append(node('small','第'+(i+1)+'段 · '+a.原创版本),node('h2',a.标题),node('p',a.正文),src,node('p','展示：允许　／　导出：'+(allowed?'允许':'已撤回')),controls(['first','second','third','fourth'][i],allowed));el('blocks').append(s)}
+ el('pair').replaceChildren(controls('pair',data.c1.export&&data.c2.export));el('triple').replaceChildren(controls('triple',data.c1.export&&data.c2.export&&data.c3.export));el('all').replaceChildren(controls('all',Object.values(data).every(block=>block.export)));el('withdraw').disabled=!data.c4.export
+}
+el('withdraw').onclick=async()=>{try{await api('/withdraw-fourth','POST');await render();el('msg').textContent='第四段导出权限已撤回。四段仍可阅读，前三段仍可组合下载。'}catch(e){el('msg').textContent=e.message}};
+if(location.pathname!=='/')api('/enter','POST').then(render).catch(e=>el('msg').textContent=e.message)
+</script></html>

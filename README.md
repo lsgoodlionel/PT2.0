@@ -106,3 +106,5 @@ L11 设备维护第一段的隔离授权导出见 candidates/maintenance-block-e
 L11 两段组合导出见 candidates/maintenance-pair-export。运行时读取固定 c1/c2 的 .json、.txt 及分段权利 fixture.json；同一读者生成和兑换票据时均逐段核对版本与用途。
 
 L11 三段组合导出见 candidates/maintenance-triple-export。第三段另核 H3 权利测试夹具和来源片段清单。撤第三段导出后仍可阅读三段，前两段可重新组合下载。
+
+L11 四段组合导出见 candidates/maintenance-four-export。第四段展示和导出分别核权。撤回第四段导出后，前三段仍可组合下载，第四段及四段整包旧票和新导出均被拒绝。
