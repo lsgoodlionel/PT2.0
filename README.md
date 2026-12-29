@@ -84,3 +84,5 @@ G12 按 r.mining.role 将开采活动与操作员岗位类别作候选关联。�
 G13 隔离关系页 candidates/textile-care 展示标签规范的适用对象；两端共享证据及同版审核记录。
 
 L09 设备维护首段读者视图见 candidates/maintenance-first-block。正文与来源材料由隔离服务在核权后提供。
+
+L09 双段目录见 candidates/maintenance-two-blocks，按当前读者的段级展示授权列出正文并分别定位出处。
