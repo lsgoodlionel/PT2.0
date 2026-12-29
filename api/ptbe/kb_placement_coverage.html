@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界树 · 概念安放核对</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#193b32;font:16px/1.65 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:36px 20px}header{border-bottom:2px solid #285e4a}h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}header p{margin:.4em 0 1em}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button,input{font:inherit;padding:7px 12px;border:1px solid #748e82;border-radius:6px;background:white;color:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#22583f;color:white}input{max-width:100%}details{background:white;border:1px solid #d1dbd3;margin:8px 0;padding:10px 14px;border-radius:6px}summary{cursor:pointer}summary span{float:right;font-size:14px}code{font-size:.85em;color:#50645c;overflow-wrap:anywhere}footer{margin-top:24px;overflow-wrap:anywhere;color:#53665c} :focus-visible{outline:3px solid #2c785e;outline-offset:2px}@media(max-width:480px){summary span{float:none;display:block}}
+</style><main><header><small>世界树结构验收 · L08</small><h1>概念安放核对</h1>
+<p>已登记 <b>{{total}}</b> 个不同概念，其中 {{placed}} 个已有目录，{{missing}} 个待安放。同一概念出现在多个目录时只计一次。</p></header>
+<nav aria-label="筛选概念"><button data-filter="all" aria-pressed="true">全部概念 {{total}}</button><button data-filter="missing" aria-pressed="false">待安放 {{missing}}</button><button data-filter="multiple" aria-pressed="false">多目录 {{multiple}}</button></nav>
+<label>查找概念 <input type="search" placeholder="名称或稳定编码"></label><p id="count" role="status">显示 {{total}} 个概念</p>
+<section aria-label="概念与目录">{{items}}</section>
+<footer>候选包 {{version}} · 此页供内部核对安放缺口，正式覆盖分母待审。<details><summary>查看候选包摘要</summary><code>{{digest}}</code></details></footer></main>
+<script>
+const filters = document.querySelectorAll('button[data-filter]');
+const items = document.querySelectorAll('details[data-kind]');
+const search = document.querySelector('input');
+let current = 'all';
+function refresh() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const item of items) {
+    const matches = item.querySelector('strong').textContent.toLowerCase().includes(query)
+      || item.querySelector('code').textContent.toLowerCase().includes(query);
+    item.hidden = !(matches && (current === 'all' || current === item.dataset.kind));
+    if (!item.hidden) visible++;
+  }
+  document.querySelector('#count').textContent = '显示 ' + visible + ' 个概念';
+}
+for (const button of filters) button.addEventListener('click', () => {
+  current = button.dataset.filter;
+  for (const other of filters) other.setAttribute('aria-pressed', String(other === button));
+  refresh();
+});
+search.addEventListener('input', refresh);
+</script></html>
