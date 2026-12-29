@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设备维护 · 四段整包导出</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#253e37;font:17px/1.8 system-ui}header{background:#e7ede3;border-bottom:1px solid #bdc9bb}header div,main{max-width:800px;margin:auto;padding:18px 24px}header div{display:flex;justify-content:space-between;gap:12px}main{padding-block:36px}small,.meta{font-size:14px;color:#52685e}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.35}h1{margin:12px 0 24px;font-size:clamp(30px,6vw,48px)}h2{font-size:22px}section{padding:16px 0;border-top:1px solid #bdc9bb}a{color:#215c46;text-underline-offset:4px}button{font:inherit;cursor:pointer;border:1px solid #456652;padding:7px 15px;border-radius:5px;color:#fff;background:#325740;margin:4px 8px 4px 0}button.secondary{background:transparent;color:#35533e}button:disabled{opacity:.5;cursor:default}#body{font-size:20px}#old{display:block}a[hidden]{display:none!important}[role=status]{color:#4b654d}
+ article{margin-bottom:24px} .links a{display:block} h2{margin-bottom:8px} pre,code{overflow-wrap:anywhere;white-space:normal}li{margin-bottom:12px}body{padding-bottom:40px}</style><header><div><strong>世界树</strong><small>L11 · 隔离试用站</small></div></header><main>
+<small>知识树 / 工程技术 / 机械 / 设备维护</small><h1>四段整包导出</h1>
+<details><summary>查看四段正文与逐段出处</summary><div id="blocks"></div></details>
+<section><h2>导出申请</h2><p>同一请求键用于首次提交和重试。下载文件包含四段原创正文、版本和各段对应的来源定位。</p>
+<small>本次请求键</small><p><code id="key"></code></p><button disabled id="send">提交四段整包导出</button></section>
+<section><h2>提交记录</h2><p role="status" id="msg">正在读取段落权限…</p><ol id="history"></ol></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const key=sessionStorage.getItem('export-key')||crypto.randomUUID();sessionStorage.setItem('export-key',key);el('key').textContent=key;
+async function api(path,options){const r=await fetch(path,options);if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
+function log(result){
+ const row=node('li',result.issued?'首次签发 · 新增 1 张票据':'同键重试 · 复用原票据，新增 0 张');const link=node('a','下载四段整包 JSON');link.href=result.url;
+ row.append(document.createElement('br'),link);el('history').append(row);el('send').textContent='用同一请求键重试'
+}
+el('send').onclick=async()=>{
+ el('send').disabled=true;
+ try{const r=await api('/export/all',{method:'POST',headers:{'Idempotency-Key':key}});log(r);el('msg').textContent=r.issued?'已生成下载链接。':'重试已完成，下载链接保持一致。'}
+ catch(e){el('msg').textContent=e.message}finally{el('send').disabled=false}
+};
+(async()=>{
+ await api('/enter',{method:'POST'});const blocks=await api('/blocks');
+ for(const {article:a} of Object.values(blocks)){const d=node('article','');const ref=node('a','NIST · '+a.出处.定位.map(p=>p.term).join('、'));ref.href=a.出处.网址;d.append(node('h2',a.标题),node('p',a.正文),ref);el('blocks').append(d)}
+ if(Object.keys(blocks).length!==4)throw Error('当前没有完整四段的授权。');
+ el('msg').textContent='等待提交。';el('send').disabled=false
+})().catch(e=>el('msg').textContent=e.message)
+</script></html>
