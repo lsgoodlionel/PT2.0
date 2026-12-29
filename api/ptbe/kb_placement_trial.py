@@ -28,7 +28,14 @@ def placement_rule(queue, concept, paths):
             and item.get("source_id") in concept["source_codes"] and item.get("locator")]
     if not refs or not row.get("semantic_or_identity_gap"):
         raise ValueError("manual_review_missing_evidence")
-    return {"queue_id": row["queue_id"], "directory": target,
+    summary = (concept.get("summary") or "").strip().rstrip("。")
+    if not summary:
+        raise ValueError("manual_review_missing_summary")
+    reason = (f"根据概念摘要（{summary}），建议在本版通过“{' › '.join(paths[target])}”"
+              f"查找“{concept['title']}”。安放时需保留以下边界：{row['semantic_or_identity_gap']}。")
+    if len(reason) > 1500:
+        raise ValueError("manual_review_reason_too_long")
+    return {"generated_reason": reason, "queue_id": row["queue_id"], "directory": target,
             "identity_check": row["semantic_or_identity_gap"], "domains": concept["domain_codes"],
             "references": [{"source": r["source_id"], "locator": r["locator"]} for r in refs]}
 
