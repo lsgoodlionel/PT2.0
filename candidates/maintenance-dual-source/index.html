@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知识树 · 双来源授权导出</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#283e36;font:16px/1.75 system-ui}header{border-bottom:1px solid #bbc8b9;background:#e4ede4;padding:12px max(5vw,calc((100vw - 850px)/2));color:#345544}main{max-width:890px;margin:30px auto;padding:0 20px}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.3}section{border-top:1px solid #bdcabc;padding:14px 0}a,summary{color:#195d44}button{font:inherit;color:white;background:#335c48;border:0;border-radius:5px;padding:7px 15px;cursor:pointer}li{margin:8px 0}.meta{color:#56685d}details{margin:15px 0}h3{font-size:1rem}</style>
+<header>世界树　/　L11 隔离试用站</header><main><p class="meta">授权导出</p><h1>两个来源，分别授权</h1><p id="intro"></p><div id="content"></div><p id="msg" role="status"></p><a id="switch"></a><details><summary>L11 主线复判</summary><p>两来源的隔离撤权已在本机试用验证。这一技术缺口已关闭，后续优先推进 L05 的真实展示签认。L11 正式签收仍需实际采用材料的逐段导出授权与同版独立核证。</p></details></main>
+<script>
+const el=id=>document.getElementById(id),node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+async function api(path,options){const r=await fetch(path,{cache:'no-store',...options});if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
+async function render(){const scope=await api('/scope');const box=el('content');box.replaceChildren();el('switch').href=scope.admin?scope.catalog:scope.management;el('switch').textContent=scope.admin?'返回读者知识树':'进入试用管理员视图';
+if(scope.admin){el('intro').textContent='本次只撤回来源 A 的固定版本。';const btn=node('button',scope.active?'撤回来源 A':'来源 A 已撤回');btn.disabled=!scope.active;btn.onclick=async()=>{await api('/withdraw-source',{method:'POST'});await render()};box.append(btn);return}
+el('intro').textContent='进入条目可阅读正文、核对出处并导出 JSON。';await api('/enter',{method:'POST'});const blocks=await api('/blocks');
+for(const [key,codes] of Object.entries({A:['c1','c2','c3','c4'],B:['docstring']})){
+const sec=node('section','');sec.id='source-'+key;box.append(sec);const valid=codes.every(c=>blocks[c]);sec.append(node('h2','来源 '+key+(valid?' · '+(key==='A'?'设备维护':'文档字符串'):'')));
+if(valid){const d=node('details','');d.append(node('summary','打开正文与出处'));for(const c of codes){const a=blocks[c].article;const link=node('a','查看出处 · '+a.出处.定位.map(i=>i.id).join('、'));link.href=a.出处.网址;d.append(node('h3',a.标题),node('p',a.正文),link)}sec.append(d);
+const btn=node('button','申请来源 '+key+' 下载');sec.append(btn);btn.onclick=async()=>{btn.disabled=true;try{const r=await api('/export/'+key,{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()}});sessionStorage.setItem('old-'+key,r.url);await render()}catch(e){el('msg').textContent=e.message}finally{btn.disabled=false}}
+}else sec.append(node('p','当前无可阅读或导出的内容。'));
+const old=sessionStorage.getItem('old-'+key);if(old){const link=node('a',valid?'下载来源 '+key+' 文件':'检查来源 '+key+' 旧链接');link.href=old;sec.append(node('br',''),link)} }}
+addEventListener('pageshow',()=>render().catch(e=>el('msg').textContent=e.message))
+</script></html>
