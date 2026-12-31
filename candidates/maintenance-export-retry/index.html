@@ -5,16 +5,17 @@
 <details><summary>查看四段正文与逐段出处</summary><div id="blocks"></div></details>
 <section><h2>导出申请</h2><p>同一请求键用于首次提交和重试。下载文件包含四段原创正文、版本和各段对应的来源定位。</p>
 <small>本次请求键</small><p><code id="key"></code></p><button disabled id="send">提交四段整包导出</button></section>
-<section><h2>提交记录</h2><p role="status" id="msg">正在读取段落权限…</p><ol id="history"></ol></section></main>
+<button id="renew" hidden>使用新请求键重新申请</button><section><h2>提交记录</h2><p role="status" id="msg">正在读取段落权限…</p><ol id="history"></ol></section></main>
 <script>
 const el=id=>document.getElementById(id);
 const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
-const key=sessionStorage.getItem('export-key')||crypto.randomUUID();sessionStorage.setItem('export-key',key);el('key').textContent=key;
-async function api(path,options){const r=await fetch(path,options);if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
+let key=sessionStorage.getItem('export-key')||crypto.randomUUID();sessionStorage.setItem('export-key',key);el('key').textContent=key;
+async function api(path,options){const r=await fetch(path,options);if(r.status===410){el('renew').hidden=false;throw Error('票据已到期。同键重试不会续期。')}if(!r.ok)throw Error('请求未完成（'+r.status+'）');return r.json()}
 function log(result){
  const row=node('li',result.issued?'首次签发 · 新增 1 张票据':'同键重试 · 复用原票据，新增 0 张');const link=node('a','下载四段整包 JSON');link.href=result.url;
- row.append(document.createElement('br'),link);el('history').append(row);el('send').textContent='用同一请求键重试'
+ row.append(node('small',' · 有效至 '+new Date(result.expires_at*1000).toLocaleTimeString('zh-CN',{hour12:false})),document.createElement('br'),link);el('history').append(row);el('send').textContent='用同一请求键重试'
 }
+el('renew').onclick=()=>{key=crypto.randomUUID();sessionStorage.setItem('export-key',key);el('key').textContent=key;el('renew').hidden=true;el('send').click()};
 el('send').onclick=async()=>{
  el('send').disabled=true;
  try{const r=await api('/export/all',{method:'POST',headers:{'Idempotency-Key':key}});log(r);el('msg').textContent=r.issued?'已生成下载链接。':'重试已完成，下载链接保持一致。'}

@@ -5,6 +5,7 @@ import os
 import re
 import secrets
 import sqlite3
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -14,6 +15,9 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 if os.environ.get("APP_ENV") != "test":
     raise RuntimeError("isolated trial only")
 app = FastAPI(openapi_url=None)
+ticket_ttl = int(os.environ.get("TRIAL_TICKET_TTL_SECONDS", "300"))
+if ticket_ttl <= 0:
+    raise ValueError("ticket TTL must be positive")
 reader_port = int(os.environ["TRIAL_READER_PORT"])
 admin_port = int(os.environ["TRIAL_ADMIN_PORT"])
 reader_host = f"localhost:{reader_port}"
@@ -73,6 +77,8 @@ with transaction() as db:
     db.execute("CREATE TABLE IF NOT EXISTS grants(reader TEXT, block TEXT, version TEXT, display INTEGER, export INTEGER, PRIMARY KEY(reader,block,version))")
     db.execute("CREATE TABLE IF NOT EXISTS tickets(ticket TEXT PRIMARY KEY, reader TEXT, bundle TEXT, versions TEXT)")
 
+    if "expires_at" not in {row[1] for row in db.execute("PRAGMA table_info(tickets)")}:
+        db.execute("ALTER TABLE tickets ADD COLUMN expires_at INTEGER NOT NULL DEFAULT 0")
     db.execute("""CREATE TABLE IF NOT EXISTS export_requests(
         reader TEXT NOT NULL, request_key TEXT NOT NULL, ticket_value TEXT NOT NULL,
         bundle TEXT NOT NULL, versions TEXT NOT NULL, PRIMARY KEY(reader, request_key))""")
@@ -164,21 +170,28 @@ def issue(bundle: str, req: Request):
             if prior:
                 if (bundle, versions) != prior[1:]:
                     raise HTTPException(409, "此请求键已用于其他导出内容")
-                return {"url": "/download/" + prior[0], "issued": False}
+                ticket_row = db.execute("SELECT expires_at FROM tickets WHERE ticket=? AND reader=?",
+                                        (digest(prior[0].encode()), reader)).fetchone()
+                if not ticket_row or time.time() >= ticket_row[0]:
+                    raise HTTPException(410, "票据已到期，请重新申请")
+                return {"url": "/download/" + prior[0], "issued": False, "expires_at": ticket_row[0]}
         ticket = secrets.token_urlsafe(32)
-        db.execute("INSERT INTO tickets VALUES(?,?,?,?)", (digest(ticket.encode()), reader, bundle, versions))
+        expires_at = int(time.time()) + ticket_ttl
+        db.execute("INSERT INTO tickets(ticket,reader,bundle,versions,expires_at) VALUES(?,?,?,?,?)", (digest(ticket.encode()), reader, bundle, versions, expires_at))
         if key:
             db.execute("INSERT INTO export_requests VALUES(?,?,?,?,?)", (reader, key, ticket, bundle, versions))
-    return {"url": "/download/" + ticket, "issued": True}
+    return {"url": "/download/" + ticket, "issued": True, "expires_at": expires_at}
 
 @app.get("/download/{ticket}")
 def download(ticket: str, req: Request):
     with transaction() as db:
-        row = db.execute("SELECT bundle,versions FROM tickets WHERE ticket=? AND reader=?",
+        row = db.execute("SELECT bundle,versions,expires_at FROM tickets WHERE ticket=? AND reader=?",
                          (digest(ticket.encode()), digest(req.cookies.get(cookie,"").encode()))).fetchone()
         if not row:
             raise HTTPException(404)
         _, versions = check_bundle(db, req, row[0], 404)
+        if time.time() >= row[2]:
+            return Response("下载链接已到期，请返回申请页重新申请。", status_code=410, media_type="text/plain")
         if versions != row[1]:
             raise HTTPException(404)
         payload = {"主题": "设备维护", "用途": "隔离试用", "段落": [article(code) for code in groups[row[0]]]}

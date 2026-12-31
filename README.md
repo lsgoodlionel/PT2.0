@@ -112,3 +112,5 @@ L11 四段组合导出见 candidates/maintenance-four-export。第四段展示�
 L11 设备维护整来源撤权见 candidates/maintenance-source-export。隔离管理员撤回固定 NIST 版本后，目录、签票与下载逐段核查同一来源记录。浏览器验证四种单段及三种组合旧票、新请求全部拒绝。
 
 L11 四段整包同键重试见 candidates/maintenance-export-retry。同一读者重试前重新核权，读者和请求键唯一约束与票据写入共用事务。两次下载字节和四段出处已由隔离站浏览器验证。
+
+该试用的票据有效期由 TRIAL_TICKET_TTL_SECONDS 配置。到期后下载与同键重试返回 410；读者使用新请求键重新申请时再次检查权限。既有无截止时间的票据按失效处理。
